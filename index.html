@@ -1,0 +1,3244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF6E3">
+<meta name="description" content="Uke Buddies: a free, private ukulele learning app for kids. No accounts, no ads, no tracking.">
+<title>Uke Buddies</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='55' r='40' fill='%233CC5B5' stroke='%231D2140' stroke-width='5'/%3E%3Ccircle cx='36' cy='48' r='8' fill='white'/%3E%3Ccircle cx='64' cy='48' r='8' fill='white'/%3E%3Cpath d='M34 66 Q50 82 66 66' fill='none' stroke='%231D2140' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+/* ===================================================================
+   UKE BUDDIES - styles.  Colours: Okabe-Ito colour-blind-safe set.
+   Every colour-coded thing ALSO has a shape and a number.
+   =================================================================== */
+:root{
+  --bg:#FFF6E3; --ink:#1D2140; --muted:#4A4F78; --card:#FFFFFF; --soft:#E7ECFF;
+  --primary:#2447D8; --primary-ink:#FFFFFF; --accent:#FFC21A; --good:#0E7C4A; --focus:#000;
+  --radius:22px; --tap:64px;
+  --font:"Nunito","Baloo 2","Quicksand",ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold","Trebuchet MS",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:18px;-webkit-text-size-adjust:100%;touch-action:manipulation}
+body{overscroll-behavior:none}
+#app{display:flex;flex-direction:column;height:100vh;height:100dvh;max-width:1200px;margin:0 auto}
+h1,h2,h3{margin:0;line-height:1.15}
+button,select,input{font-family:inherit;color:inherit}
+:focus-visible{outline:4px solid var(--focus);outline-offset:3px;box-shadow:0 0 0 8px var(--accent)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-100px;background:#fff;border:3px solid var(--ink);padding:12px 16px;border-radius:12px;z-index:100}
+.skip:focus{top:8px}
+
+/* ---- top bar / caption ---- */
+.topbar{display:flex;align-items:center;gap:10px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top))}
+.topbar h1{flex:1;font-size:clamp(18px,3.2vw,26px);text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.caption{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 16px;padding-bottom:max(8px,env(safe-area-inset-bottom));background:#fff;border-top:3px solid var(--ink);font-weight:700;font-size:clamp(17px,2.6vw,22px)}
+.caption .cap-ico{font-size:26px}
+#screen{flex:1;overflow:auto;padding:8px 16px 20px;display:flex;flex-direction:column;align-items:center;-webkit-overflow-scrolling:touch}
+#screen>*{width:100%;max-width:1000px}
+#screen:focus{outline:none;box-shadow:none}
+
+/* ---- buttons ---- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:var(--tap);min-width:var(--tap);padding:10px 24px;border:3px solid var(--ink);border-radius:36px;background:#fff;color:var(--ink);font-weight:800;font-size:clamp(18px,2.6vw,22px);line-height:1.1;cursor:pointer;text-decoration:none;box-shadow:0 5px 0 var(--ink);transition:transform .08s,box-shadow .08s;user-select:none;-webkit-user-select:none}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn.primary{background:var(--primary);color:var(--primary-ink)}
+.btn.sun{background:var(--accent)}
+.btn.good{background:#BDF0D4}
+.btn.icon{padding:8px;width:var(--tap);font-size:28px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn.pulse:not([disabled]){animation:pulse 1.8s ease-in-out infinite}
+.btn.big{min-height:96px;font-size:clamp(22px,4vw,34px);padding:16px 36px}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center}
+.stack{display:flex;flex-direction:column;gap:10px;align-items:center}
+
+/* ---- cards ---- */
+.card{background:var(--card);border:3px solid var(--ink);border-radius:var(--radius);padding:18px;box-shadow:0 6px 0 var(--ink)}
+.hero{display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:center;text-align:center}
+.hero .mascot{width:clamp(100px,22vh,190px)}
+.bubble{position:relative;background:#fff;border:3px solid var(--ink);border-radius:26px;padding:14px 22px;font-size:clamp(22px,4vw,34px);font-weight:800;max-width:640px}
+.stepline{font-size:clamp(22px,min(5vw,5vh),44px);font-weight:900;text-align:center;line-height:1.15}
+.stepicon{font-size:clamp(56px,min(14vw,13vh),120px);line-height:1;text-align:center}
+.little .stepicon{font-size:clamp(80px,min(20vw,19vh),170px)}
+.sub{color:var(--muted);font-weight:700;text-align:center}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:14px}
+.level{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;padding:16px;min-height:150px;border:3px solid var(--ink);border-radius:var(--radius);background:#fff;box-shadow:0 6px 0 var(--ink);cursor:pointer;font-size:18px;position:relative}
+.level:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+.level.next{background:#FFF1B8}
+.level .lv-ico{font-size:44px}.level .lv-title{font-weight:900;font-size:22px}.level .lv-num{position:absolute;right:14px;top:10px;font-weight:900;font-size:20px;border:3px solid var(--ink);border-radius:50%;width:42px;height:42px;display:grid;place-items:center;background:var(--soft)}
+.meter-dots{display:flex;gap:6px;flex-wrap:wrap}
+.dot{width:16px;height:16px;border-radius:50%;border:3px solid var(--ink);background:#fff}.dot.on{background:var(--ink)}
+.stars{font-size:34px;letter-spacing:4px;color:#8A5A00}
+.stars .off{opacity:.3}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:var(--tap);padding:6px 18px;border-radius:32px;border:3px solid var(--ink);background:var(--soft);font-weight:800}
+.progress{display:flex;gap:8px;justify-content:center;padding:4px 0 10px}
+.progress i{display:block;width:22px;height:22px;border-radius:50%;border:3px solid var(--ink);background:#fff}
+.progress i.done{background:var(--ink)}.progress i.cur{background:var(--accent);transform:scale(1.25)}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding:14px 0 4px}
+.actionbar{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding:8px 12px 12px;background:var(--bg)}
+.actionbar:empty{display:none}
+
+/* ---- badges: chord = colour + shape + number ---- */
+.cbadge{display:inline-block;vertical-align:middle}
+.cbadge svg{display:block}
+.fbadge{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;border:4px solid var(--ink);font-weight:900;font-size:26px}
+.legend{display:flex;flex-direction:column;gap:8px}
+.legend .item{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px}
+.chordpane{display:flex;gap:22px;flex-wrap:wrap;justify-content:center;align-items:center}
+.diagram{width:clamp(120px,24vh,250px)}
+.diagram svg{width:100%;height:auto;display:block;background:#fff;border-radius:18px;border:3px solid var(--ink)}
+.diagram.small{width:clamp(96px,16vh,150px)}
+.tipbox{background:#FFF1B8;border:3px dashed var(--ink);border-radius:18px;padding:12px 18px;font-weight:800;font-size:clamp(18px,3vw,26px);text-align:center}
+
+/* ---- mascot + celebrate ---- */
+.mascot svg{width:100%;height:auto;display:block;overflow:visible}
+.mascot.bounce{animation:bounce 1.1s ease-in-out 2}
+@keyframes bounce{0%,100%{transform:translateY(0)}35%{transform:translateY(-22px) rotate(-3deg)}65%{transform:translateY(0) rotate(3deg)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes pop{0%{transform:scale(.2);opacity:0}70%{transform:scale(1.25);opacity:1}100%{transform:scale(1)}}
+@keyframes fall{0%{transform:translateY(-30px) rotate(0)}100%{transform:translateY(105vh) rotate(540deg)}}
+.pop{animation:pop .6s ease-out both}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30}
+.confetti i{position:absolute;top:-30px;width:14px;height:14px;animation:fall 3.6s linear 1 forwards}
+.confetti i:nth-child(3n){border-radius:50%}.confetti i:nth-child(3n+1){border-radius:3px}.confetti i:nth-child(3n+2){clip-path:polygon(50% 0,100% 100%,0 100%)}
+
+/* ---- beat / animal ---- */
+.track{display:flex;justify-content:space-between;gap:10px;position:relative;padding:34px 8px 10px}
+body.lefty .track{flex-direction:row-reverse}
+.stone{flex:1;min-height:76px;border:4px solid var(--ink);border-radius:20px;background:#fff;display:grid;place-items:center;font-weight:900;font-size:34px;position:relative;transition:background .12s,transform .12s}
+.stone.on{background:var(--accent);transform:translateY(-6px)}
+.stone .animal{position:absolute;top:-46px;font-size:46px;line-height:1}
+.stone .animal.go{animation:hop .35s ease-out}
+@keyframes hop{0%{transform:translateY(8px)}50%{transform:translateY(-14px)}100%{transform:translateY(0)}}
+.arrows{display:flex;gap:10px;justify-content:center}
+.arrow{width:78px;height:92px;border:4px solid var(--ink);border-radius:18px;display:grid;place-items:center;font-weight:900;font-size:40px;background:#fff;line-height:1}
+.arrow small{font-size:16px;display:block;text-align:center}
+.arrow.on{background:var(--accent);transform:scale(1.1)}
+.tapzone{min-height:140px;width:100%;max-width:520px;font-size:clamp(28px,6vw,48px)}
+.bars{width:100%;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.pill{min-width:56px;min-height:56px;border:3px solid var(--ink);border-radius:16px;display:grid;place-items:center;font-weight:900;background:#fff;padding:0 8px}
+.pill.now{background:var(--accent);outline:3px solid var(--ink)}.pill.hit{background:#BDF0D4}
+.bigcount:empty{display:none}
+.bigcount{font-size:clamp(48px,min(14vw,12vh),120px);min-height:1em;font-weight:900;line-height:1;text-align:center}
+
+/* ---- tuner ---- */
+.tunerface{display:flex;flex-direction:column;align-items:center;gap:6px}
+.tunerface .mascot{width:clamp(110px,24vh,260px)}
+.tunemeter{position:relative;height:30px;width:min(560px,92%);border:4px solid var(--ink);border-radius:20px;background:#fff;margin:6px auto}
+.tunemeter .zone{position:absolute;left:41%;right:41%;top:0;bottom:0;background:#BDF0D4;border-left:3px solid var(--ink);border-right:3px solid var(--ink)}
+.tunemeter .needle{position:absolute;top:-8px;bottom:-8px;width:10px;margin-left:-5px;background:var(--ink);border-radius:5px;left:50%;transition:left .15s}
+.tunemsg{font-size:clamp(20px,min(5vw,4.6vh),42px);font-weight:900;text-align:center;min-height:1.2em}
+.bigarrow{font-size:clamp(44px,min(12vw,10vh),100px);min-height:1em;line-height:1;font-weight:900}
+.micbar{height:14px;width:min(320px,80%);border:3px solid var(--ink);border-radius:9px;background:#fff;overflow:hidden}
+.micbar i{display:block;height:100%;width:0;background:var(--primary)}
+
+/* ---- karaoke ---- */
+.karaoke{width:100%;max-height:34vh;overflow:auto;position:relative;padding:6px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.songlayout{width:100%}.songlayout>*{min-width:0}.kbar{border:3px solid var(--ink);border-radius:18px;padding:8px 10px;background:#fff;display:flex;flex-direction:column;gap:6px;min-height:104px}
+.kbar.now{background:#FFF1B8;outline:5px solid var(--ink);transform:scale(1.03)}
+.kbar.past{background:var(--soft)}
+.kbar .kl{font-weight:800;font-size:19px}
+.kbar .beats{display:flex;gap:6px}
+.kbar .beats i{width:20px;height:20px;border-radius:50%;border:3px solid var(--ink);background:#fff}
+.kbar .beats i.on{background:var(--ink)}
+
+/* ---- art ---- */
+.art{display:grid;place-items:center}
+.art svg{width:min(640px,94%);height:auto}
+.mirror{transition:none}
+body.lefty .mirror{transform:scaleX(-1)}
+.hl{filter:drop-shadow(0 0 6px #FFC21A)}
+.hl *{stroke:#2447D8!important;stroke-width:6!important}
+.partgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;width:100%}
+.partgrid .btn.seen{background:#BDF0D4}
+
+/* ---- quiz ---- */
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%}
+.opt{min-height:clamp(96px,20vh,150px);flex-direction:column;font-size:clamp(24px,5vw,40px)}
+.opt .oi{font-size:64px}
+
+/* ---- gate / parent ---- */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:6px 0 12px}
+.tab[aria-selected=true]{background:var(--ink);color:#fff}
+.field{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:2px solid var(--soft)}
+.field label,.field .lbl{font-weight:800;font-size:20px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg .btn[aria-pressed=true]{background:var(--ink);color:#fff}
+select,input[type=range]{min-height:var(--tap);font-size:18px}
+select{padding:6px 12px;border:3px solid var(--ink);border-radius:16px;background:#fff;max-width:100%}
+input[type=range]{width:min(320px,100%);accent-color:var(--primary)}
+.holdbtn{position:relative;overflow:hidden;min-width:260px;min-height:96px}
+.holdbtn .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--accent);z-index:0}
+.holdbtn span{position:relative;z-index:1}
+.keypad{display:grid;grid-template-columns:repeat(3,72px);gap:10px;justify-content:center}
+.keypad .btn{padding:0;min-width:72px;min-height:72px}
+.answer{font-size:44px;font-weight:900;min-width:120px;min-height:64px;text-align:center;border-bottom:4px solid var(--ink)}
+table{border-collapse:collapse;width:100%}th,td{padding:10px 8px;border-bottom:2px solid var(--soft);text-align:left;font-weight:700}
+.bar{height:22px;background:var(--primary);border-radius:6px;min-width:2px}
+.tips li{margin:8px 0;font-weight:700;line-height:1.35}
+.notice{background:#FFF1B8;border:3px solid var(--ink);border-radius:16px;padding:12px 16px;font-weight:800}
+.overlay{position:fixed;inset:0;background:rgba(29,33,64,.92);color:#fff;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;z-index:40;text-align:center;padding:20px}
+.overlay .stepline{color:#fff}
+.overlay .mascot{width:min(220px,50vw)}
+
+/* ---- garden (days practised, never wilts) ---- */
+.garden{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;font-size:28px;min-height:36px}
+
+/* ---- print sheets (hidden on screen preview scaled) ---- */
+.sheet{background:#fff;color:#000;border:3px solid var(--ink);width:186mm;height:255mm;overflow:hidden;padding:0;margin:0 auto 16px;transform-origin:top center;position:relative}
+.sheetwrap{width:100%;overflow-x:auto}
+.sheet h2{font-size:18pt;margin:4mm 6mm 2mm}
+.sheet p{margin:0 6mm 3mm;font-size:10.5pt}
+.sticks{display:grid;grid-template-columns:repeat(6,1fr);gap:3mm 2mm;padding:2mm 6mm}
+.sticks .s{display:grid;place-items:center;height:26mm;border:0.3mm dashed #666;border-radius:3mm}
+.sticks svg{width:21mm;height:21mm}
+.cards{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:4mm;height:calc(255mm - 18mm);padding:0 4mm}
+.pcard{border:0.4mm dashed #333;border-radius:4mm;padding:3mm;display:flex;flex-direction:column;align-items:center;gap:1.5mm;overflow:hidden}
+.pcard .cn{font-size:20pt;font-weight:900;display:flex;gap:3mm;align-items:center}
+.pcard .diagram{width:42mm}
+.pcard .diagram svg{border:0.3mm solid #000}
+.pcard .fl{font-size:9.5pt;font-weight:800;display:flex;gap:2mm;flex-wrap:wrap;justify-content:center}
+.pcard .fl .fbadge{width:7mm;height:7mm;font-size:10pt;border-width:0.5mm}
+.pcard .pt{font-size:9.5pt;font-weight:800;text-align:center}
+@media print{
+  @page{size:auto;margin:10mm}
+  html,body{background:#fff!important;height:auto!important;overflow:visible!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #app{display:block;height:auto;max-width:none}
+  .topbar,.caption,.noprint,.tabs,.skip,.confetti,.overlay{display:none!important}
+  #screen{display:block;overflow:visible;padding:0}
+  #screen>*{max-width:none}
+  .card{border:0;box-shadow:none;padding:0}
+  .sheetwrap{overflow:visible}
+  .sheet{border:0;margin:0 auto;break-after:page;page-break-after:always;transform:none!important}
+  .sheet:last-child{break-after:auto;page-break-after:auto}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{animation:none!important;transition:none!important}
+@media (min-width:820px) and (min-aspect-ratio:5/4){.songlayout{display:grid;grid-template-columns:minmax(250px,340px) 1fr;gap:18px;align-items:start}.songlayout .karaoke{max-height:58vh;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}}
+@media (max-width:560px){.opts{grid-template-columns:1fr}.opt{min-height:110px}.topbar{gap:6px;padding:8px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#screen">Skip to content</a>
+<div id="app">
+  <header class="topbar" id="topbar"></header>
+  <main id="screen" tabindex="-1" aria-live="off"></main>
+  <div class="actionbar" id="actionbar"></div>
+  <div class="caption" id="caption" role="status" aria-live="polite"><span class="cap-ico" aria-hidden="true">💬</span><span id="captionText">Welcome to Uke Buddies!</span></div>
+</div>
+<noscript><p style="padding:24px;font:20px sans-serif">Uke Buddies needs JavaScript. Please turn it on.</p></noscript>
+<!-- ===== LESSON CONTENT (editable JSON): levels, lessons, songs, chords, instrument ===== -->
+<script type="application/json" id="content">
+{
+ "_readme": "EDIT ME. All lesson content lives here. To add a song, copy one entry in \"songs\" (public-domain songs only!) and add its id to a lesson step {\"t\":\"song\",\"song\":\"your-id\"}. Keep on-screen sentences (\"say\") to 8 words or fewer.",
+ "defaultInstrument": "ukulele",
+ "instruments": {
+  "ukulele": {
+   "name": "Ukulele",
+   "strings": [
+    {
+     "name": "G",
+     "midi": 67,
+     "lowMidi": 55,
+     "word": "My"
+    },
+    {
+     "name": "C",
+     "midi": 60,
+     "word": "Dog"
+    },
+    {
+     "name": "E",
+     "midi": 64,
+     "word": "Has"
+    },
+    {
+     "name": "A",
+     "midi": 69,
+     "word": "Fleas"
+    }
+   ],
+   "_stringsNote": "Strings are listed in diagram order, left to right for a right-handed player. midi = open-string note (60 = middle C). lowMidi = the low-G alternative. For GUITAR: list 6 strings E2 A2 D3 G3 B3 E4 (midi 40 45 50 55 59 64) and 6-number fret arrays in chords.",
+   "tuningSong": "My Dog Has Fleas",
+   "sizes": {
+    "soprano": {
+     "label": "Soprano",
+     "frets": 12
+    },
+    "concert": {
+     "label": "Concert",
+     "frets": 15
+    },
+    "tenor": {
+     "label": "Tenor",
+     "frets": 17
+    }
+   },
+   "diagramFrets": 4
+  }
+ },
+ "fingers": {
+  "1": {
+   "name": "Pointer",
+   "color": "#F0E442",
+   "text": "#1D2140"
+  },
+  "2": {
+   "name": "Middle",
+   "color": "#56B4E9",
+   "text": "#1D2140"
+  },
+  "3": {
+   "name": "Ring",
+   "color": "#E8743B",
+   "text": "#1D2140"
+  },
+  "4": {
+   "name": "Pinky",
+   "color": "#CC79A7",
+   "text": "#1D2140"
+  }
+ },
+ "chords": {
+  "C": {
+   "name": "C",
+   "num": 1,
+   "color": "#0072B2",
+   "text": "#FFFFFF",
+   "shape": "circle",
+   "frets": [
+    0,
+    0,
+    0,
+    3
+   ],
+   "fingers": [
+    0,
+    0,
+    0,
+    3
+   ],
+   "sticker": "Blue dot: A string, fret 3",
+   "tip": "Press like a bubble, not a rock.",
+   "fingerTips": {
+    "3": "Ring finger: tiptoe, close to the fret."
+   },
+   "alts": [
+    [
+     5,
+     4,
+     3,
+     3
+    ]
+   ]
+  },
+  "Am": {
+   "name": "Am",
+   "num": 2,
+   "color": "#E69F00",
+   "text": "#1D2140",
+   "shape": "square",
+   "frets": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "fingers": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "sticker": "Orange square: G string, fret 2",
+   "tip": "Middle finger. Soft bubble press.",
+   "fingerTips": {
+    "2": "Middle finger: tiptoe, close to the fret."
+   }
+  },
+  "F": {
+   "name": "F",
+   "num": 3,
+   "color": "#009E73",
+   "text": "#1D2140",
+   "shape": "triangle",
+   "frets": [
+    2,
+    0,
+    1,
+    0
+   ],
+   "fingers": [
+    2,
+    0,
+    1,
+    0
+   ],
+   "sticker": "Green triangle: G fret 2, E fret 1",
+   "tip": "Two fingers. Keep them curved.",
+   "fingerTips": {
+    "1": "Pointer: curve it, lift the knuckle.",
+    "2": "Middle: tiptoe, close to the fret."
+   },
+   "alts": [
+    [
+     5,
+     5,
+     5,
+     3
+    ]
+   ]
+  },
+  "G7": {
+   "name": "G7",
+   "num": 4,
+   "color": "#CC79A7",
+   "text": "#1D2140",
+   "shape": "diamond",
+   "frets": [
+    0,
+    2,
+    1,
+    2
+   ],
+   "fingers": [
+    0,
+    2,
+    1,
+    3
+   ],
+   "sticker": "Pink diamond: C 2, E 1, A 2",
+   "tip": "Three fingers, like a tiny triangle.",
+   "fingerTips": {
+    "1": "Pointer: curve it on the E string.",
+    "2": "Middle: curve it on the C string.",
+    "3": "Ring: curve it on the A string."
+   }
+  }
+ },
+ "patterns": {
+  "DDDD": {
+   "label": "Down, down, down, down",
+   "steps": [
+    "D",
+    "D",
+    "D",
+    "D"
+   ]
+  },
+  "DDUD": {
+   "label": "Down, down, UP, down",
+   "steps": [
+    "D",
+    "D",
+    "U",
+    "D"
+   ]
+  },
+  "D": {
+   "label": "Down",
+   "steps": [
+    "D"
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "head",
+   "say": "Head"
+  },
+  {
+   "id": "pegs",
+   "say": "Tuning pegs"
+  },
+  {
+   "id": "neck",
+   "say": "Neck"
+  },
+  {
+   "id": "frets",
+   "say": "Frets"
+  },
+  {
+   "id": "hole",
+   "say": "Sound hole"
+  },
+  {
+   "id": "bridge",
+   "say": "Bridge"
+  },
+  {
+   "id": "strings",
+   "say": "Strings"
+  }
+ ],
+ "levels": [
+  {
+   "id": 0,
+   "title": "Meet Uke",
+   "icon": "👋",
+   "blurb": "Say hello to your ukulele",
+   "lessons": [
+    {
+     "id": "0.1",
+     "title": "Parts of your uke",
+     "icon": "🔎",
+     "steps": [
+      {
+       "t": "info",
+       "icon": "👋",
+       "say": "Hi! I'm Plink!"
+      },
+      {
+       "t": "info",
+       "icon": "🎶",
+       "say": "This is your ukulele!",
+       "art": "uke"
+      },
+      {
+       "t": "parts",
+       "icon": "👆",
+       "say": "Tap each part to learn."
+      }
+     ]
+    },
+    {
+     "id": "0.2",
+     "title": "Rest and play",
+     "icon": "🛋️",
+     "steps": [
+      {
+       "t": "info",
+       "icon": "🛋️",
+       "say": "Rest position: uke on your lap.",
+       "art": "rest"
+      },
+      {
+       "t": "info",
+       "icon": "🤗",
+       "say": "Play position: hug it close.",
+       "art": "play"
+      },
+      {
+       "t": "quiz",
+       "icon": "🎮",
+       "say": "Rest or play? You choose!",
+       "rounds": [
+        {
+         "say": "Show me REST position!",
+         "options": [
+          {
+           "icon": "🛋️",
+           "label": "Rest"
+          },
+          {
+           "icon": "🤗",
+           "label": "Play"
+          }
+         ],
+         "answer": 0
+        },
+        {
+         "say": "Now PLAY position!",
+         "options": [
+          {
+           "icon": "🛋️",
+           "label": "Rest"
+          },
+          {
+           "icon": "🤗",
+           "label": "Play"
+          }
+         ],
+         "answer": 1
+        },
+        {
+         "say": "REST position again!",
+         "options": [
+          {
+           "icon": "🛋️",
+           "label": "Rest"
+          },
+          {
+           "icon": "🤗",
+           "label": "Play"
+          }
+         ],
+         "answer": 0
+        },
+        {
+         "say": "PLAY position, ready?",
+         "options": [
+          {
+           "icon": "🛋️",
+           "label": "Rest"
+          },
+          {
+           "icon": "🤗",
+           "label": "Play"
+          }
+         ],
+         "answer": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "0.3",
+     "title": "Left and right",
+     "icon": "🤚",
+     "steps": [
+      {
+       "t": "info",
+       "icon": "🤚",
+       "say": "{FretHand} hand holds the neck."
+      },
+      {
+       "t": "info",
+       "icon": "👋",
+       "say": "{StrumHand} hand strums the strings."
+      },
+      {
+       "t": "quiz",
+       "icon": "🎮",
+       "say": "Hand game! Tap the hand.",
+       "rounds": [
+        {
+         "say": "Wave your LEFT hand!",
+         "options": [
+          {
+           "icon": "🤚",
+           "label": "Left"
+          },
+          {
+           "icon": "✋",
+           "label": "Right"
+          }
+         ],
+         "answer": 0
+        },
+        {
+         "say": "Wave your RIGHT hand!",
+         "options": [
+          {
+           "icon": "🤚",
+           "label": "Left"
+          },
+          {
+           "icon": "✋",
+           "label": "Right"
+          }
+         ],
+         "answer": 1
+        },
+        {
+         "say": "Which hand strums?",
+         "options": [
+          {
+           "icon": "🤚",
+           "label": "Left"
+          },
+          {
+           "icon": "✋",
+           "label": "Right"
+          }
+         ],
+         "answer": "strumHand"
+        },
+        {
+         "say": "Which hand holds the neck?",
+         "options": [
+          {
+           "icon": "🤚",
+           "label": "Left"
+          },
+          {
+           "icon": "✋",
+           "label": "Right"
+          }
+         ],
+         "answer": "fretHand"
+        },
+        {
+         "say": "Wave your LEFT hand!",
+         "options": [
+          {
+           "icon": "🤚",
+           "label": "Left"
+          },
+          {
+           "icon": "✋",
+           "label": "Right"
+          }
+         ],
+         "answer": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "0.4",
+     "title": "First sounds",
+     "icon": "🎵",
+     "steps": [
+      {
+       "t": "info",
+       "icon": "👍",
+       "say": "Brush down with your thumb."
+      },
+      {
+       "t": "strum",
+       "icon": "🎵",
+       "say": "Brush down. Listen!",
+       "chord": "open",
+       "pattern": "D",
+       "bpm": 0,
+       "hits": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "title": "Tune Up",
+   "icon": "🎚️",
+   "blurb": "Sing and tune each string",
+   "lessons": [
+    {
+     "id": "1.1",
+     "title": "My Dog Has Fleas",
+     "icon": "🐶",
+     "steps": [
+      {
+       "t": "info",
+       "icon": "🐶",
+       "say": "Four strings. Four words!"
+      },
+      {
+       "t": "tuneSong",
+       "icon": "🎤",
+       "say": "Sing: My Dog Has Fleas!"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "title": "Tune G: My",
+     "icon": "🎚️",
+     "steps": [
+      {
+       "t": "info",
+       "icon": "🎚️",
+       "say": "G is nearest your chin."
+      },
+      {
+       "t": "tune",
+       "icon": "🎚️",
+       "say": "Pluck the G string.",
+       "string": 0
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "title": "Tune C: Dog",
+     "icon": "🎚️",
+     "steps": [
+      {
+       "t": "info",
+       "icon": "🎚️",
+       "say": "C is next. Dog!"
+      },
+      {
+       "t": "tune",
+       "icon": "🎚️",
+       "say": "Pluck the C string.",
+       "string": 1
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "title": "Tune E: Has",
+     "icon": "🎚️",
+     "steps": [
+      {
+       "t": "info",
+       "icon": "🎚️",
+       "say": "E is next. Has!"
+      },
+      {
+       "t": "tune",
+       "icon": "🎚️",
+       "say": "Pluck the E string.",
+       "string": 2
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "title": "Tune A: Fleas",
+     "icon": "🎚️",
+     "steps": [
+      {
+       "t": "info",
+       "icon": "🎚️",
+       "say": "A is last. Fleas!"
+      },
+      {
+       "t": "tune",
+       "icon": "🎚️",
+       "say": "Pluck the A string.",
+       "string": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "title": "Steady Beat",
+   "icon": "🥁",
+   "blurb": "Clap, tap, then strum",
+   "lessons": [
+    {
+     "id": "2.1",
+     "title": "Clap the beat",
+     "icon": "👏",
+     "steps": [
+      {
+       "t": "info",
+       "icon": "🐢",
+       "say": "Clap when the turtle steps."
+      },
+      {
+       "t": "beat",
+       "icon": "👏",
+       "say": "Clap with the turtle!",
+       "mode": "clap",
+       "bpm": 60,
+       "beats": 12,
+       "animal": "🐢"
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "title": "Tap the beat",
+     "icon": "👆",
+     "steps": [
+      {
+       "t": "beat",
+       "icon": "👆",
+       "say": "Tap the big button!",
+       "mode": "tap",
+       "bpm": 60,
+       "beats": 12,
+       "animal": "🐢"
+      },
+      {
+       "t": "beat",
+       "icon": "👆",
+       "say": "Tap a little faster!",
+       "mode": "tap",
+       "bpm": 70,
+       "beats": 12,
+       "animal": "🐇"
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "title": "Strum the beat",
+     "icon": "🎵",
+     "steps": [
+      {
+       "t": "info",
+       "icon": "⬇️",
+       "say": "Strum down. Thumb or finger."
+      },
+      {
+       "t": "beat",
+       "icon": "🎵",
+       "say": "Strum open strings. Down!",
+       "mode": "strum",
+       "bpm": 60,
+       "beats": 12,
+       "animal": "🐢"
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "title": "A little faster",
+     "icon": "🐇",
+     "steps": [
+      {
+       "t": "beat",
+       "icon": "🎵",
+       "say": "Strum down with the bunny!",
+       "mode": "strum",
+       "bpm": 80,
+       "beats": 16,
+       "animal": "🐇"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "title": "First Chord: C",
+   "icon": "🔵",
+   "blurb": "One finger. One chord!",
+   "lessons": [
+    {
+     "id": "3.1",
+     "title": "Meet C",
+     "icon": "🔵",
+     "steps": [
+      {
+       "t": "chordIntro",
+       "icon": "🔵",
+       "say": "Meet the C chord!",
+       "chord": "C"
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "title": "Make C",
+     "icon": "🔵",
+     "steps": [
+      {
+       "t": "chord",
+       "icon": "🔵",
+       "say": "Make C. Strum down once!",
+       "chord": "C"
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "title": "Strum C",
+     "icon": "🎵",
+     "steps": [
+      {
+       "t": "strum",
+       "icon": "🎵",
+       "say": "Strum C with the beat!",
+       "chord": "C",
+       "pattern": "DDDD",
+       "bpm": 60,
+       "bars": 4
+      },
+      {
+       "t": "strum",
+       "icon": "🎵",
+       "say": "Again, a little faster!",
+       "chord": "C",
+       "pattern": "DDDD",
+       "bpm": 70,
+       "bars": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "title": "Am and Magic Moves",
+   "icon": "🟧",
+   "blurb": "Switch chords on the count",
+   "lessons": [
+    {
+     "id": "4.1",
+     "title": "Meet Am",
+     "icon": "🟧",
+     "steps": [
+      {
+       "t": "chordIntro",
+       "icon": "🟧",
+       "say": "Meet the Am chord!",
+       "chord": "Am"
+      },
+      {
+       "t": "chord",
+       "icon": "🟧",
+       "say": "Make Am. Strum down once!",
+       "chord": "Am"
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "title": "Strum Am",
+     "icon": "🎵",
+     "steps": [
+      {
+       "t": "strum",
+       "icon": "🎵",
+       "say": "Strum Am with the beat!",
+       "chord": "Am",
+       "pattern": "DDDD",
+       "bpm": 60,
+       "bars": 4
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "title": "Magic move!",
+     "icon": "✨",
+     "steps": [
+      {
+       "t": "info",
+       "icon": "✨",
+       "say": "Switch chords on the count!"
+      },
+      {
+       "t": "magic",
+       "icon": "✨",
+       "say": "Magic move: C to Am!",
+       "chords": [
+        "C",
+        "Am"
+       ],
+       "bpm": 50,
+       "bars": 4
+      }
+     ]
+    },
+    {
+     "id": "4.4",
+     "title": "Magic move 2",
+     "icon": "✨",
+     "steps": [
+      {
+       "t": "magic",
+       "icon": "✨",
+       "say": "Magic move, a bit faster!",
+       "chords": [
+        "C",
+        "Am"
+       ],
+       "bpm": 60,
+       "bars": 6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "title": "F and the Strum",
+   "icon": "🟩",
+   "blurb": "A new chord and a new rhythm",
+   "lessons": [
+    {
+     "id": "5.1",
+     "title": "Meet F",
+     "icon": "🟩",
+     "steps": [
+      {
+       "t": "chordIntro",
+       "icon": "🟩",
+       "say": "Meet the F chord!",
+       "chord": "F"
+      },
+      {
+       "t": "chord",
+       "icon": "🟩",
+       "say": "Make F. Strum down once!",
+       "chord": "F"
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "title": "Strum F",
+     "icon": "🎵",
+     "steps": [
+      {
+       "t": "strum",
+       "icon": "🎵",
+       "say": "Strum F with the beat!",
+       "chord": "F",
+       "pattern": "DDDD",
+       "bpm": 60,
+       "bars": 4
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "title": "Down-down-up-down",
+     "icon": "↕️",
+     "steps": [
+      {
+       "t": "info",
+       "icon": "↕️",
+       "say": "Down, down, UP, down!"
+      },
+      {
+       "t": "strum",
+       "icon": "↕️",
+       "say": "Try the new strum on C!",
+       "chord": "C",
+       "pattern": "DDUD",
+       "bpm": 60,
+       "bars": 4
+      },
+      {
+       "t": "strum",
+       "icon": "↕️",
+       "say": "Now the new strum on F!",
+       "chord": "F",
+       "pattern": "DDUD",
+       "bpm": 60,
+       "bars": 4
+      }
+     ]
+    },
+    {
+     "id": "5.4",
+     "title": "Magic move to F",
+     "icon": "✨",
+     "steps": [
+      {
+       "t": "magic",
+       "icon": "✨",
+       "say": "Magic move: C to F!",
+       "chords": [
+        "C",
+        "F"
+       ],
+       "bpm": 50,
+       "bars": 4
+      },
+      {
+       "t": "magic",
+       "icon": "✨",
+       "say": "Magic move: Am to F!",
+       "chords": [
+        "Am",
+        "F"
+       ],
+       "bpm": 50,
+       "bars": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "title": "G7 and Four Chords",
+   "icon": "🟪",
+   "blurb": "C, Am, F, G7: the magic four",
+   "lessons": [
+    {
+     "id": "6.1",
+     "title": "Meet G7",
+     "icon": "🟪",
+     "steps": [
+      {
+       "t": "chordIntro",
+       "icon": "🟪",
+       "say": "Meet the G7 chord!",
+       "chord": "G7"
+      },
+      {
+       "t": "chord",
+       "icon": "🟪",
+       "say": "Make G7. Strum down once!",
+       "chord": "G7"
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "title": "Strum G7",
+     "icon": "🎵",
+     "steps": [
+      {
+       "t": "strum",
+       "icon": "🎵",
+       "say": "Strum G7 with the beat!",
+       "chord": "G7",
+       "pattern": "DDDD",
+       "bpm": 60,
+       "bars": 4
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "title": "Move to G7",
+     "icon": "✨",
+     "steps": [
+      {
+       "t": "magic",
+       "icon": "✨",
+       "say": "Magic move: F to G7!",
+       "chords": [
+        "F",
+        "G7"
+       ],
+       "bpm": 50,
+       "bars": 4
+      },
+      {
+       "t": "magic",
+       "icon": "✨",
+       "say": "Magic move: C to G7!",
+       "chords": [
+        "C",
+        "G7"
+       ],
+       "bpm": 50,
+       "bars": 4
+      }
+     ]
+    },
+    {
+     "id": "6.4",
+     "title": "The magic four",
+     "icon": "🌈",
+     "steps": [
+      {
+       "t": "info",
+       "icon": "🌈",
+       "say": "C, Am, F, G7. All four!"
+      },
+      {
+       "t": "magic",
+       "icon": "🌈",
+       "say": "Play all four chords!",
+       "chords": [
+        "C",
+        "Am",
+        "F",
+        "G7"
+       ],
+       "bpm": 50,
+       "bars": 8
+      }
+     ]
+    },
+    {
+     "id": "6.5",
+     "title": "Four chords + strum",
+     "icon": "🌈",
+     "steps": [
+      {
+       "t": "magic",
+       "icon": "🌈",
+       "say": "All four, down-down-up-down!",
+       "chords": [
+        "C",
+        "Am",
+        "F",
+        "G7"
+       ],
+       "bpm": 60,
+       "bars": 8,
+       "pattern": "DDUD"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "title": "Song Stage",
+   "icon": "🎤",
+   "blurb": "Play whole songs!",
+   "lessons": [
+    {
+     "id": "7.1",
+     "title": "Twinkle Twinkle",
+     "icon": "⭐",
+     "steps": [
+      {
+       "t": "song",
+       "icon": "👂",
+       "say": "Listen to the song first.",
+       "song": "twinkle",
+       "mode": "listen"
+      },
+      {
+       "t": "song",
+       "icon": "🎤",
+       "say": "Now you play and sing!",
+       "song": "twinkle",
+       "mode": "play"
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "title": "Row and Mary",
+     "icon": "🚣",
+     "steps": [
+      {
+       "t": "song",
+       "icon": "🚣",
+       "say": "Row, row, row your boat!",
+       "song": "row",
+       "mode": "play"
+      },
+      {
+       "t": "song",
+       "icon": "🐑",
+       "say": "Mary had a little lamb!",
+       "song": "mary",
+       "mode": "play"
+      }
+     ]
+    },
+    {
+     "id": "7.3",
+     "title": "London and Jacques",
+     "icon": "🌉",
+     "steps": [
+      {
+       "t": "song",
+       "icon": "🌉",
+       "say": "London Bridge is falling down!",
+       "song": "london",
+       "mode": "play"
+      },
+      {
+       "t": "song",
+       "icon": "🔔",
+       "say": "Frère Jacques, ding dang dong!",
+       "song": "jacques",
+       "mode": "play"
+      }
+     ]
+    },
+    {
+     "id": "7.4",
+     "title": "Old MacDonald",
+     "icon": "🐮",
+     "steps": [
+      {
+       "t": "song",
+       "icon": "👂",
+       "say": "Listen to the farm song.",
+       "song": "macdonald",
+       "mode": "listen"
+      },
+      {
+       "t": "song",
+       "icon": "🐮",
+       "say": "Now you play and sing!",
+       "song": "macdonald",
+       "mode": "play"
+      }
+     ]
+    },
+    {
+     "id": "7.5",
+     "title": "If You're Happy",
+     "icon": "😀",
+     "steps": [
+      {
+       "t": "song",
+       "icon": "👂",
+       "say": "Listen to the happy song.",
+       "song": "happy",
+       "mode": "listen"
+      },
+      {
+       "t": "song",
+       "icon": "😀",
+       "say": "Now you play and sing!",
+       "song": "happy",
+       "mode": "play"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "songs": {
+  "twinkle": {
+   "title": "Twinkle Twinkle Little Star",
+   "icon": "⭐",
+   "bpm": 60,
+   "bars": [
+    {
+     "c": "C",
+     "l": "Twin-kle twin-kle"
+    },
+    {
+     "c": "C",
+     "l": "lit-tle star"
+    },
+    {
+     "c": "F",
+     "l": "How I won-der"
+    },
+    {
+     "c": "C",
+     "l": "what you are"
+    },
+    {
+     "c": "F",
+     "l": "Up a-bove the"
+    },
+    {
+     "c": "C",
+     "l": "world so high"
+    },
+    {
+     "c": "G7",
+     "l": "Like a dia-mond"
+    },
+    {
+     "c": "C",
+     "l": "in the sky"
+    },
+    {
+     "c": "C",
+     "l": "Twin-kle twin-kle"
+    },
+    {
+     "c": "C",
+     "l": "lit-tle star"
+    },
+    {
+     "c": "F",
+     "l": "How I won-der"
+    },
+    {
+     "c": "C",
+     "l": "what you are"
+    }
+   ]
+  },
+  "row": {
+   "title": "Row, Row, Row Your Boat",
+   "icon": "🚣",
+   "bpm": 60,
+   "bars": [
+    {
+     "c": "C",
+     "l": "Row, row, row your boat"
+    },
+    {
+     "c": "C",
+     "l": "Gent-ly down the stream"
+    },
+    {
+     "c": "C",
+     "l": "Mer-ri-ly, mer-ri-ly"
+    },
+    {
+     "c": "G7",
+     "l": "Mer-ri-ly, mer-ri-ly"
+    },
+    {
+     "c": "C",
+     "l": "Life is but a dream"
+    },
+    {
+     "c": "C",
+     "l": "(strum and smile!)"
+    }
+   ]
+  },
+  "mary": {
+   "title": "Mary Had a Little Lamb",
+   "icon": "🐑",
+   "bpm": 60,
+   "bars": [
+    {
+     "c": "C",
+     "l": "Ma-ry had a"
+    },
+    {
+     "c": "C",
+     "l": "lit-tle lamb"
+    },
+    {
+     "c": "G7",
+     "l": "lit-tle lamb"
+    },
+    {
+     "c": "C",
+     "l": "lit-tle lamb"
+    },
+    {
+     "c": "C",
+     "l": "Ma-ry had a"
+    },
+    {
+     "c": "C",
+     "l": "lit-tle lamb"
+    },
+    {
+     "c": "G7",
+     "l": "its fleece was"
+    },
+    {
+     "c": "C",
+     "l": "white as snow"
+    }
+   ]
+  },
+  "london": {
+   "title": "London Bridge",
+   "icon": "🌉",
+   "bpm": 60,
+   "bars": [
+    {
+     "c": "C",
+     "l": "Lon-don Bridge is"
+    },
+    {
+     "c": "C",
+     "l": "fall-ing down"
+    },
+    {
+     "c": "G7",
+     "l": "fall-ing down"
+    },
+    {
+     "c": "C",
+     "l": "fall-ing down"
+    },
+    {
+     "c": "C",
+     "l": "Lon-don Bridge is"
+    },
+    {
+     "c": "C",
+     "l": "fall-ing down"
+    },
+    {
+     "c": "F",
+     "l": "my fair"
+    },
+    {
+     "c": "C",
+     "l": "la-dy"
+    }
+   ]
+  },
+  "jacques": {
+   "title": "Frère Jacques",
+   "icon": "🔔",
+   "bpm": 60,
+   "bars": [
+    {
+     "c": "C",
+     "l": "Frè-re Jac-ques"
+    },
+    {
+     "c": "C",
+     "l": "Frè-re Jac-ques"
+    },
+    {
+     "c": "G7",
+     "l": "Dor-mez-vous?"
+    },
+    {
+     "c": "C",
+     "l": "Dor-mez-vous?"
+    },
+    {
+     "c": "F",
+     "l": "Son-nez les ma-ti-nes"
+    },
+    {
+     "c": "C",
+     "l": "Son-nez les ma-ti-nes"
+    },
+    {
+     "c": "G7",
+     "l": "Din, dan, don"
+    },
+    {
+     "c": "C",
+     "l": "Din, dan, don"
+    }
+   ]
+  },
+  "macdonald": {
+   "title": "Old MacDonald",
+   "icon": "🐮",
+   "bpm": 60,
+   "bars": [
+    {
+     "c": "C",
+     "l": "Old Mac-Don-ald"
+    },
+    {
+     "c": "C",
+     "l": "had a farm"
+    },
+    {
+     "c": "G7",
+     "l": "E-I-E-I"
+    },
+    {
+     "c": "C",
+     "l": "O!"
+    },
+    {
+     "c": "C",
+     "l": "And on that farm"
+    },
+    {
+     "c": "C",
+     "l": "he had a cow"
+    },
+    {
+     "c": "G7",
+     "l": "E-I-E-I"
+    },
+    {
+     "c": "C",
+     "l": "O!"
+    },
+    {
+     "c": "C",
+     "l": "With a moo-moo here"
+    },
+    {
+     "c": "F",
+     "l": "and a moo-moo there"
+    },
+    {
+     "c": "Am",
+     "l": "Here a moo, there a moo"
+    },
+    {
+     "c": "G7",
+     "l": "Ev-ery-where a moo-moo"
+    },
+    {
+     "c": "C",
+     "l": "Old Mac-Don-ald"
+    },
+    {
+     "c": "G7",
+     "l": "E-I-E-I-O!"
+    }
+   ]
+  },
+  "happy": {
+   "title": "If You're Happy and You Know It",
+   "icon": "😀",
+   "bpm": 60,
+   "bars": [
+    {
+     "c": "C",
+     "l": "If you're hap-py"
+    },
+    {
+     "c": "C",
+     "l": "and you know it"
+    },
+    {
+     "c": "G7",
+     "l": "clap your hands!"
+    },
+    {
+     "c": "C",
+     "l": "(clap clap)"
+    },
+    {
+     "c": "C",
+     "l": "If you're hap-py"
+    },
+    {
+     "c": "Am",
+     "l": "and you know it"
+    },
+    {
+     "c": "G7",
+     "l": "clap your hands!"
+    },
+    {
+     "c": "C",
+     "l": "(clap clap)"
+    },
+    {
+     "c": "F",
+     "l": "If you're hap-py"
+    },
+    {
+     "c": "C",
+     "l": "and you know it"
+    },
+    {
+     "c": "G7",
+     "l": "and you real-ly"
+    },
+    {
+     "c": "C",
+     "l": "want to show it"
+    },
+    {
+     "c": "C",
+     "l": "If you're hap-py"
+    },
+    {
+     "c": "G7",
+     "l": "and you know it"
+    },
+    {
+     "c": "C",
+     "l": "clap your hands!"
+    }
+   ]
+  }
+ },
+ "tips": {
+  "pegs": [
+   "Turn tuning pegs slowly. Small turns make big changes.",
+   "Tighter string = higher note. Looser string = lower note.",
+   "Always tune UP to the note: if you go past, loosen a bit and tighten again."
+  ],
+  "newStrings": [
+   "New strings stretch and go out of tune for a few days. This is normal!",
+   "Gently pull each string up a little (about 1 cm) in the middle, then retune. Repeat a few times.",
+   "Retune at the start of every practice."
+  ],
+  "fingers": [
+   "Sore fingertips are normal at first! Stop when it hurts, and rest. Hard skin (calluses) grows in about 2 weeks.",
+   "Practise 5 to 10 minutes, once or twice a day. Short and often beats long and rare.",
+   "Press near the fret (not on top of it) with a curved fingertip. Soft pressure is enough."
+  ],
+  "grownups": [
+   "Sit nearby for the first lesson, then let your child lead.",
+   "Praise effort and steady beats, not perfection.",
+   "No microphone? Every exercise has an \"I did it!\" button. Nothing is blocked."
+  ]
+ },
+ "_altsNote": "Optional per-chord \"alts\": extra voicings (fret arrays) the listener also accepts. Templates are built from fret numbers, so no chroma vectors are ever typed by hand."
+}</script>
+<script>
+"use strict";
+/* =====================================================================
+ * MODULE: THEORY + CHORD MATCHER + LISTENER   (pure logic, no DOM)
+ * Everything the "ears" do lives here so the hidden test harness can run
+ * exactly the same code on synthesized audio as the live mic does.
+ * ===================================================================== */
+const Theory = (() => {
+  const NOTE_NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+  const midiToFreq = m => 440 * Math.pow(2, (m - 69) / 12);
+  const freqToMidi = f => 69 + 12 * Math.log2(f / 440);
+  const cents = (f, ref) => 1200 * Math.log2(f / ref);
+
+  /* CHROMA TEMPLATES ---------------------------------------------------
+   * A template is a 12-number vector (index 0 = C, 1 = C#, ... 11 = B).
+   * We build it from the real fingering (open-string MIDI notes + frets),
+   * so a guitar or a different uke voicing needs NO hand-written vectors.
+   * Each sounded note also adds its overtones, because a plucked string
+   * does not only make its own pitch: HARMONICS[h] is the relative energy
+   * of overtone h+1 (1 = fundamental, 2 = octave, 3 = octave+fifth ...).
+   * Raise the later values if your instrument sounds "bright", lower them
+   * if it sounds "mellow". Tuning knob #1.                               */
+  const HARMONICS = [1.0, 0.5, 0.3, 0.15, 0.08];
+  function template(openMidis, frets, harmonics = HARMONICS) {
+    const v = new Array(12).fill(0);
+    openMidis.forEach((open, i) => {
+      const f = frets[i];
+      if (f == null || f < 0) return;            // -1 / null = muted string
+      const midi = open + f;
+      harmonics.forEach((w, h) => {
+        const semis = Math.round(12 * Math.log2(h + 1)); // 0,12,19,24,28
+        v[(((midi + semis) % 12) + 12) % 12] += w;
+      });
+    });
+    return normalize(v);
+  }
+  function normalize(v) {
+    const n = Math.sqrt(v.reduce((s, x) => s + x * x, 0)) || 1;
+    return v.map(x => x / n);
+  }
+  function cosine(a, b) {
+    let d = 0, na = 0, nb = 0;
+    for (let i = 0; i < a.length; i++) { d += a[i] * b[i]; na += a[i] * a[i]; nb += b[i] * b[i]; }
+    return d / (Math.sqrt(na * nb) || 1);
+  }
+  const median = arr => { const s = [...arr].sort((a, b) => a - b); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+  return { NOTE_NAMES, midiToFreq, freqToMidi, cents, template, normalize, cosine, median, HARMONICS };
+})();
+
+/* THRESHOLDS -----------------------------------------------------------
+ * All the numbers a teacher/developer might want to tune live here.      */
+const LISTEN = {
+  FRAME: 8192,           // analysis window (samples). 8192 @44.1k = 186 ms, 5 Hz bins: needed to separate uke notes
+  PITCH_FRAME: 4096,     // window handed to pitchy
+  CLARITY_MIN: 0.9,      // pitchy clarity must be >= this to count as a note
+  PITCH_MEDIAN: 5,       // median-smooth the last 5 accepted pitch frames
+  PITCH_MIN_HZ: 70, PITCH_MAX_HZ: 1200,
+  AMBIENT_MS: 2000,      // calibration length when the mic opens
+  ONSET_MIN_RMS: 0.012,  // absolute floor for a strum "spike"
+  ONSET_AMBIENT_MULT: 3, // spike must also exceed this x room noise
+  ONSET_RATIO: 1.8,      // ...and jump this much over the last poll
+  CHROMA_FROM_MS: 150,   // average chroma frames whose window ENDS 150..
+  CHROMA_TO_MS: 450,     //   ..450 ms after the onset = a 300 ms averaging span
+  REFRACTORY_MS: 500,    // ignore new onsets this long after a result
+  COMPRESS: 0.5,         // chroma ^ 0.5 before matching: quiet chord tones (high strings die away first) still count
+  ACCEPT: 0.75,          // cosine similarity >= 0.75  -> chord accepted
+  ALMOST: 0.60,          // 0.60..0.75 -> gentle "almost!" band
+  WIN_MARGIN: 0.02,      // expected chord must also be (within this of) the best-scoring chord
+  BUZZ_RATIO: 0.5,       // a fretted note whose chroma is < 50% of its template share = buzzy/muted
+  BUZZ_GAIN: 0.02,       // ...or: the chord matches this much BETTER when that finger's string is removed from the template
+  BUZZ_MIN_SIM: 0.5      // only talk about buzz if it was at least a chord-like attempt
+};
+
+/* CHORD MATCHER ------------------------------------------------------ */
+const Matcher = (() => {
+  let tpl = {};
+  const squash = v => Theory.normalize(v.map(x => Math.pow(Math.max(0, x), LISTEN.COMPRESS)));                     // chordId -> {vec, fretted:[{string,finger,pc}]}
+  function build(instrument, chords) {
+    const opens = instrument.strings.map(s => s.midi);
+    tpl = {};
+    for (const [id, c] of Object.entries(chords)) {
+      const fretted = [];
+      c.frets.forEach((f, i) => {
+        if (f > 0) {
+          const without = c.frets.map((x, k) => k === i ? -1 : x);       // same chord, but this finger's string silent
+          fretted.push({ string: i, finger: c.fingers[i], pc: (opens[i] + f) % 12, alt: squash(Theory.template(opens, without)) });
+        }
+      });
+      // main voicing + any alternative voicings (c.alts): a chord matches if ANY voicing matches
+      const vecs = [c.frets, ...(c.alts || [])].map(fr => squash(Theory.template(opens, fr)));
+      tpl[id] = { vec: vecs[0], vecs, fretted };
+    }
+    return tpl;
+  }
+  function scores(chroma) {
+    const out = {};
+    const nc = squash(chroma);
+    for (const id in tpl) out[id] = Math.max(...tpl[id].vecs.map(v => Theory.cosine(nc, v)));
+    return out;
+  }
+  /* judge(): expected chord vs. what was heard -> {verdict, sim, best, buzzFinger} */
+  function judge(chroma, expected) {
+    const sc = scores(chroma);
+    let best = null; for (const id in sc) if (best == null || sc[id] > sc[best]) best = id;
+    const sim = sc[expected] ?? 0;
+    const isTop = sim >= sc[best] - LISTEN.WIN_MARGIN;
+    let verdict = 'miss';
+    if (sim >= LISTEN.ACCEPT && isTop) verdict = 'ok';
+    else if (sim >= LISTEN.ALMOST) verdict = 'almost';
+    /* BUZZ / MUTED-STRING DETECTION: two cues, both only if this was a real chord attempt.
+       (1) weak peak: the fretted note's pitch class is < BUZZ_RATIO of what the template expects
+       (2) leave-one-out: removing that finger's string from the template makes the match clearly better */
+    let buzz = null;
+    if (verdict !== 'miss' && sim >= LISTEN.BUZZ_MIN_SIM && tpl[expected]) {
+      const nc = squash(chroma), t = tpl[expected].vec;     // buzz check uses the main (taught) voicing
+      let bestScore = 0;
+      for (const f of tpl[expected].fretted) {
+        const ratio = nc[f.pc] / (t[f.pc] || 1), gain = Theory.cosine(nc, f.alt) - sim;
+        const score = Math.max(ratio < LISTEN.BUZZ_RATIO ? 1 - ratio : 0, gain >= LISTEN.BUZZ_GAIN ? gain * 10 : 0);
+        if (score > bestScore) { bestScore = score; buzz = f.finger; }
+      }
+    }
+    return { verdict, sim, best, scores: sc, buzzFinger: buzz };
+  }
+  return { build, scores, judge, get templates() { return tpl; } };
+})();
+
+/* LISTENER: feed() it audio windows, it returns events.
+ * Used by the live mic loop AND by the test harness (same code path).    */
+class Listener {
+  constructor(libs) {
+    this.libs = libs;               // {PitchDetector, Meyda}
+    this.reset();
+    this.pitchDet = null; this.pitchN = 0;
+  }
+  reset() {
+    this.ambient = 0; this.calib = null;
+    this.state = 'idle'; this.t0 = 0; this.frames = []; this.prevRms = 0; this.lastDone = -1e9;
+    this.pitchHist = [];
+    this.wantPitch = false; this.wantChroma = true;
+  }
+  startCalibration(now) { this.calib = { t: now, rms: [] }; }
+  static rms(buf, n) { let s = 0; const st = buf.length - n; for (let i = st; i < buf.length; i++) s += buf[i] * buf[i]; return Math.sqrt(s / n); }
+  get onsetThreshold() { return Math.max(LISTEN.ONSET_MIN_RMS, this.ambient * LISTEN.ONSET_AMBIENT_MULT); }
+
+  feed(win, sr, now) {
+    const ev = [];
+    const rms = Listener.rms(win, 1024);
+    ev.push({ type: 'level', rms });
+    if (this.calib) {
+      this.calib.rms.push(rms);
+      const prog = Math.min(1, (now - this.calib.t) / LISTEN.AMBIENT_MS);
+      ev.push({ type: 'calib', progress: prog });
+      if (prog >= 1) {
+        const r = [...this.calib.rms].sort((a, b) => a - b);
+        this.ambient = r[Math.floor(r.length * 0.9)] || 0;   // 90th percentile of room noise
+        this.calib = null; ev.push({ type: 'calibrated', ambient: this.ambient });
+      }
+      this.prevRms = rms; return ev;
+    }
+    /* --- single-note pitch (tuner) --- */
+    if (this.wantPitch && this.libs.PitchDetector && rms > Math.max(0.004, this.ambient * 1.5)) {
+      const n = LISTEN.PITCH_FRAME;
+      if (!this.pitchDet) this.pitchDet = this.libs.PitchDetector.forFloat32Array(n);
+      const seg = win.subarray(win.length - n);
+      const [hz, clarity] = this.pitchDet.findPitch(seg, sr);
+      if (clarity >= LISTEN.CLARITY_MIN && hz >= LISTEN.PITCH_MIN_HZ && hz <= LISTEN.PITCH_MAX_HZ) {
+        this.pitchHist.push(hz); if (this.pitchHist.length > LISTEN.PITCH_MEDIAN) this.pitchHist.shift();
+        if (this.pitchHist.length >= 3) ev.push({ type: 'pitch', hz: Theory.median(this.pitchHist), clarity, raw: hz });
+      }
+    } else if (this.wantPitch) { if (rms < Math.max(0.004, this.ambient * 1.5)) this.pitchHist.length = 0; }
+
+    /* --- strum / clap onset + chord chroma --- */
+    const thr = this.onsetThreshold;
+    if (this.state === 'idle') {
+      if (now - this.lastDone > LISTEN.REFRACTORY_MS && rms > thr && rms > this.prevRms * LISTEN.ONSET_RATIO) {
+        this.state = 'collect'; this.t0 = now; this.frames = [];
+        ev.push({ type: 'onset', t: now, rms });
+      }
+    } else if (this.state === 'collect') {
+      const dt = now - this.t0;
+      if (this.wantChroma && this.libs.Meyda && dt >= LISTEN.CHROMA_FROM_MS && dt <= LISTEN.CHROMA_TO_MS) {
+        const M = this.libs.Meyda; M.bufferSize = LISTEN.FRAME; M.sampleRate = sr;
+        const c = M.extract('chroma', win.subarray(win.length - LISTEN.FRAME));
+        if (c) this.frames.push(Array.from(c));
+      }
+      if (dt > LISTEN.CHROMA_TO_MS) {
+        this.state = 'idle'; this.lastDone = now;
+        if (this.frames.length) {
+          const avg = new Array(12).fill(0);
+          this.frames.forEach(f => f.forEach((x, i) => avg[i] += x / this.frames.length));
+          ev.push({ type: 'chroma', chroma: avg, frames: this.frames.length });
+        } else if (this.wantChroma) ev.push({ type: 'chroma', chroma: null, frames: 0 });
+      }
+    }
+    this.prevRms = rms;
+    return ev;
+  }
+}
+/* =====================================================================
+ * MODULE: LIBS  - the ONLY network requests the app makes are these four
+ * files from cdn.jsdelivr.net. Each is optional: if one fails to load the
+ * app falls back (own diagram renderer, "I did it!" buttons, no sound...).
+ * ===================================================================== */
+const Libs = (() => {
+  const URLS = {
+    meyda: 'https://cdn.jsdelivr.net/npm/meyda@5.6.3/dist/web/meyda.min.js',
+    tone: 'https://cdn.jsdelivr.net/npm/tone@15.1.22/build/Tone.js',
+    svguitar: 'https://cdn.jsdelivr.net/npm/svguitar@2.11.1/dist/svguitar.umd.js',
+    pitchy: 'https://cdn.jsdelivr.net/npm/pitchy@4.1.0/+esm'
+  };
+  const ok = { meyda: false, tone: false, svguitar: false, pitchy: false };
+  let PitchDetector = null; const waiters = [];
+  const script = src => new Promise((res, rej) => {
+    const s = document.createElement('script'); s.src = src; s.async = true;
+    s.onload = res; s.onerror = () => rej(new Error('failed ' + src)); document.head.appendChild(s);
+  });
+  const note = k => { ok[k] = true; waiters.forEach(f => { try { f(k); } catch (e) {} }); };
+  const loaded = Promise.allSettled([
+    script(URLS.meyda).then(() => { if (window.Meyda) note('meyda'); }),
+    script(URLS.tone).then(() => { if (window.Tone) note('tone'); }),
+    script(URLS.svguitar).then(() => { if (window.svguitar) note('svguitar'); }),
+    import(URLS.pitchy).then(m => { PitchDetector = m.PitchDetector; note('pitchy'); })
+  ]);
+  return {
+    URLS, ok, loaded,
+    api: () => ({ PitchDetector, Meyda: window.Meyda }),
+    onLoad: f => waiters.push(f)
+  };
+})();
+
+/* =====================================================================
+ * MODULE: STORAGE - every localStorage read/write is in try/catch.
+ * If storage is blocked or throws, progress lives in memory only.
+ * ===================================================================== */
+const Store = (() => {
+  const KEY = 'ukebuddies.v1';
+  const defaults = () => ({
+    v: 1,
+    settings: { size: 'soprano', lowG: false, left: false, little: false, autoSpeak: false, voiceURI: '', rate: 0.8,
+                tolerance: 15, restMinutes: 10, reduceMotion: false },
+    lessons: {},   // "3.2": {stars:3, done:2}
+    days: {}       // "2026-12-21": seconds practised
+  });
+  let state = defaults(), persistent = true, loaded = false;
+  const isObj = o => o && typeof o === 'object' && !Array.isArray(o);
+  function merge(base, inc) {                       // never trust stored data: copy only known keys with matching types
+    if (!isObj(inc)) return base;
+    for (const k of Object.keys(base.settings)) if (typeof inc.settings?.[k] === typeof base.settings[k]) base.settings[k] = inc.settings[k];
+    if (isObj(inc.lessons)) for (const [id, v] of Object.entries(inc.lessons)) if (isObj(v) && /^\d\.\d$/.test(id)) base.lessons[id] = { stars: Math.min(3, Math.max(0, +v.stars | 0)), done: Math.max(0, +v.done | 0) };
+    if (isObj(inc.days)) for (const [d, s] of Object.entries(inc.days)) if (/^\d{4}-\d\d-\d\d$/.test(d) && Number.isFinite(+s)) base.days[d] = Math.max(0, +s);
+    return base;
+  }
+  function load() {
+    try {
+      const raw = window.localStorage.getItem(KEY);
+      state = raw ? merge(defaults(), JSON.parse(raw)) : defaults(); everSaved = !!raw;
+    } catch (e) { persistent = !(e && e.name === 'SecurityError') && storageWorks(); state = defaults(); }
+    loaded = true; return state;
+  }
+  function storageWorks() { try { window.localStorage.setItem('__t', '1'); window.localStorage.removeItem('__t'); return true; } catch (e) { return false; } }
+  let timer = null;
+  function save() {
+    clearTimeout(timer);
+    timer = setTimeout(saveNow, 250);
+  }
+  let everSaved = false;
+  function saveNow() {
+    try {
+      // if the grown-up wiped site data while the page was open, respect that instead of silently restoring old progress
+      if (everSaved && window.localStorage.getItem(KEY) === null) state = defaults();
+      window.localStorage.setItem(KEY, JSON.stringify(state)); persistent = true; everSaved = true;
+    } catch (e) { persistent = false; }
+  }
+  function reset() { state = defaults(); try { window.localStorage.removeItem(KEY); } catch (e) { persistent = false; } applySettings(); }
+  const dayKey = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  return {
+    load, save, saveNow, reset, dayKey,
+    get state() { return state; }, get s() { return state.settings; },
+    get persistent() { return persistent; },
+    addSeconds(sec) { const k = dayKey(); state.days[k] = Math.round(((state.days[k] || 0) + sec) * 10) / 10; save(); },
+    completeLesson(id, stars) {
+      const o = state.lessons[id] || { stars: 0, done: 0 };
+      o.stars = Math.max(o.stars, stars); o.done++; state.lessons[id] = o; save();
+    },
+    lessonStars: id => state.lessons[id]?.stars || 0,
+    lessonDone: id => !!state.lessons[id],
+    /* Streak: consecutive practised days ending today or yesterday. A missed day just resets the *streak*;
+       "days played" (the garden) only ever grows, so nothing is ever lost or punished. */
+    daysPlayed: () => Object.keys(state.days).filter(k => state.days[k] >= 20).length,
+    streak() {
+      let n = 0; const d = new Date();
+      if (!(state.days[dayKey(d)] >= 20)) d.setDate(d.getDate() - 1);
+      while (state.days[dayKey(d)] >= 20) { n++; d.setDate(d.getDate() - 1); }
+      return n;
+    }
+  };
+})();
+
+/* =====================================================================
+ * MODULE: CONTENT - reads the editable JSON block, instrument helpers.
+ * ===================================================================== */
+const Content = (() => {
+  let data;
+  try { data = JSON.parse(document.getElementById('content').textContent); }
+  catch (e) { data = { levels: [], songs: {}, chords: {}, instruments: {}, fingers: {}, tips: {}, patterns: {}, parts: [] }; console.error('content JSON invalid', e); }
+  const inst = () => {
+    const base = data.instruments[data.defaultInstrument];
+    const low = Store.s.lowG;
+    return { ...base, strings: base.strings.map((s, i) => ({ ...s, midi: (low && s.lowMidi && i === 0) ? s.lowMidi : s.midi })) };
+  };
+  const hands = () => Store.s.left ? { fret: 'Right', strum: 'Left' } : { fret: 'Left', strum: 'Right' };
+  /* tokens {fretHand} {FretHand} {strumHand} {StrumHand} make hand lessons correct for left-handed players */
+  const fmt = str => String(str).replace(/\{(fret|strum|Fret|Strum)Hand\}/g, (m, w) => { const h = hands()[w.toLowerCase()]; return w[0] === w[0].toUpperCase() ? h : h.toLowerCase(); });
+  const allLessons = () => data.levels.flatMap(l => l.lessons.map(ls => ({ ...ls, level: l })));
+  const findLesson = id => allLessons().find(l => l.id === id);
+  const nextLesson = () => allLessons().find(l => !Store.lessonDone(l.id)) || null;
+  return { data, inst, hands, fmt, allLessons, findLesson, nextLesson,
+    get chords() { return data.chords; }, get fingers() { return data.fingers; }, get songs() { return data.songs; }, get levels() { return data.levels; } };
+})();
+
+/* =====================================================================
+ * MODULE: SPEECH + CAPTIONS - every spoken line is also shown as text.
+ * ===================================================================== */
+const Say = (() => {
+  const ok = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+  let voices = [], last = '';
+  const load = () => { try { voices = ok ? (speechSynthesis.getVoices() || []) : []; } catch (e) { voices = []; } };
+  if (ok) { load(); try { speechSynthesis.addEventListener('voiceschanged', load); } catch (e) {} }
+  const pick = () => {
+    const s = Store.s;
+    return voices.find(v => v.voiceURI === s.voiceURI) || voices.find(v => /^en/i.test(v.lang) && v.localService) || voices.find(v => /^en/i.test(v.lang)) || null;
+  };
+  const spoken = t => t.replace(/\bG7\b/g, 'G seven').replace(/\bAm\b/g, 'A minor').replace(/\buke\b/gi, 'yook').replace(/E-I-E-I-O/g, 'ee eye ee eye oh').replace(/\s*[()]\s*/g, ' ');
+  const caption = t => { const el = document.getElementById('captionText'); if (el) el.textContent = t; };
+  const speakOn = () => Store.s.little || Store.s.autoSpeak;
+  function speak(text) {
+    if (!ok) return;
+    try {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(spoken(text));
+      u.rate = Math.max(0.4, Math.min(1.2, Store.s.rate * (Store.s.little ? 0.9 : 1)));   // slow, clear
+      u.pitch = 1.1; u.lang = 'en-US';
+      try { const v = pick(); if (v) { u.voice = v; u.lang = v.lang; } } catch (e) {}   // an unusable voice must never silence the app
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  return {
+    supported: ok, get voices() { load(); return voices; },
+    /* line(): always captions; speaks automatically in little-buddy / auto-speak mode */
+    line(text, force) { text = Content.fmt(text); last = text; caption(text); if (force || speakOn()) speak(text); },
+    replay() { if (last) { caption(last); speak(last); } },
+    test() { speak('Hello! I am Plink. Let us play the ukulele!'); caption('Hello! I am Plink. Let us play the ukulele!'); },
+    stop() { try { if (ok) speechSynthesis.cancel(); } catch (e) {} },
+    get last() { return last; }
+  };
+})();
+
+/* =====================================================================
+ * MODULE: SOUND - tone.js playback + metronome (tiny WebAudio fallback)
+ * ===================================================================== */
+const Sound = (() => {
+  let fb = null, pluck = null, lead = null, clk = null;
+  const T = () => window.Tone;
+  async function unlock() {
+    try {
+      if (T()) { if (Tone.getContext().state !== 'running') await Tone.start(); }
+      else { fb = fb || new (window.AudioContext || window.webkitAudioContext)(); if (fb.state !== 'running') await fb.resume(); }
+    } catch (e) {}
+  }
+  const ctx = () => T() ? Tone.getContext().rawContext : fb;
+  function beep(freq, dur = 0.5, type = 'triangle', gain = 0.25) {
+    try {
+      fb = fb || new (window.AudioContext || window.webkitAudioContext)();
+      const t = fb.currentTime, o = fb.createOscillator(), g = fb.createGain();
+      o.type = type; o.frequency.value = freq; g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      o.connect(g).connect(fb.destination); o.start(t); o.stop(t + dur + 0.05);
+    } catch (e) {}
+  }
+  function parts() {
+    if (!T() || pluck) return;
+    try {
+      Tone.getDestination().volume.value = -4;
+      pluck = Content.inst().strings.map(() => new Tone.PluckSynth({ attackNoise: 1.2, dampening: 3500, resonance: 0.985 }).toDestination());
+      lead = new Tone.Synth({ oscillator: { type: 'triangle' }, envelope: { attack: 0.02, decay: 0.15, sustain: 0.6, release: 0.8 } }).toDestination();
+      clk = new Tone.Synth({ oscillator: { type: 'square' }, envelope: { attack: 0.001, decay: 0.04, sustain: 0, release: 0.01 }, volume: -16 }).toDestination();
+    } catch (e) { pluck = lead = clk = null; }
+  }
+  const freq = midi => Theory.midiToFreq(midi);
+  return {
+    unlock, ctx, beep,
+    tone(hz, dur = 1.2) { if (T()) { parts(); try { lead && lead.triggerAttackRelease(hz, dur, Tone.now()); return; } catch (e) {} } beep(hz, dur); },
+    note(stringIdx, fret = 0) { const m = Content.inst().strings[stringIdx].midi + fret; this.tone(freq(m), 1.4); },
+    click(accent) {
+      if (T()) { parts(); try { clk && clk.triggerAttackRelease(accent ? 1568 : 1046, '64n', Tone.now()); return; } catch (e) {} }
+      beep(accent ? 1568 : 1046, 0.06, 'square', 0.12);
+    },
+    /* strum a chord: dir 'D' = G->A (top string first), 'U' = A->G, softer */
+    strum(chordId, dir = 'D', vel = 1) {
+      const c = Content.chords[chordId], strings = Content.inst().strings;
+      const frets = c ? c.frets : strings.map(() => 0);
+      const order = frets.map((_, i) => i); if (dir === 'U') order.reverse();
+      order.forEach((i, k) => {
+        if (frets[i] < 0) return;
+        const hz = freq(strings[i].midi + frets[i]);
+        if (T()) { parts(); try { pluck[i].volume.value = dir === 'U' ? -6 : 0; pluck[i].triggerAttack(hz, Tone.now() + k * 0.022); return; } catch (e) {} }
+        setTimeout(() => beep(hz, 0.9, 'triangle', 0.12 * vel), k * 22);
+      });
+    },
+    parts
+  };
+})();
+['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, () => Sound.unlock(), { capture: true, once: true }));
+
+/* =====================================================================
+ * MODULE: MIC - opens the microphone, calibrates the room, then streams
+ * Listener events. Audio is analysed in memory and NEVER stored or sent.
+ * ===================================================================== */
+const Mic = (() => {
+  let state = 'off', stream = null, src = null, an = null, timer = null, buf = null, listener = null, level = 0;
+  const subs = new Set(), stateSubs = new Set();
+  const setState = (s, info) => { state = s; stateSubs.forEach(f => { try { f(s, info); } catch (e) {} }); };
+  async function enable() {
+    if (state === 'on' || state === 'calibrating' || state === 'asking') return state === 'on';
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { setState('unsupported'); return false; }
+    setState('asking');
+    try {
+      await Sound.unlock();
+      stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    } catch (e) { setState('denied'); return false; }
+    const c = Sound.ctx() || (Sound.beep(1, 0.01), Sound.ctx());
+    if (!c) { setState('unsupported'); return false; }
+    try {
+      src = c.createMediaStreamSource(stream); an = c.createAnalyser();
+      an.fftSize = LISTEN.FRAME; an.smoothingTimeConstant = 0; src.connect(an);   // not connected to speakers: no echo
+      buf = new Float32Array(an.fftSize);
+      listener = new Listener(Libs.api()); listener.libs = Libs.api(); listener.startCalibration(performance.now());
+      want(wanted);
+      setState('calibrating');
+      timer = setInterval(() => tick(c), 40);
+    } catch (e) { setState('unsupported'); return false; }
+    return true;
+  }
+  let wanted = { pitch: false, chroma: true };
+  function want(w) { wanted = { ...wanted, ...w }; if (listener) { listener.wantPitch = wanted.pitch; listener.wantChroma = wanted.chroma; } }
+  function tick(c) {
+    if (document.hidden || !an) return;
+    an.getFloatTimeDomainData(buf);
+    listener.libs = Libs.api();
+    const evs = listener.feed(buf, c.sampleRate, performance.now());
+    for (const e of evs) {
+      if (e.type === 'level') level = e.rms;
+      if (e.type === 'calibrated') setState('on', e);
+      subs.forEach(f => { try { f(e); } catch (er) { console.error(er); } });
+    }
+  }
+  function disable() {
+    clearInterval(timer); timer = null;
+    try { stream && stream.getTracks().forEach(t => t.stop()); } catch (e) {}
+    try { src && src.disconnect(); } catch (e) {}
+    stream = src = an = listener = null; setState('off');
+  }
+  return {
+    enable, disable, want,
+    on(fn) { subs.add(fn); return () => subs.delete(fn); },
+    onState(fn) { stateSubs.add(fn); fn(state); return () => stateSubs.delete(fn); },
+    get state() { return state; }, get level() { return level; },
+    get live() { return state === 'on'; },
+    get ambient() { return listener ? listener.ambient : 0; }
+  };
+})();
+/* =====================================================================
+ * MODULE: UI HELPERS + ART (mascot "Plink", ukulele, badges, diagrams)
+ * All artwork is original and drawn here as SVG.
+ * ===================================================================== */
+const h = (tag, attrs, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'html') e.innerHTML = v;
+    else if (k.startsWith('on') && typeof v === 'function') e.addEventListener(k.slice(2), v);
+    else if (k === 'style' && typeof v === 'object') Object.assign(e.style, v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  kids.flat(Infinity).forEach(c => { if (c == null || c === false) return; e.append(c.nodeType ? c : document.createTextNode(String(c))); });
+  return e;
+};
+const $ = (sel, el = document) => el.querySelector(sel);
+const fromSvg = str => { const t = document.createElement('template'); t.innerHTML = str.trim(); return t.content.firstChild; };
+const INK = '#1D2140';
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const reducedMotion = () => Store.s.reduceMotion || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+const Art = (() => {
+  /* ---- Plink the mascot: mood m = -1 (frown) .. +1 (big smile) ---- */
+  function mascot({ m = 0.8, eyes = 'open', arms = 'down', cheer = false } = {}) {
+    const c = m * 30;
+    const mouth = m > 0.55
+      ? `<path d="M72 124 Q100 ${124 + c * 1.7} 128 124 Z" fill="#7A1F3D" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><path d="M88 ${130 + c * .55} Q100 ${126 + c * 1.2} 112 ${130 + c * .55}" fill="#FF8FA8"/>`
+      : `<path d="M74 130 Q100 ${130 + c} 126 130" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`;
+    const brows = m < -0.25 ? `<path d="M58 80 L90 71 M142 80 L110 71" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>` : '';
+    const eye = eyes === 'happy'
+      ? `<path d="M58 100 Q75 80 92 100 M108 100 Q125 80 142 100" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`
+      : eyes === 'closed'
+        ? `<path d="M58 98 Q75 110 92 98 M108 98 Q125 110 142 98" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`
+        : `<circle cx="75" cy="98" r="19" fill="#fff" stroke="${INK}" stroke-width="4"/><circle cx="125" cy="98" r="19" fill="#fff" stroke="${INK}" stroke-width="4"/><circle cx="78" cy="${m < 0 ? 102 : 99}" r="9" fill="${INK}"/><circle cx="122" cy="${m < 0 ? 102 : 99}" r="9" fill="${INK}"/><circle cx="81" cy="95" r="3" fill="#fff"/><circle cx="125" cy="95" r="3" fill="#fff"/>`;
+    const armsUp = arms === 'up';
+    const armL = armsUp ? 'M36 118 Q14 90 24 58' : 'M34 126 Q16 142 24 160';
+    const armR = armsUp ? 'M164 118 Q186 90 176 58' : 'M166 126 Q184 142 176 160';
+    return `<svg viewBox="0 0 200 200" role="img" aria-label="Plink the friendly mascot">
+      <path d="${armL} M0 0" fill="none" stroke="${INK}" stroke-width="22" stroke-linecap="round"/><path d="${armL}" fill="none" stroke="#3CC5B5" stroke-width="14" stroke-linecap="round"/>
+      <path d="${armR} M0 0" fill="none" stroke="${INK}" stroke-width="22" stroke-linecap="round"/><path d="${armR}" fill="none" stroke="#3CC5B5" stroke-width="14" stroke-linecap="round"/>
+      <circle cx="44" cy="52" r="20" fill="#3CC5B5" stroke="${INK}" stroke-width="4"/><circle cx="44" cy="52" r="10" fill="#FFB3C6"/>
+      <circle cx="156" cy="52" r="20" fill="#3CC5B5" stroke="${INK}" stroke-width="4"/><circle cx="156" cy="52" r="10" fill="#FFB3C6"/>
+      <ellipse cx="100" cy="112" rx="70" ry="72" fill="#3CC5B5" stroke="${INK}" stroke-width="4"/>
+      <ellipse cx="100" cy="146" rx="42" ry="30" fill="#C6F3EA"/>
+      <path d="M100 42 Q96 22 80 18 Q82 36 100 42 Z M100 42 Q108 20 126 20 Q122 38 100 42 Z" fill="#4CAF50" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+      ${eye}${brows}
+      <circle cx="52" cy="122" r="10" fill="#FF9BB0" opacity=".85"/><circle cx="148" cy="122" r="10" fill="#FF9BB0" opacity=".85"/>
+      ${mouth}
+      <ellipse cx="78" cy="182" rx="20" ry="10" fill="#2E9E91" stroke="${INK}" stroke-width="4"/><ellipse cx="122" cy="182" rx="20" ry="10" fill="#2E9E91" stroke="${INK}" stroke-width="4"/>
+    </svg>`;
+  }
+  const mascotEl = (opts, cls = '') => h('div', { class: 'mascot ' + cls, html: mascot(opts) });
+
+  /* ---- chord badge: colour + SHAPE + NUMBER (never colour alone) ---- */
+  function chordBadge(id, size = 56) {
+    const c = Content.chords[id]; if (!c) return h('span');
+    const shapes = {
+      circle: `<circle cx="50" cy="50" r="44" fill="${c.color}" stroke="${INK}" stroke-width="5"/>`,
+      square: `<rect x="7" y="7" width="86" height="86" rx="12" fill="${c.color}" stroke="${INK}" stroke-width="5"/>`,
+      triangle: `<polygon points="50,5 96,92 4,92" fill="${c.color}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`,
+      diamond: `<polygon points="50,3 97,50 50,97 3,50" fill="${c.color}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`
+    };
+    const ty = { circle: [50, 76], square: [50, 76], triangle: [70, 87], diamond: [48, 72] }[c.shape];
+    const names = { circle: 'circle', square: 'square', triangle: 'triangle', diamond: 'diamond' };
+    return h('span', { class: 'cbadge', role: 'img', 'aria-label': `${c.name} chord: ${names[c.shape]}, number ${c.num}`, 'data-chord': id, 'data-shape': c.shape,
+      html: `<svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true">${shapes[c.shape]}
+        <text x="50" y="${ty[0]}" text-anchor="middle" font-family="inherit" font-weight="900" font-size="${id.length > 1 ? 32 : 38}" fill="${c.text}">${c.name}</text>
+        <text x="50" y="${ty[1]}" text-anchor="middle" font-family="inherit" font-weight="900" font-size="21" fill="${c.text}">${c.num}</text></svg>` });
+  }
+  function fingerBadge(n, label) {
+    const f = Content.fingers[n]; if (!f) return h('span');
+    return h('span', { class: 'fbadge', style: { background: f.color, color: f.text }, role: 'img', 'aria-label': `finger ${n}, ${f.name}` }, String(n));
+  }
+
+  /* ---- ukulele drawing (horizontal, head on the left) ---- */
+  const wood = '#D9A25B', dark = '#5B3A1A';
+  function ukeInner(ids) {
+    const g = (id, body) => `<g ${ids ? `id="part-${id}"` : ''} class="part">${body}</g>`;
+    return [
+      g('body', `<path d="M296 78 C296 40 350 24 392 40 C410 47 424 52 440 50 C486 44 512 70 512 90 C512 110 486 136 440 130 C424 128 410 133 392 140 C350 156 296 140 296 102 Z" fill="${wood}" stroke="${INK}" stroke-width="4"/>`),
+      g('head', `<rect x="10" y="62" width="86" height="56" rx="16" fill="${dark}" stroke="${INK}" stroke-width="4"/>`),
+      g('pegs', [32, 68].map(x => `<line x1="${x}" y1="62" x2="${x}" y2="46" stroke="${INK}" stroke-width="4"/><circle cx="${x}" cy="40" r="9" fill="#F4E3B1" stroke="${INK}" stroke-width="4"/><line x1="${x}" y1="118" x2="${x}" y2="134" stroke="${INK}" stroke-width="4"/><circle cx="${x}" cy="140" r="9" fill="#F4E3B1" stroke="${INK}" stroke-width="4"/>`).join('')),
+      g('neck', `<rect x="94" y="76" width="212" height="28" fill="#8B5A2B" stroke="${INK}" stroke-width="4"/>`),
+      g('frets', [134, 168, 200, 229, 255, 279].map(x => `<line x1="${x}" y1="76" x2="${x}" y2="104" stroke="#F4E3B1" stroke-width="5"/>`).join('')),
+      g('hole', `<circle cx="385" cy="90" r="25" fill="#2B1A0B" stroke="${INK}" stroke-width="4"/>`),
+      g('bridge', `<rect x="440" y="70" width="12" height="40" rx="4" fill="#2B1A0B" stroke="${INK}" stroke-width="3"/>`),
+      g('strings', [[83, 74], [89, 84], [95, 96], [101, 106]].map(([a, b]) => `<line x1="94" y1="${a}" x2="446" y2="${b}" stroke="#fff" stroke-width="2.5"/><line x1="94" y1="${a}" x2="446" y2="${b}" stroke="${INK}" stroke-width=".8"/>`).join(''))
+    ].join('');
+  }
+  const ukeSvg = () => `<svg viewBox="0 0 522 180" role="img" aria-label="A ukulele: head, tuning pegs, neck, frets, sound hole, bridge and strings">${ukeInner(true)}</svg>`;
+  const hand = (x, y, fingers) => `<g><ellipse cx="${x}" cy="${y}" rx="30" ry="24" fill="#FFD2A8" stroke="${INK}" stroke-width="4"/>${fingers ? [-16, -5, 6, 17].map(dx => `<circle cx="${x + dx}" cy="${y - 28}" r="7" fill="#FFD2A8" stroke="${INK}" stroke-width="3"/>`).join('') : `<path d="M${x - 8} ${y + 34} L${x - 8} ${y + 54} M${x - 15} ${y + 46} L${x - 8} ${y + 56} L${x - 1} ${y + 46}" stroke="${INK}" stroke-width="5" fill="none" stroke-linecap="round"/>`}</g>`;
+  /* scenes contain NO text, so mirroring them for left-handed players never reverses a letter */
+  const scene = mode => mode === 'rest'
+    ? `<svg viewBox="0 0 400 240" role="img" aria-label="Rest position: the ukulele lies on your lap and your hands relax"><rect x="30" y="170" width="340" height="50" rx="25" fill="#BFD7FF" stroke="${INK}" stroke-width="4"/><g transform="translate(70 40) rotate(-14) scale(.56)">${ukeInner(false)}</g>${hand(50, 150, true)}${hand(350, 150, true)}</svg>`
+    : `<svg viewBox="0 0 400 240" role="img" aria-label="Play position: hug the ukulele close, one hand holds the neck, the other hand strums"><rect x="30" y="196" width="340" height="30" rx="15" fill="#BFD7FF" stroke="${INK}" stroke-width="4"/><g transform="translate(20 60) scale(.74)">${ukeInner(false)}</g>${hand(125, 78, true)}${hand(290, 105, false)}</svg>`;
+  const artEl = name => h('div', { class: 'art' }, h('div', { class: 'mirror', html: name === 'uke' ? ukeSvg() : scene(name) }));
+  return { mascot, mascotEl, chordBadge, fingerBadge, ukeSvg, artEl };
+})();
+
+/* ---- chord diagram: svguitar "handdrawn" (roughjs) style, with an own simple fallback ---- */
+const Diagram = (() => {
+  function describe(id) {
+    const c = Content.chords[id], strs = Content.inst().strings;
+    const parts = c.frets.map((f, i) => f > 0 ? `${Content.fingers[c.fingers[i]].name} finger on ${strs[i].name} string, fret ${f}` : null).filter(Boolean);
+    const open = c.frets.map((f, i) => f === 0 ? strs[i].name : null).filter(Boolean);
+    return `${c.name} chord diagram. ${parts.join('; ')}.${open.length ? ' Open strings: ' + open.join(', ') + '.' : ''}`;
+  }
+  /* fallback: strings left->right in play order; left-handed reverses them */
+  function fallbackSvg(id, left) {
+    const c = Content.chords[id], inst = Content.inst(), n = inst.strings.length, rows = inst.diagramFrets || 4;
+    const W = 220, H = 290, x0 = 40, x1 = 180, y0 = 60, fh = 48;
+    const order = c.frets.map((_, i) => i); if (left) order.reverse();
+    const sx = k => x0 + (x1 - x0) * k / (n - 1);
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${describe(id)}"><rect width="${W}" height="${H}" fill="#fff"/>`;
+    s += `<line x1="${x0 - 2}" y1="${y0}" x2="${x1 + 2}" y2="${y0}" stroke="${INK}" stroke-width="9" stroke-linecap="round"/>`;
+    for (let r = 1; r <= rows; r++) s += `<path d="M${x0} ${y0 + r * fh} q${(x1 - x0) / 2} ${r % 2 ? 3 : -3} ${x1 - x0} 0" stroke="${INK}" stroke-width="3" fill="none"/>`;
+    order.forEach((si, k) => {
+      s += `<line x1="${sx(k)}" y1="${y0}" x2="${sx(k) + (k % 2 ? 1.5 : -1.5)}" y2="${y0 + rows * fh}" stroke="${INK}" stroke-width="3"/>`;
+      s += `<text x="${sx(k)}" y="${y0 + rows * fh + 26}" text-anchor="middle" font-size="20" font-weight="800" fill="${INK}" font-family="sans-serif">${inst.strings[si].name}</text>`;
+      const f = c.frets[si];
+      if (f === 0) s += `<circle cx="${sx(k)}" cy="${y0 - 22}" r="9" fill="none" stroke="${INK}" stroke-width="3"/>`;
+      if (f > 0) { const fg = Content.fingers[c.fingers[si]]; s += `<g class="finger"><circle cx="${sx(k)}" cy="${y0 + (f - .5) * fh}" r="19" fill="${fg.color}" stroke="${INK}" stroke-width="4"/><text x="${sx(k)}" y="${y0 + (f - .5) * fh + 8}" text-anchor="middle" font-size="22" font-weight="900" fill="${fg.text}" font-family="sans-serif">${c.fingers[si]}</text></g>`; }
+    });
+    return s + '</svg>';
+  }
+  function draw(el, id, opts = {}) {
+    const left = Store.s.left, c = Content.chords[id], inst = Content.inst(), n = inst.strings.length;
+    el.classList.add('diagram'); el.dataset.chord = id; el.dataset.left = left ? '1' : '0';
+    el.replaceChildren();
+    if (window.svguitar) {
+      try {
+        const fingers = [];
+        c.frets.forEach((f, i) => {                               // svguitar counts strings from the right: string 1 = A
+          const sn = n - i;
+          if (f > 0) { const fg = Content.fingers[c.fingers[i]]; fingers.push([sn, f, { text: String(c.fingers[i]), color: fg.color, textColor: fg.text, strokeColor: INK, strokeWidth: 3 }]); }
+          else if (f === 0) fingers.push([sn, 0]);
+          else fingers.push([sn, 'x']);
+        });
+        const chart = new svguitar.SVGuitarChord(el);
+        chart.configure({
+          style: 'handdrawn', strings: n, frets: inst.diagramFrets || 4, tuning: inst.strings.map(s => s.name), leftHanded: left,
+          noPosition: true, color: INK, titleFontSize: 0, fingerSize: 0.85, fingerTextSize: 40, fingerStrokeWidth: 3,
+          strokeWidth: 3, nutSize: 0.9, tuningsFontSize: 40, sidePadding: 0.2, emptyStringIndicatorSize: 0.6, svgTitle: describe(id)
+        }).chord({ fingers, barres: [] }).draw();
+        const svg = el.querySelector('svg');
+        if (svg) {
+          // solid discs under the finger numbers: roughjs hatches its fills, which makes the digits hard to read
+          svg.querySelectorAll('text.finger-text').forEach(t => {
+            const f = Content.fingers[t.textContent.trim()]; if (!f) return;
+            const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            ['cx:x', 'cy:y'].forEach(m => { const [a, b] = m.split(':'); c.setAttribute(a, t.getAttribute(b)); });
+            c.setAttribute('r', '36'); c.setAttribute('fill', f.color); c.setAttribute('stroke', INK); c.setAttribute('stroke-width', '5'); c.setAttribute('class', 'finger-disc');
+            t.parentNode.insertBefore(c, t); t.setAttribute('font-size', '46'); t.setAttribute('font-weight', '900');
+          });
+          svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', describe(id)); svg.removeAttribute('width'); svg.removeAttribute('height'); svg.style.background = '#fff'; el.dataset.renderer = 'svguitar'; return el; }
+      } catch (e) { console.warn('svguitar failed, using fallback', e); }
+    }
+    el.innerHTML = fallbackSvg(id, left); el.dataset.renderer = 'fallback';
+    return el;
+  }
+  const make = (id, cls = '') => { const el = h('div', { class: cls }); draw(el, id); Libs.onLoad(k => { if (k === 'svguitar' && el.isConnected) draw(el, id); }); return el; };
+  return { draw, make, describe };
+})();
+/* =====================================================================
+ * MODULE: RHYTHM ENGINE (metronome clock + hit matching)
+ * ===================================================================== */
+/* BPM is clamped to 160 (= 2.7 flashes/second) so highlights never exceed the 3 Hz flash limit.
+   ?speed=N (hidden, for the test harness) makes the clock run N times faster. */
+const SPEED = (() => { try { const v = +new URLSearchParams(location.search).get('speed'); return v > 0 && v <= 20 ? v : 1; } catch (e) { return 1; } })();
+const MIC_LATENCY_MS = 60;           // polling + audio buffer delay subtracted from mic onsets
+
+class Clock {
+  constructor(bpm, count, onBeat, onEnd, countIn = 4) {
+    this.bpm = clamp(bpm, 30, 160); this.iv = 60000 / this.bpm / SPEED;
+    Object.assign(this, { count, countIn, onBeat, onEnd, n: 0, stopped: false });
+  }
+  start() { this.t0 = performance.now() + 450 / SPEED; this.loop(); }
+  loop() {
+    if (this.stopped) return;
+    const total = this.count + this.countIn, wait = this.t0 + this.n * this.iv - performance.now();
+    this.timer = setTimeout(() => {
+      if (this.stopped) return;
+      if (this.n >= total) { this.stopped = true; this.onEnd && this.onEnd(); return; }
+      const idx = this.n - this.countIn;
+      const info = { n: this.n, idx, countIn: idx < 0, bar: idx < 0 ? -1 : Math.floor(idx / 4), beat: ((idx < 0 ? this.n : idx) % 4 + 4) % 4 };
+      Sound.click(info.beat === 0);
+      this.onBeat && this.onBeat(info);
+      this.n++; this.loop();
+    }, Math.max(0, wait));
+  }
+  beatTime(idx) { return this.t0 + (idx + this.countIn) * this.iv; }
+  idxAt(t) { return Math.round((t - this.t0) / this.iv) - this.countIn; }
+  stop() { this.stopped = true; clearTimeout(this.timer); }
+}
+
+class Rhythm {
+  constructor(ctx, o) { this.ctx = ctx; this.o = o; this.hits = []; this.running = false; this.off = null; this.lastOnset = 0; }
+  start() {
+    this.stop(); this.hits = []; this.running = true; Sound.unlock();
+    Mic.want({ chroma: !!this.o.chroma, pitch: false });
+    this.clock = new Clock(this.o.bpm, this.o.beats, i => this.o.onTick && this.o.onTick(i), () => { this.running = false; this.cleanMic(); this.o.onEnd && this.o.onEnd(this.evaluate()); }, this.o.countIn ?? 4);
+    this.off = Mic.on(ev => this.onMic(ev));
+    this.clock.start();
+  }
+  cleanMic() { if (this.off) { this.off(); this.off = null; } }
+  stop() { this.running = false; if (this.clock) this.clock.stop(); this.cleanMic(); }
+  addHit(t, src) {
+    if (!this.running) return null;
+    const idx = this.clock.idxAt(t);
+    if (idx < -1 || idx >= this.o.beats) return null;
+    const off = (t - this.clock.beatTime(idx)) / this.clock.iv;
+    const h = { t, src, idx, off }; this.hits.push(h); return h;
+  }
+  onMic(ev) {
+    if (!this.running) return;
+    if (ev.type === 'onset' && this.o.useMic !== false) { this.lastOnset = ev.t - MIC_LATENCY_MS; const hit = this.addHit(this.lastOnset, 'mic'); if (hit && this.o.onHit) this.o.onHit(hit); }
+    if (ev.type === 'chroma' && this.o.onChroma && ev.chroma) this.o.onChroma(ev.chroma, this.clock.idxAt(this.lastOnset));
+  }
+  tap() { const hit = this.addHit(performance.now(), 'tap'); if (hit && this.o.onHit) this.o.onHit(hit); return hit; }
+  /* Stars reward showing up and keeping a steady pulse, not accuracy:
+       coverage = share of beats that had a hit within +-0.35 of a beat; med = median timing wobble */
+  evaluate() {
+    const good = new Set(); const offs = [];
+    for (const h of this.hits) if (h.idx >= 0 && Math.abs(h.off) <= 0.35) { good.add(h.idx); offs.push(Math.abs(h.off)); }
+    const coverage = good.size / this.o.beats;
+    const med = offs.length ? Theory.median(offs) : 1;
+    const verifiable = this.hits.length > 0;
+    let stars = 1;
+    if (!verifiable) stars = (this.o.mode === 'tap' || Mic.live) ? 1 : 2;     // no evidence: self-reported run = 2, tried-but-silent = 1
+    else if (coverage >= 0.6 && med <= 0.3) stars = 3;
+    else if (coverage >= 0.3) stars = 2;
+    return { hits: this.hits.length, coverage, med, stars, verifiable };
+  }
+}
+
+/* =====================================================================
+ * MODULE: UI ROUTER + SESSION
+ * ===================================================================== */
+const Session = (() => {
+  let sec = 0, since = 0, lessons = 0, starSum = 0, active = false, acc = 0;
+  setInterval(() => { if (!active || document.hidden) return; sec++; since++; acc++; if (acc >= 5) flush(); }, 1000);
+  function flush() { if (acc > 0) { Store.addSeconds(acc); acc = 0; } }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { flush(); Store.saveNow(); } });
+  addEventListener('pagehide', () => { flush(); Store.saveNow(); });
+  return {
+    begin() { active = true; }, pause() { active = false; flush(); },
+    get minutes() { return Math.round(sec / 60); }, get seconds() { return sec; },
+    shouldRest() { return since >= Store.s.restMinutes * 60; },
+    resetRest() { since = 0; }, addLesson(st) { lessons++; starSum += st; },
+    get lessons() { return lessons; }, get stars() { return starSum; },
+    reset() { flush(); sec = since = lessons = starSum = 0; },
+    /* test hook: pretend N seconds of practice have passed */
+    _fast(n) { sec += n; since += n; }
+  };
+})();
+
+const Screen = (() => {
+  const cleanups = [];
+  return {
+    get el() { return document.getElementById('screen'); },
+    onLeave(fn) { cleanups.push(fn); },
+    clear() { cleanups.splice(0).forEach(f => { try { f(); } catch (e) {} }); const ab = document.getElementById('actionbar'); if (ab) ab.replaceChildren(); },
+    actions(...kids) { const ab = document.getElementById('actionbar'); if (ab) ab.replaceChildren(...kids.flat().filter(Boolean)); },
+    mount(...kids) { const el = this.el; el.replaceChildren(...kids.flat().filter(Boolean)); el.scrollTop = 0; }
+  };
+})();
+function setTitle(t) { const e = document.getElementById('pageTitle'); if (e) e.textContent = t; }
+const go = hash => { if (location.hash === '#/' + hash) route(); else location.hash = '#/' + hash; };
+
+function confetti() {
+  if (reducedMotion()) return;
+  const colors = ['#0072B2', '#E69F00', '#009E73', '#CC79A7', '#56B4E9', '#F0E442', '#E8743B'];
+  const box = h('div', { class: 'confetti', 'aria-hidden': 'true' });
+  for (let i = 0; i < 28; i++) box.append(h('i', { style: { left: Math.random() * 100 + '%', background: colors[i % colors.length], animationDelay: (Math.random() * 1.2) + 's', animationDuration: (3 + Math.random() * 2) + 's' } }));
+  document.body.append(box); setTimeout(() => box.remove(), 6500);
+}
+const starsEl = (n, big) => h('div', { class: 'stars', role: 'img', 'aria-label': n + ' of 3 stars', style: big ? { fontSize: '64px' } : null },
+  [1, 2, 3].map(i => h('span', { class: (i <= n ? '' : 'off') + (big ? ' pop' : ''), style: big ? { animationDelay: (i * 0.25) + 's', display: 'inline-block' } : null, 'aria-hidden': 'true' }, i <= n ? '★' : '☆')));
+
+/* "listening" helper: shows mic state + a button to turn the ears on. Never blocks: self-check always exists. */
+function listenHint(ctx) {
+  const box = h('div', { class: 'stack', style: { gap: '8px' } });
+  const lvl = h('i'); const meter = h('div', { class: 'micbar', 'aria-hidden': 'true' }, lvl);
+  const render = st => {
+    box.replaceChildren();
+    if (st === 'off') box.append(h('button', { class: 'btn sun', type: 'button', 'aria-label': 'Turn on microphone so Plink can listen', onclick: () => Mic.enable() }, '🎤 Let Plink listen'));
+    else if (st === 'asking') box.append(h('p', { class: 'sub' }, '🎤 Tap Allow, please!'));
+    else if (st === 'calibrating') box.append(h('p', { class: 'sub' }, '🤫 Shh… listening to the room'));
+    else if (st === 'on') box.append(h('p', { class: 'sub' }, '👂 Plink is listening'), meter);
+    else box.append(h('p', { class: 'sub' }, '🙈 No microphone? No problem! Tap "I did it!"'));
+  };
+  ctx.cleanup(Mic.onState(render));
+  ctx.cleanup(Mic.on(e => { if (e.type === 'level') lvl.style.width = clamp(e.rms * 400, 0, 100) + '%'; }));
+  return box;
+}
+
+/* =====================================================================
+ * LESSON STEP RENDERERS
+ * Each: (step, ctx) => element.  ctx: say(), cleanup(fn), complete(stars), interactive, selfStars
+ * ===================================================================== */
+const Steps = {};
+const iconEl = (step, extra) => h('div', { class: 'stepicon', 'aria-hidden': 'true' }, step.icon || extra || '🎵');
+const lineEl = text => h('p', { class: 'stepline' }, Content.fmt(text));
+
+Steps.info = (step, ctx) => {
+  ctx.say(step.say);
+  return h('div', { class: 'stack' }, iconEl(step), step.art ? Art.artEl(step.art) : null, lineEl(step.say));
+};
+
+Steps.parts = (step, ctx) => {
+  ctx.say(step.say); ctx.interactive = true; ctx.selfStars = 3;
+  const art = h('div', { class: 'art' }, h('div', { class: 'mirror', html: Art.ukeSvg() }));
+  const seen = new Set(); const status = h('p', { class: 'sub', 'aria-live': 'polite' }, '0 / ' + Content.data.parts.length);
+  const grid = h('div', { class: 'partgrid' }, Content.data.parts.map(p => h('button', { class: 'btn', type: 'button', 'data-part': p.id, onclick: e => {
+    art.querySelectorAll('.part').forEach(x => x.classList.remove('hl'));
+    const target = art.querySelector('#part-' + p.id); if (target) target.classList.add('hl');
+    if (p.id === 'neck') art.querySelector('#part-frets')?.classList.remove('hl');
+    Say.line(p.say, true); seen.add(p.id); e.currentTarget.classList.add('seen');
+    status.textContent = seen.size + ' / ' + Content.data.parts.length;
+    if (seen.size >= 5) ctx.complete(3);
+  } }, p.say)));
+  return h('div', { class: 'stack' }, lineEl(step.say), art, grid, status);
+};
+
+Steps.quiz = (step, ctx) => {
+  ctx.say(step.say); ctx.interactive = true; ctx.selfStars = 2;
+  const root = h('div', { class: 'stack' }), mood = { m: 0.8 };
+  let r = 0, wrongs = 0;
+  const mascotBox = h('div', { class: 'mascot', style: { width: '120px' }, html: Art.mascot({ m: 0.9 }) });
+  const resolve = (round, ans) => typeof ans === 'number' ? ans : round.options.findIndex(o => o.label === Content.hands()[ans === 'fretHand' ? 'fret' : 'strum']);
+  function show() {
+    const round = step.rounds[r]; root.replaceChildren();
+    ctx.say(round.say);
+    const answer = resolve(round, round.answer);
+    root.append(mascotBox, lineEl(round.say), h('div', { class: 'opts' }, round.options.map((o, i) =>
+      h('button', { class: 'btn opt', type: 'button', onclick: () => {
+        if (i === answer) {
+          mascotBox.innerHTML = Art.mascot({ m: 1, eyes: 'happy', arms: 'up' }); Say.line('Yes! Great!');
+          const t = setTimeout(() => { if (++r < step.rounds.length) { mascotBox.innerHTML = Art.mascot({ m: .9 }); show(); } else finish(); }, 900);
+          ctx.cleanup(() => clearTimeout(t));
+        } else { wrongs++; Say.line('Almost! Try the other one!'); }
+      } }, h('span', { class: 'oi', 'aria-hidden': 'true' }, o.icon), o.label))));
+  }
+  function finish() { root.replaceChildren(mascotBox, lineEl('All done! Super job!')); ctx.complete(wrongs <= 1 ? 3 : 2); }
+  show(); return root;
+};
+
+Steps.tuneSong = (step, ctx) => {
+  ctx.say(step.say); ctx.interactive = true; ctx.selfStars = 3;
+  const strs = Content.inst().strings, played = new Set(); let seqTimer = null;
+  const btns = strs.map((s, i) => h('button', { class: 'btn big', type: 'button', style: { flexDirection: 'column', minWidth: '120px' }, 'aria-label': `${s.name} string, sing "${s.word}"`, onclick: () => hit(i) },
+    h('span', { style: { fontSize: '44px' }, 'aria-hidden': 'true' }, s.name), h('span', null, s.word)));
+  function hit(i) {
+    Sound.unlock().then(() => Sound.note(i)); played.add(i); btns[i].classList.add('good'); Say.line(strs[i].word);
+    if (played.size === strs.length) ctx.complete(3);
+  }
+  function playAll() { let i = 0; clearInterval(seqTimer); seqTimer = setInterval(() => { if (i >= strs.length) { clearInterval(seqTimer); return; } hit(i++); }, 1100 / SPEED); }
+  ctx.cleanup(() => clearInterval(seqTimer));
+  return h('div', { class: 'stack' }, iconEl(step), lineEl(step.say),
+    h('p', { class: 'sub' }, strs.map(s => s.name).join(' · ')),
+    h('div', { class: 'row' }, btns),
+    h('button', { class: 'btn primary', type: 'button', onclick: playAll }, '▶ Play the song'));
+};
+
+Steps.tune = (step, ctx) => {
+  ctx.say(step.say); ctx.interactive = true; ctx.selfStars = 2;
+  const strs = Content.inst().strings, s = strs[step.string], target = Theory.midiToFreq(s.midi);
+  const tol = Store.s.tolerance, closeTol = Math.max(30, tol * 2);
+  const face = h('div', { class: 'mascot', html: Art.mascot({ m: 0 }) });
+  const msg = h('div', { class: 'tunemsg', 'aria-live': 'polite' }, Content.fmt(step.say));
+  const arrow = h('div', { class: 'bigarrow', 'aria-hidden': 'true' }, '');
+  const needle = h('div', { class: 'needle' });
+  const meter = h('div', { class: 'tunemeter', 'aria-hidden': 'true' }, h('div', { class: 'zone' }), needle);
+  let inCount = 0, closeCount = 0, lastPitch = 0, state = 'wait', lastMood = '';
+  const setFace = (m, opt = {}) => { const key = m.toFixed(1) + JSON.stringify(opt); if (key !== lastMood) { lastMood = key; face.innerHTML = Art.mascot({ m, ...opt }); } };
+  Mic.want({ pitch: true, chroma: false });
+  ctx.cleanup(() => Mic.want({ pitch: false, chroma: true }));
+  const showTarget = () => Sound.unlock().then(() => Sound.tone(target, 1.6));
+  ctx.cleanup(Mic.on(ev => {
+    if (ev.type !== 'pitch') return;
+    lastPitch = performance.now();
+    let c = Theory.cents(ev.hz, target); c = ((c % 1200) + 1800) % 1200 - 600;            // fold octaves (low-G / high-G)
+    const a = Math.abs(c);
+    needle.style.left = clamp(50 + c / 100 * 50, 3, 97) + '%';
+    if (a > 150) { inCount = closeCount = 0; setFace(-0.2); arrow.textContent = '🤔'; msg.textContent = `Is that the ${s.name} string?`; return; }
+    setFace(a <= tol ? 1 : clamp(1 - 2 * (a - tol) / (60 - tol), -1, 1), a <= tol ? { eyes: 'happy', arms: 'up' } : {});
+    if (a <= tol) { inCount++; closeCount++; } else if (a <= closeTol) { closeCount++; inCount = 0; } else { inCount = closeCount = 0; }
+    if (inCount >= 6) {
+      if (state !== 'in') { state = 'in'; ctx.complete(3); Say.line('Perfect! In tune!'); }
+      arrow.textContent = '✅'; msg.textContent = 'Perfect! In tune!';
+    } else if (closeCount >= 10) {
+      if (state === 'wait') { state = 'close'; ctx.complete(2); Say.line('Close enough! You can move on.'); }
+      if (state !== 'in') { arrow.textContent = c < 0 ? '⬆️' : '⬇️'; msg.textContent = 'Close enough! Next?'; }
+    } else {
+      arrow.textContent = c < 0 ? '⬆️' : '⬇️';
+      msg.textContent = c < 0 ? 'Tighten a little' : 'Loosen a little';           // flat -> tighten the peg, sharp -> loosen
+    }
+  }));
+  const idle = setInterval(() => { if (state !== 'in' && lastPitch && performance.now() - lastPitch > 2500) { lastPitch = 0; setFace(0.2); arrow.textContent = ''; msg.textContent = Content.fmt(step.say); } }, 600);
+  ctx.cleanup(() => clearInterval(idle));
+  return h('div', { class: 'stack' },
+    h('div', { class: 'tunerface' }, face, h('div', { class: 'row' },
+      h('span', { class: 'chip', 'aria-label': `String ${s.name}, sing ${s.word}` }, `${s.name} · "${s.word}"`),
+      h('button', { class: 'btn', type: 'button', onclick: showTarget, 'aria-label': `Hear the ${s.name} note` }, '🔊 Hear it'))),
+    arrow, msg, meter, listenHint(ctx));
+};
+
+Steps.chordIntro = (step, ctx) => {
+  ctx.say(step.say);
+  const c = Content.chords[step.chord], strs = Content.inst().strings;
+  const legend = c.frets.map((f, i) => f > 0 ? h('div', { class: 'item' }, Art.fingerBadge(c.fingers[i]), `${Content.fingers[c.fingers[i]].name}: ${strs[i].name} string, fret ${f}`) : null);
+  return h('div', { class: 'stack' }, lineEl(step.say),
+    h('div', { class: 'chordpane' },
+      h('div', { class: 'stack' }, Art.chordBadge(step.chord, 110), h('p', { class: 'sub' }, c.sticker)),
+      Diagram.make(step.chord),
+      h('div', { class: 'legend' }, legend, h('button', { class: 'btn', type: 'button', onclick: () => { Sound.unlock().then(() => Sound.strum(step.chord)); } }, '🔊 Hear it'))),
+    h('div', { class: 'tipbox' }, '💡 ' + c.tip));
+};
+
+/* judge a heard chroma vector, show feedback, return judge result */
+function chordFeedback(chordId, chroma, out) {
+  const c = Content.chords[chordId];
+  if (!chroma) { out.textContent = 'Strum a bit louder!'; return { verdict: 'none' }; }
+  const j = Matcher.judge(chroma, chordId);
+  if (j.verdict === 'ok') out.textContent = `Yes! That's ${c.name}!`;
+  else if (j.verdict === 'almost') out.textContent = 'Almost! Try once more!';
+  else out.textContent = `Let's try ${c.name} again!`;
+  if (j.verdict !== 'ok' && j.buzzFinger && c.fingerTips[j.buzzFinger]) out.textContent += '  ' + c.fingerTips[j.buzzFinger];
+  return j;
+}
+
+Steps.chord = (step, ctx) => {
+  ctx.say(step.say); ctx.interactive = true; ctx.selfStars = 2;
+  const c = Content.chords[step.chord];
+  const fb = h('div', { class: 'tunemsg', 'aria-live': 'polite' }, Content.fmt(step.say));
+  const face = h('div', { class: 'mascot', style: { width: '130px' }, html: Art.mascot({ m: 0.7 }) });
+  let tries = 0, got = false;
+  Mic.want({ pitch: false, chroma: true });
+  ctx.cleanup(Mic.on(ev => {
+    if (ev.type === 'onset') { fb.textContent = 'Listening…'; }
+    if (ev.type === 'chroma') {
+      tries++; const j = chordFeedback(step.chord, ev.chroma, fb);
+      if (j.verdict === 'ok') { got = true; face.innerHTML = Art.mascot({ m: 1, eyes: 'happy', arms: 'up' }); face.classList.add('bounce'); ctx.complete(3); Say.line(fb.textContent); confetti(); }
+      else { face.innerHTML = Art.mascot({ m: 0.6 }); if (!got && tries >= 3) ctx.complete(2); }   // effort counts: after 3 tries you may move on
+    }
+  }));
+  return h('div', { class: 'stack' },
+    h('div', { class: 'chordpane' }, face, Art.chordBadge(step.chord, 96), Diagram.make(step.chord, 'small')),
+    h('div', { class: 'tipbox' }, '💡 ' + c.tip), fb,
+    h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: () => Sound.unlock().then(() => Sound.strum(step.chord)) }, '🔊 Hear it')),
+    listenHint(ctx));
+};
+
+/* ---- shared bits for the timed steps ---- */
+function beatTrack(animal) {
+  const stones = [0, 1, 2, 3].map(i => h('div', { class: 'stone' }, String(i + 1)));
+  const an = h('span', { class: 'animal', 'aria-hidden': 'true' }, animal);
+  const el = h('div', { class: 'track', 'aria-hidden': 'true' }, stones);
+  return { el, stones, set(beat) { stones.forEach((s, i) => s.classList.toggle('on', i === beat)); if (beat == null) return; const s = stones[beat]; s.append(an); an.classList.remove('go'); void an.offsetWidth; an.classList.add('go'); }, clear() { stones.forEach(s => s.classList.remove('on')); an.remove(); } };
+}
+function startStop(onStart, onStop) {
+  const b = h('button', { class: 'btn primary big', type: 'button' }, '▶ Start'); let on = false;
+  b.addEventListener('click', () => { if (!on) { on = true; b.textContent = '⏹ Stop'; onStart(); } else { on = false; b.textContent = '▶ Start'; onStop(); } });
+  b.reset = () => { on = false; b.textContent = '🔁 Again'; };
+  return b;
+}
+
+Steps.beat = (step, ctx) => {
+  ctx.say(step.say); ctx.interactive = true; ctx.selfStars = 2;
+  const mode = step.mode, tr = beatTrack(step.animal || '🐢');
+  const big = h('div', { class: 'bigcount', 'aria-live': 'off' }, '');
+  const result = h('div', { class: 'stack', 'aria-live': 'polite' });
+  let rh; const tapKey = e => { if ((e.code === 'Space' || e.key === ' ') && rh && rh.running && mode === 'tap' && !e.repeat) { e.preventDefault(); tapNow(); } };
+  const tapNow = () => { if (rh) rh.tap(); tapBtn && (tapBtn.style.transform = 'scale(.97)', setTimeout(() => tapBtn.style.transform = '', 90)); };
+  const tapBtn = mode === 'tap' ? h('button', { class: 'btn sun tapzone big', type: 'button', 'aria-label': 'Tap on the beat', onpointerdown: e => { e.preventDefault(); tapNow(); }, onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) tapNow(); } } }, '👆 TAP!') : null;
+  document.addEventListener('keydown', tapKey); ctx.cleanup(() => document.removeEventListener('keydown', tapKey));
+  const sb = startStop(() => { result.replaceChildren(); rh.start(); }, () => { rh.stop(); tr.clear(); big.textContent = ''; });
+  rh = new Rhythm(ctx, { bpm: step.bpm, beats: step.beats, mode, useMic: mode !== 'tap',
+    onTick: i => { if (i.countIn) { big.textContent = String(i.beat + 1); tr.clear(); } else { big.textContent = i.idx === 0 ? 'Go!' : ''; tr.set(i.beat); } },
+    onEnd: ev => { tr.clear(); big.textContent = ''; sb.reset();
+      ctx.complete(ev.stars); result.replaceChildren(starsEl(ev.stars, true), h('p', { class: 'stepline' }, ev.stars === 3 ? 'Steady beat! Amazing!' : ev.verifiable ? 'Good try! You kept going!' : 'Nice playing!'));
+      Say.line(ev.stars === 3 ? 'Steady beat! Amazing!' : 'Nice playing! Great effort!'); if (ev.stars === 3) confetti(); } });
+  ctx.cleanup(() => rh.stop());
+  const hint = mode === 'tap' ? h('p', { class: 'sub' }, 'Tap or press Space on each step.') : listenHint(ctx);
+  return h('div', { class: 'stack' }, lineEl(step.say), tr.el, big, tapBtn, sb, hint, result);
+};
+
+Steps.strum = (step, ctx) => {
+  ctx.say(step.say); ctx.interactive = true; ctx.selfStars = 2;
+  const c = Content.chords[step.chord];
+  const hint = listenHint(ctx);
+  if (!step.bpm) {                                                      // free mode: just count strums
+    let n = 0; Mic.want({ chroma: false, pitch: false });
+    ctx.cleanup(() => Mic.want({ chroma: true }));
+    const dots = h('div', { class: 'meter-dots', 'aria-label': `0 of ${step.hits} strums` }, Array.from({ length: step.hits }, () => h('span', { class: 'dot' })));
+    const face = h('div', { class: 'mascot', style: { width: '170px' }, html: Art.mascot({ m: .8 }) });
+    ctx.cleanup(Mic.on(ev => { if (ev.type === 'onset' && n < step.hits) { dots.children[n].classList.add('on'); n++; dots.setAttribute('aria-label', `${n} of ${step.hits} strums`); face.classList.remove('bounce'); void face.offsetWidth; face.classList.add('bounce'); Say.line(n >= step.hits ? 'Wow! Lovely sounds!' : 'Nice strum!'); if (n >= step.hits) ctx.complete(3); } }));
+    return h('div', { class: 'stack' }, face, lineEl(step.say), dots, hint);
+  }
+  const pat = Content.data.patterns[step.pattern] || Content.data.patterns.DDDD, steps = pat.steps;
+  const arrows = h('div', { class: 'arrows', 'aria-label': pat.label }, steps.map(d => h('div', { class: 'arrow' }, h('span', { 'aria-hidden': 'true' }, d === 'D' ? '↓' : '↑'), h('small', null, d === 'D' ? 'Down' : 'Up'))));
+  const barInfo = h('p', { class: 'sub', 'aria-live': 'off' }, ''); const big = h('div', { class: 'bigcount' }, ''); const fb = h('div', { class: 'tunemsg', 'aria-live': 'polite' }, ''); const result = h('div', { class: 'stack' });
+  const total = step.bars * 4;
+  const sb = startStop(() => { result.replaceChildren(); fb.textContent = ''; rh.start(); }, () => { rh.stop(); big.textContent = ''; [...arrows.children].forEach(a => a.classList.remove('on')); });
+  const rh = new Rhythm(ctx, { bpm: step.bpm, beats: total, chroma: true, mode: 'strum',
+    onTick: i => { if (i.countIn) { big.textContent = String(i.beat + 1); [...arrows.children].forEach(a => a.classList.remove('on')); barInfo.textContent = 'Get ready…'; }
+      else { big.textContent = ''; [...arrows.children].forEach((a, k) => a.classList.toggle('on', k === i.beat)); barInfo.textContent = `Bar ${i.bar + 1} of ${step.bars}`; } },
+    onChroma: chroma => { chordFeedback(step.chord, chroma, fb); },
+    onEnd: ev => { [...arrows.children].forEach(a => a.classList.remove('on')); barInfo.textContent = ''; sb.reset(); ctx.complete(ev.stars);
+      result.replaceChildren(starsEl(ev.stars, true), h('p', { class: 'stepline' }, ev.stars === 3 ? 'Steady strumming! Wow!' : 'Great effort! Keep going!'));
+      Say.line(ev.stars === 3 ? 'Steady strumming! Wow!' : 'Great effort!'); if (ev.stars === 3) confetti(); } });
+  ctx.cleanup(() => rh.stop());
+  return h('div', { class: 'stack' }, lineEl(step.say),
+    h('div', { class: 'chordpane' }, Art.chordBadge(step.chord, 84), Diagram.make(step.chord, 'small')),
+    sb, arrows, big, barInfo, fb, hint, result);
+};
+
+/* ---- "magic move": switch chords on a 4-beat count ---- */
+function chordRunUI(ctx, step, seq, opt) {
+  // seq: array of chord ids per bar. opt: {pattern, bpm, band, lyric(bar)}
+  const total = seq.length * 4, now = h('div', { class: 'chordpane', style: { flexWrap: 'nowrap' } }), next = h('p', { class: 'sub' }, '');
+  const pills = seq.map((id, i) => h('div', { class: 'pill', 'aria-label': `bar ${i + 1}, ${Content.chords[id].name}` }, Content.chords[id].name));
+  const big = h('div', { class: 'bigcount', style: { fontSize: 'clamp(40px,9vh,72px)' } }, ''); const fb = h('div', { class: 'tunemsg', 'aria-live': 'polite' }, '');
+  const dots = h('div', { class: 'meter-dots', style: { justifyContent: 'center' }, 'aria-hidden': 'true' }, [0, 1, 2, 3].map(() => h('span', { class: 'dot' })));
+  const result = h('div', { class: 'stack' }); const ok = new Array(seq.length).fill(0), tried = new Array(seq.length).fill(false);
+  const showChord = id => { now.replaceChildren(Art.chordBadge(id, 110), Diagram.make(id, 'small')); };
+  const pat = (Content.data.patterns[opt.pattern] || Content.data.patterns.DDDD).steps;
+  const sb = startStop(() => { result.replaceChildren(); ok.fill(0); tried.fill(false); pills.forEach((p, i) => { p.className = 'pill'; p.textContent = Content.chords[seq[i]].name; }); rh.start(); },
+    () => { rh.stop(); big.textContent = ''; });
+  const rh = new Rhythm(ctx, { bpm: opt.bpm, beats: total, chroma: true, mode: 'chords',
+    onTick: i => {
+      if (i.countIn) { big.textContent = String(i.beat + 1); showChord(seq[0]); next.textContent = 'Get ready: ' + Content.chords[seq[0]].name; return; }
+      big.textContent = '';
+      dots.querySelectorAll('.dot').forEach((d, k) => d.classList.toggle('on', k === i.beat));
+      if (i.beat === 0) { showChord(seq[i.bar]); pills.forEach((p, k) => p.classList.toggle('now', k === i.bar)); opt.onBar && opt.onBar(i.bar); Say.line(Content.chords[seq[i.bar]].name + '!'); }
+      const nx = seq[i.bar + 1]; next.textContent = nx ? (i.beat >= 2 ? '➜ Switch to ' + Content.chords[nx].name + '!' : 'Next: ' + Content.chords[nx].name) : 'Last bar!';
+      if (opt.band) Sound.strum(seq[i.bar], pat[i.beat % pat.length] === 'U' ? 'U' : 'D');
+    },
+    onHit: hit => { if (hit.idx >= 0) tried[Math.floor(hit.idx / 4)] = true; },
+    onChroma: (chroma, idx) => {
+      if (idx < 0) return; const bar = Math.min(seq.length - 1, Math.floor(idx / 4)); tried[bar] = true;
+      const j = chordFeedback(seq[bar], chroma, fb);
+      if (j.verdict === 'ok') { ok[bar]++; pills[bar].classList.add('hit'); pills[bar].textContent = Content.chords[seq[bar]].name + ' ✓'; }
+      else if (j.verdict === 'almost' && !ok[bar]) pills[bar].textContent = Content.chords[seq[bar]].name + ' ~';
+    },
+    onEnd: ev => {
+      pills.forEach(p => p.classList.remove('now')); sb.reset(); next.textContent = ''; dots.querySelectorAll('.dot').forEach(d => d.classList.remove('on'));
+      const attempted = tried.filter(Boolean).length, good = ok.filter(Boolean).length;
+      let stars = 2;
+      if (Mic.live || ev.hits) stars = attempted >= Math.ceil(seq.length * 0.6) ? 3 : attempted >= 1 ? 2 : 1;
+      ctx.complete(stars);
+      result.replaceChildren(starsEl(stars, true), h('p', { class: 'stepline' }, good ? `${good} of ${seq.length} bars sounded great!` : 'Great effort! Keep going!'));
+      Say.line(stars === 3 ? 'Wonderful playing!' : 'Great effort!'); if (stars === 3) confetti(); opt.onEnd && opt.onEnd(stars);
+    } });
+  ctx.cleanup(() => rh.stop());
+  showChord(seq[0]);
+  return { rh, sb, now, next, big, dots, fb, result, pills, showChord };
+}
+
+Steps.magic = (step, ctx) => {
+  ctx.say(step.say); ctx.interactive = true; ctx.selfStars = 2;
+  const seq = Array.from({ length: step.bars }, (_, i) => step.chords[i % step.chords.length]);
+  const u = chordRunUI(ctx, step, seq, { bpm: step.bpm, pattern: step.pattern });
+  return h('div', { class: 'stack' }, lineEl(step.say), u.sb, u.now, u.dots, u.big, u.next, h('div', { class: 'bars' }, u.pills), u.fb, listenHint(ctx), u.result);
+};
+
+Steps.song = (step, ctx) => {
+  const song = Content.songs[step.song]; if (!song) return Steps.info({ icon: '🎵', say: 'Song coming soon!' }, ctx);
+  ctx.say(step.say); ctx.interactive = true; ctx.selfStars = 2;
+  const listen = step.mode === 'listen'; let slow = false;
+  const seq = song.bars.map(b => b.c);
+  const kbars = song.bars.map((b, i) => h('div', { class: 'kbar' }, h('div', { class: 'row', style: { justifyContent: 'space-between', flexWrap: 'nowrap' } }, Art.chordBadge(b.c, 52), h('span', { class: 'sub', 'aria-hidden': 'true' }, 'bar ' + (i + 1))), h('div', { class: 'kl' }, b.l),
+    h('div', { class: 'beats', 'aria-hidden': 'true' }, [0, 1, 2, 3].map(() => h('i')))));
+  const bandBtn = h('button', { class: 'btn', type: 'button', 'aria-pressed': String(listen), onclick: e => { band = !band; e.currentTarget.setAttribute('aria-pressed', String(band)); e.currentTarget.textContent = band ? '🔊 Band: on' : '🔇 Band: off'; } }, listen ? '🔊 Band: on' : '🔇 Band: off');
+  let band = listen;
+  const bpmNow = () => slow ? Math.max(40, song.bpm - 15) : (step.bpm || song.bpm);
+  const tempo = h('button', { class: 'btn', type: 'button', 'aria-pressed': 'false', onclick: e => { slow = !slow; e.currentTarget.setAttribute('aria-pressed', String(slow)); e.currentTarget.textContent = slow ? '🐢 Slow' : '🚶 Normal'; } }, '🚶 Normal');
+  const base = chordRunUI(ctx, step, seq, { bpm: bpmNow(), pattern: 'DDUD', get band() { return band; },
+    onBar: bar => { kbars.forEach((k, i) => { k.classList.toggle('now', i === bar); k.classList.toggle('past', i < bar); }); const kar = kbars[bar].parentNode; if (kar) kar.scrollTo({ top: Math.max(0, kbars[bar].offsetTop - 8), behavior: reducedMotion() ? 'auto' : 'smooth' }); },
+    onEnd: () => { kbars.forEach(k => k.classList.remove('now')); if (listen) ctx.complete(3); } });
+  // karaoke beat dots (override tick to also light the current bar's beats)
+  const origTick = base.rh.o.onTick;
+  base.rh.o.onTick = i => { origTick(i); kbars.forEach((k, bi) => k.querySelectorAll('.beats i').forEach((d, bt) => d.classList.toggle('on', !i.countIn && bi === i.bar && bt === i.beat))); };
+  base.rh.o.bpm = bpmNow();
+  const startOrig = base.rh.start.bind(base.rh); base.rh.start = () => { base.rh.o.bpm = bpmNow(); startOrig(); };
+  const left = h('div', { class: 'stack' }, h('p', { class: 'sub', style: { fontSize: '20px', margin: 0 } }, song.icon + ' ' + song.title), h('p', { class: 'stepline', style: { fontSize: 'clamp(20px,3.8vh,34px)' } }, Content.fmt(step.say)),
+    h('div', { class: 'row' }, base.sb, tempo, bandBtn), base.big, base.now, base.next, base.fb);
+  const right = h('div', { class: 'stack', style: { alignItems: 'stretch' } }, h('div', { class: 'karaoke', role: 'list', 'aria-label': 'Song bars' }, kbars), listenHint(ctx), base.result);
+  return h('div', { class: 'songlayout' }, left, right);
+};
+
+/* =====================================================================
+ * LESSON RUNNER
+ * ===================================================================== */
+const Lesson = (() => {
+  let run = null;
+  function start(id) {
+    const ls = Content.findLesson(id); if (!ls) return go('home');
+    run = { ls, i: 0, stars: [], cleanups: [] }; Session.begin(); render();
+  }
+  function cleanup() { if (!run) return; run.cleanups.splice(0).forEach(f => { try { f(); } catch (e) {} }); }
+  function leave() { cleanup(); Mic.want({ pitch: false, chroma: true }); Say.stop(); run = null; Session.pause(); }
+  function render() {
+    cleanup(); Say.stop();
+    const { ls } = run, step = ls.steps[run.i];
+    setTitle(`${ls.level.id}.${ls.id.split('.')[1]}  ${ls.title}`);
+    const ctx = {
+      step, stars: null, done: false, interactive: false, selfStars: 2,
+      say: t => Say.line(t), cleanup: fn => { run.cleanups.push(fn); return fn; },
+      complete(st) { this.stars = Math.max(this.stars || 0, st); if (!this.done) { this.done = true; } updatePrimary(); }
+    };
+    const dots = h('div', { class: 'progress', role: 'img', 'aria-label': `Step ${run.i + 1} of ${ls.steps.length}` }, ls.steps.map((_, i) => h('i', { class: i < run.i ? 'done' : i === run.i ? 'cur' : '' })));
+    let body;
+    try { body = (Steps[step.t] || Steps.info)(step, ctx); } catch (e) { console.error(e); body = Steps.info({ icon: '🎵', say: 'Let us keep going!' }, ctx); }
+    const primary = h('button', { class: 'btn primary big', type: 'button', id: 'primary', onclick: () => finishStep() });
+    const back = run.i > 0 ? h('button', { class: 'btn', type: 'button', onclick: () => { run.stars.pop(); run.i--; render(); }, 'aria-label': 'Previous step' }, '◀ Back') : null;
+    function updatePrimary() {
+      if (ctx.interactive && !ctx.done) { primary.textContent = 'I did it! ✅'; primary.classList.remove('pulse'); primary.setAttribute('aria-label', 'I did it'); }
+      else { primary.textContent = run.i === ls.steps.length - 1 ? 'Finish 🎉' : 'Next ▶'; primary.classList.toggle('pulse', ctx.done); primary.setAttribute('aria-label', 'Next step'); }
+    }
+    function finishStep() {
+      let st = null; if (ctx.interactive) st = ctx.done ? ctx.stars : ctx.selfStars;
+      if (st != null) run.stars.push(st); else run.stars.push(null);
+      if (run.i + 1 >= ls.steps.length) celebrate(); else { run.i++; guardRest(render); }
+    }
+    updatePrimary();
+    Screen.mount(h('div', { class: 'stack', style: { flex: 1, justifyContent: 'center' } }, dots, body)); Screen.actions(back, primary);
+    const inner = Screen.el; inner.scrollTop = 0;
+  }
+  function celebrate() {
+    cleanup(); Say.stop();
+    const vals = run.stars.filter(x => x != null);
+    const stars = vals.length ? clamp(Math.round(vals.reduce((a, b) => a + b, 0) / vals.length + 0.001), 1, 3) : 3;
+    Store.completeLesson(run.ls.id, stars); Session.addLesson(stars);
+    const msgs = ['You did it!', 'Super playing!', 'Plink is proud of you!', 'What a great buddy!'];
+    const msg = msgs[Math.floor(Math.random() * msgs.length)];
+    const nxt = Content.nextLesson();
+    setTitle('Hooray!');
+    const face = h('div', { class: 'mascot bounce', style: { width: 'min(240px,55vw)' }, html: Art.mascot({ m: 1, eyes: 'happy', arms: 'up' }) });
+    Screen.mount(h('div', { class: 'stack', style: { flex: 1, justifyContent: 'center', textAlign: 'center' } },
+      face, h('h2', { class: 'stepline' }, msg), starsEl(stars, true),
+      h('p', { class: 'sub' }, stars === 3 ? '3 stars for effort and a steady beat!' : 'Stars grow every time you play!'),
+      null));
+    Screen.actions(nxt ? h('button', { class: 'btn primary big pulse', type: 'button', id: 'primary', onclick: () => guardRest(() => go('lesson/' + nxt.id)) }, 'Next lesson ▶') : null,
+        h('button', { class: 'btn', type: 'button', onclick: () => go('lesson/' + run.ls.id) }, '🔁 Again'),
+        h('button', { class: 'btn', type: 'button', onclick: () => guardRest(() => go('level/' + run.ls.level.id)) }, '🏠 Level'));
+    Say.line(msg + ' ' + stars + (stars === 1 ? ' star!' : ' stars!')); confetti();
+  }
+  return { start, leave, get run() { return run; } };
+})();
+
+/* finger rest break after ~10 minutes of practice */
+function guardRest(next) {
+  if (!Session.shouldRest()) return next();
+  Session.resetRest(); Session.pause(); Say.stop();
+  let left = Math.round(30 / SPEED);
+  const keep = h('button', { class: 'btn sun big', type: 'button', disabled: true, onclick: () => { ov.remove(); Session.begin(); next(); } }, 'Keep playing');
+  const done = h('button', { class: 'btn big', type: 'button', onclick: () => { ov.remove(); Lesson.leave(); go('done'); } }, 'Done for today 🎉');
+  const count = h('p', { class: 'stepline', 'aria-live': 'off' }, left + '');
+  const ov = h('div', { class: 'overlay', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Finger rest break' },
+    h('div', { class: 'mascot', html: Art.mascot({ m: .7, eyes: 'closed', arms: 'up' }) }),
+    h('h2', { class: 'stepline' }, '🙌 Finger rest! Shake your hands!'), count,
+    h('p', { style: { maxWidth: '520px', fontWeight: 800 } }, 'Grown-up tip: sore fingertips are normal. Short, happy practice grows tough fingertips.'),
+    h('div', { class: 'row' }, keep, done));
+  document.body.append(ov); Say.line('Finger rest! Shake your hands!'); keep.focus && done.focus();
+  const iv = setInterval(() => { left--; count.textContent = Math.max(0, left) + ''; if (left <= 0) { clearInterval(iv); keep.disabled = false; count.textContent = '✔'; } }, 1000);
+  ov.addEventListener('remove', () => clearInterval(iv));
+  new MutationObserver((m, ob) => { if (!ov.isConnected) { clearInterval(iv); ob.disconnect(); } }).observe(document.body, { childList: true });
+}
+
+/* =====================================================================
+ * SCREENS: home, level, end-of-session
+ * ===================================================================== */
+const Screens = {
+  home() {
+    setTitle('Uke Buddies'); Session.pause();
+    const nxt = Content.nextLesson(), streak = Store.streak(), days = Store.daysPlayed();
+    const total = Content.allLessons().length, done = Content.allLessons().filter(l => Store.lessonDone(l.id)).length;
+    const greeting = done === 0 ? "Hi! I'm Plink! Let's play!" : done === total ? 'You finished everything! Star player!' : streak > 1 ? `${streak} days in a row! Wow!` : 'Welcome back, buddy!';
+    const flowers = ['🌸', '🌼', '🌷', '🌻', '🌺'];
+    const garden = h('div', { class: 'garden', role: 'img', 'aria-label': `${days} days played` }, Array.from({ length: Math.min(days, 60) }, (_, i) => flowers[i % flowers.length]));
+    Say.line(greeting);
+    Screen.mount(
+      h('div', { class: 'hero' },
+        h('div', { class: 'mascot', html: Art.mascot({ m: 1, eyes: 'happy' }) }),
+        h('div', { class: 'stack' }, h('div', { class: 'bubble' }, greeting),
+          nxt ? h('button', { class: 'btn primary big pulse', type: 'button', id: 'playNext', onclick: () => go('lesson/' + nxt.id) }, '▶ ' + nxt.title) : null,
+          h('div', { class: 'row' }, h('span', { class: 'chip' }, streak > 1 ? `🔥 ${streak} day streak` : `🌱 ${days} day${days === 1 ? '' : 's'} played`), h('span', { class: 'chip' }, `⭐ ${done} / ${total} lessons`)))),
+      garden,
+      h('div', { class: 'levels', role: 'list' }, Content.levels.map(L => {
+        const dn = L.lessons.filter(l => Store.lessonDone(l.id)).length, isNext = nxt && nxt.level.id === L.id;
+        return h('button', { class: 'level' + (isNext ? ' next' : ''), type: 'button', role: 'listitem', 'aria-label': `Level ${L.id}: ${L.title}. ${dn} of ${L.lessons.length} lessons done.`, onclick: () => go('level/' + L.id) },
+          h('span', { class: 'lv-num', 'aria-hidden': 'true' }, String(L.id)), h('span', { class: 'lv-ico', 'aria-hidden': 'true' }, L.icon),
+          h('span', { class: 'lv-title' }, L.title), h('span', { class: 'sub', style: { textAlign: 'left' } }, L.blurb),
+          h('span', { class: 'meter-dots', 'aria-hidden': 'true' }, L.lessons.map(l => h('i', { class: 'dot' + (Store.lessonDone(l.id) ? ' on' : '') }))));
+      })),
+      h('div', { class: 'row', style: { marginTop: '18px' } },
+        h('button', { class: 'btn' + (Store.s.little ? ' good' : ''), type: 'button', 'aria-pressed': String(Store.s.little), onclick: () => { Store.s.little = !Store.s.little; applySettings(); Store.save(); Screens.home(); } }, '🐣 Little Buddy mode: ' + (Store.s.little ? 'on' : 'off')),
+        Session.seconds > 20 ? h('button', { class: 'btn', type: 'button', onclick: () => go('done') }, "🏁 I'm done for today") : null));
+  },
+  level(id) {
+    const L = Content.levels.find(l => String(l.id) === String(id)); if (!L) return go('home');
+    setTitle(`Level ${L.id}: ${L.title}`); Session.pause(); Say.line(`Level ${L.id}. ${L.title}.`);
+    const nxt = Content.nextLesson();
+    Screen.mount(h('div', { class: 'stack' }, h('div', { class: 'stepicon', 'aria-hidden': 'true' }, L.icon), h('h2', { class: 'stepline' }, L.title), h('p', { class: 'sub' }, L.blurb),
+      h('div', { class: 'levels', role: 'list' }, L.lessons.map(ls => h('button', { class: 'level' + (nxt && nxt.id === ls.id ? ' next' : ''), type: 'button', role: 'listitem', 'aria-label': `Lesson ${ls.id}: ${ls.title}. ${Store.lessonStars(ls.id)} stars.`, onclick: () => go('lesson/' + ls.id) },
+        h('span', { class: 'lv-num', 'aria-hidden': 'true' }, ls.id.split('.')[1]), h('span', { class: 'lv-ico', 'aria-hidden': 'true' }, ls.icon), h('span', { class: 'lv-title' }, ls.title), starsEl(Store.lessonStars(ls.id))))),
+      h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: () => go('home') }, '◀ All levels'))));
+  },
+  done() {
+    setTitle('Great practice!'); Session.pause();
+    const mins = Math.max(1, Session.minutes);
+    const msg = Session.lessons ? `You played ${Session.lessons} lesson${Session.lessons === 1 ? '' : 's'}!` : 'Thanks for playing!';
+    Screen.mount(h('div', { class: 'stack', style: { flex: 1, justifyContent: 'center', textAlign: 'center' } },
+      h('div', { class: 'mascot bounce', style: { width: 'min(240px,55vw)' }, html: Art.mascot({ m: 1, eyes: 'happy', arms: 'up' }) }),
+      h('h2', { class: 'stepline' }, 'Great practice, buddy!'), h('p', { class: 'stepline' }, msg),
+      h('div', { class: 'row' }, h('span', { class: 'chip' }, `⏱️ ${mins} min`), h('span', { class: 'chip' }, `⭐ ${Session.stars} stars`), h('span', { class: 'chip' }, `🌱 ${Store.daysPlayed()} days played`)),
+      h('div', { class: 'tipbox' }, '🙌 Rest your fingers now!'),
+      h('p', { class: 'sub', style: { maxWidth: '560px' } }, 'Grown-up tip: sore fingertips are normal at first. Short, happy sessions build tough fingertips.'),
+      null));
+    Screen.actions(h('button', { class: 'btn primary big', type: 'button', onclick: () => { Session.reset(); go('home'); } }, '🏠 Home'));
+    Say.line('Great practice, buddy! Rest your fingers now!'); confetti();
+  }
+};
+
+/* settings that change <body> classes */
+function applySettings() {
+  document.body.classList.toggle('lefty', !!Store.s.left);
+  document.body.classList.toggle('little', !!Store.s.little);
+  document.body.classList.toggle('reduce-motion', !!Store.s.reduceMotion);
+}
+
+/* top bar: Home | title | replay | mic | parent */
+function buildTopbar() {
+  const bar = document.getElementById('topbar');
+  const micBtn = h('button', { class: 'btn icon', type: 'button', id: 'micBtn', 'aria-label': 'Microphone is off. Tap to let Plink listen.', title: 'Microphone', onclick: () => { if (Mic.state === 'on' || Mic.state === 'calibrating') Mic.disable(); else Mic.enable(); } }, '🎤');
+  Mic.onState(st => {
+    const map = { off: ['🎤', 'Microphone is off. Tap to let Plink listen.'], asking: ['⏳', 'Waiting for microphone permission'], calibrating: ['🤫', 'Listening to the room quietly'], on: ['👂', 'Plink is listening. Tap to turn off.'], denied: ['🙈', 'Microphone not allowed. You can still use the I did it button.'], unsupported: ['🙈', 'No microphone available. You can still use the I did it button.'] };
+    micBtn.textContent = map[st][0]; micBtn.setAttribute('aria-label', map[st][1]); micBtn.dataset.state = st;
+  });
+  bar.replaceChildren(
+    h('button', { class: 'btn icon', type: 'button', 'aria-label': 'Home', id: 'homeBtn', onclick: () => { if (Lesson.run) Lesson.leave(); go('home'); } }, '🏠'),
+    h('h1', { id: 'pageTitle' }, 'Uke Buddies'),
+    h('button', { class: 'btn icon', type: 'button', 'aria-label': 'Say it again', id: 'replayBtn', onclick: () => { Sound.unlock(); Say.replay(); } }, '🔊'),
+    micBtn,
+    h('button', { class: 'btn icon', type: 'button', 'aria-label': 'Grown-ups area', id: 'parentBtn', onclick: () => go('parent') }, '🔒'));
+}
+/* room-calibration overlay (2 s) */
+function wireCalibration() {
+  let ov = null, bar = null;
+  Mic.on(e => {
+    if (e.type === 'calib' && !ov) {
+      bar = h('i'); ov = h('div', { class: 'overlay', role: 'alertdialog', 'aria-label': 'Listening to the room' }, h('div', { class: 'mascot', html: Art.mascot({ m: .3, eyes: 'closed' }) }), h('h2', { class: 'stepline' }, '🤫 Shh… listening to the room'), h('div', { class: 'micbar', style: { background: '#fff' } }, bar));
+      document.body.append(ov); Say.line('Shh. Listening to the room.');
+    }
+    if (e.type === 'calib' && bar) bar.style.width = (e.progress * 100) + '%';
+    if (e.type === 'calibrated' && ov) { ov.remove(); ov = null; Say.line('Ready! Play something!'); }
+  });
+  Mic.onState(st => { if ((st === 'off' || st === 'denied') && ov) { ov.remove(); ov = null; } });
+}
+/* =====================================================================
+ * MODULE: PARENT / TEACHER AREA (behind a parent gate)
+ * ===================================================================== */
+function holdButton(label, ms, onDone) {
+  const fill = h('div', { class: 'fill' });
+  const b = h('button', { class: 'btn holdbtn big', type: 'button', 'aria-label': `${label}. Press and hold for ${Math.round(ms / 1000)} seconds.` }, fill, h('span', null, label));
+  let t0 = 0, raf = 0, active = false;
+  const step = () => { if (!active) return; const p = Math.min(1, (performance.now() - t0) / ms); fill.style.width = (p * 100) + '%'; if (p >= 1) { active = false; onDone(); } else raf = requestAnimationFrame(step); };
+  const down = () => { if (active) return; active = true; t0 = performance.now(); raf = requestAnimationFrame(step); };
+  const up = () => { active = false; cancelAnimationFrame(raf); fill.style.width = '0'; };
+  b.addEventListener('pointerdown', e => { e.preventDefault(); down(); });
+  ['pointerup', 'pointerleave', 'pointercancel', 'blur'].forEach(ev => b.addEventListener(ev, up));
+  b.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); down(); } });
+  b.addEventListener('keyup', e => { if (e.key === 'Enter' || e.key === ' ') up(); });
+  return b;
+}
+const HOLD_MS = 3000;
+
+const Parent = (() => {
+  let unlocked = false, tab = 'settings';
+  function show() {
+    setTitle('Grown-ups'); Session.pause(); Say.line('Grown-ups area');
+    Screen.onLeave(() => { unlocked = false; });
+    if (!unlocked) return gate();
+    render();
+  }
+  /* ---- gate: hold 3 seconds, then solve a times-table question ---- */
+  function gate() {
+    const mount = h('div', { class: 'stack', style: { flex: 1, justifyContent: 'center', textAlign: 'center' } });
+    Screen.mount(mount);
+    const stage1 = () => mount.replaceChildren(h('div', { class: 'stepicon', 'aria-hidden': 'true' }, '🔒'), h('h2', { class: 'stepline' }, 'Grown-ups only'),
+      h('p', { class: 'sub' }, 'Press and hold the button for 3 seconds.'), holdButton('Hold me', HOLD_MS, stage2),
+      h('button', { class: 'btn', type: 'button', onclick: () => go('home') }, '◀ Back to play'));
+    const stage2 = () => {
+      const a = [6, 7, 8, 9][Math.floor(Math.random() * 4)], b = [6, 7, 8, 9][Math.floor(Math.random() * 4)]; let val = '';
+      const out = h('div', { class: 'answer', 'aria-live': 'polite', id: 'gateAnswer' }, '');
+      const msg = h('p', { class: 'sub', 'aria-live': 'polite' }, '');
+      const press = k => {
+        if (k === 'del') val = val.slice(0, -1);
+        else if (k === 'ok') { if (+val === a * b) { unlocked = true; render(); return; } msg.textContent = 'Not quite. Try a new one!'; return stage2(); }
+        else if (val.length < 3) val += k;
+        out.textContent = val;
+      };
+      const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'del', '0', 'ok'];
+      const onKey = e => { if (/^\d$/.test(e.key)) press(e.key); else if (e.key === 'Backspace') press('del'); else if (e.key === 'Enter') press('ok'); };
+      document.addEventListener('keydown', onKey); Screen.onLeave(() => document.removeEventListener('keydown', onKey));
+      mount.replaceChildren(h('h2', { class: 'stepline', id: 'gateQ' }, `What is ${a} × ${b}?`), out,
+        h('div', { class: 'keypad' }, keys.map(k => h('button', { class: 'btn' + (k === 'ok' ? ' primary' : ''), type: 'button', 'aria-label': k === 'del' ? 'Delete' : k === 'ok' ? 'Check answer' : k, 'data-key': k, onclick: () => press(k) }, k === 'del' ? '⌫' : k === 'ok' ? '✔' : k))), msg,
+        h('button', { class: 'btn', type: 'button', onclick: () => go('home') }, '◀ Back to play'));
+    };
+    stage1();
+  }
+  const toggle = (key, on, off, after) => { const b = h('button', { class: 'btn', type: 'button', 'aria-pressed': String(!!Store.s[key]), onclick: () => { Store.s[key] = !Store.s[key]; b.setAttribute('aria-pressed', String(Store.s[key])); b.textContent = Store.s[key] ? on : off; Store.save(); applySettings(); after && after(); } }, Store.s[key] ? on : off); return b; };
+  const seg = (key, opts, after) => h('div', { class: 'seg', role: 'group' }, opts.map(([v, label]) => { const b = h('button', { class: 'btn', type: 'button', 'aria-pressed': String(Store.s[key] === v), onclick: e => { Store.s[key] = v; Store.save(); [...e.currentTarget.parentNode.children].forEach(x => x.setAttribute('aria-pressed', 'false')); e.currentTarget.setAttribute('aria-pressed', 'true'); after && after(); } }, label); return b; }));
+  const field = (label, ctl, help) => h('div', { class: 'field' }, h('div', null, h('div', { class: 'lbl' }, label), help ? h('div', { class: 'sub', style: { textAlign: 'left' } }, help) : null), ctl);
+
+  function tabSettings() {
+    const inst = Content.inst(), sizes = inst.sizes;
+    const demo = h('div'); const redraw = () => { Diagram.draw(demo, 'C'); };
+    demo.className = 'diagram small'; redraw();
+    const voiceSel = h('select', { id: 'voiceSel', 'aria-label': 'Voice', onchange: e => { Store.s.voiceURI = e.target.value; Store.save(); } },
+      h('option', { value: '' }, 'Automatic'), ...Say.voices.filter(v => /^en/i.test(v.lang)).map(v => h('option', { value: v.voiceURI, selected: v.voiceURI === Store.s.voiceURI }, v.name + ' (' + v.lang + ')')));
+    const rate = h('input', { type: 'range', min: '0.5', max: '1.1', step: '0.05', value: String(Store.s.rate), 'aria-label': 'Speaking speed', oninput: e => { Store.s.rate = +e.target.value; rv.textContent = Store.s.rate.toFixed(2) + '×'; Store.save(); } });
+    const rv = h('span', { class: 'chip' }, Store.s.rate.toFixed(2) + '×');
+    return [
+      !Store.persistent ? h('div', { class: 'notice' }, '⚠️ This browser is blocking storage, so progress will be forgotten when you close the page.') : null,
+      field('Ukulele size', seg('size', Object.entries(sizes).map(([k, v]) => [k, `${v.label} (${v.frets} frets)`])), 'Standard GCEA tuning for all sizes.'),
+      field('Low-G string', toggle('lowG', 'Low G: on', 'Low G: off', () => Matcher.build(Content.inst(), Content.chords)), 'Tuner expects G3 instead of G4.'),
+      field('Left-handed mode', h('div', { class: 'row' }, toggle('left', 'Left-handed: on', 'Left-handed: off', redraw), demo), 'Mirrors every diagram and animation.'),
+      field('Little Buddy mode', toggle('little', 'On', 'Off'), 'Bigger pictures, every step read aloud (ages 4 to 6).'),
+      field('Read steps aloud', toggle('autoSpeak', 'On', 'Off'), 'The 🔊 button always repeats the last line.'),
+      field('Voice', h('div', { class: 'row' }, voiceSel, h('button', { class: 'btn', type: 'button', onclick: () => Say.test() }, '▶ Test voice')), Say.supported ? null : 'This browser has no speech. Captions still show every line.'),
+      field('Speaking speed', h('div', { class: 'row' }, rate, rv)),
+      field('Tuning tolerance', seg('tolerance', [[10, '±10¢'], [15, '±15¢'], [25, '±25¢']]), '"Close enough" is always allowed, so tuning never blocks progress.'),
+      field('Finger-rest break after', seg('restMinutes', [[5, '5 min'], [10, '10 min'], [15, '15 min']])),
+      field('Reduce motion', toggle('reduceMotion', 'On', 'Off'), 'Also follows your device setting.')
+    ];
+  }
+  function tabProgress() {
+    const all = Content.allLessons(), done = all.filter(l => Store.lessonDone(l.id));
+    const days = []; for (let i = 13; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); const k = Store.dayKey(d); days.push([k, Math.round((Store.state.days[k] || 0) / 60 * 10) / 10]); }
+    const max = Math.max(1, ...days.map(d => d[1]));
+    return [
+      h('div', { class: 'row' }, h('span', { class: 'chip' }, `Lessons done: ${done.length} / ${all.length}`), h('span', { class: 'chip' }, `Days played: ${Store.daysPlayed()}`), h('span', { class: 'chip' }, `Streak: ${Store.streak()}`)),
+      h('h3', { style: { margin: '16px 0 6px' } }, 'Minutes per day (last 14 days)'),
+      h('table', { 'aria-label': 'Minutes per day' }, h('thead', null, h('tr', null, h('th', null, 'Day'), h('th', null, ''), h('th', null, 'Minutes'))),
+        h('tbody', null, days.map(([k, m]) => h('tr', null, h('td', null, k.slice(5)), h('td', { style: { width: '60%' } }, h('div', { class: 'bar', style: { width: (m / max * 100) + '%' } })), h('td', null, String(m)))))),
+      h('h3', { style: { margin: '16px 0 6px' } }, 'Lessons'),
+      h('table', { 'aria-label': 'Lessons completed' }, h('thead', null, h('tr', null, h('th', null, 'Lesson'), h('th', null, 'Stars'), h('th', null, 'Played'))),
+        h('tbody', null, all.map(l => h('tr', null, h('td', null, `${l.id} ${l.title}`), h('td', null, Store.lessonDone(l.id) ? '★'.repeat(Store.lessonStars(l.id)) + '☆'.repeat(3 - Store.lessonStars(l.id)) : '–'), h('td', null, Store.lessonDone(l.id) ? Store.state.lessons[l.id].done + '×' : '–')))))
+    ];
+  }
+  function stickerSheet() {
+    const finger = n => { const f = Content.fingers[n]; return h('div', { class: 's' }, h('span', { 'aria-label': `finger ${n} sticker`, html: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="${f.color}" stroke="#000" stroke-width="5"/><text x="50" y="67" text-anchor="middle" font-size="52" font-weight="900" font-family="sans-serif" fill="${f.text}">${n}</text></svg>` })); };
+    const chord = id => h('div', { class: 's' }, Art.chordBadge(id, 70));
+    const rep = (fn, n) => Array.from({ length: n }, (_, i) => fn(i));
+    return h('section', { class: 'sheet', 'aria-label': 'Sticker sheet' },
+      h('h2', null, 'Uke Buddies: sticker sheet'),
+      h('p', null, 'Finger dots: put the matching colour-and-number dot on your fingertip nail or on the fretboard.'),
+      h('div', { class: 'sticks' }, ['1', '2', '3', '4'].flatMap(n => rep(() => finger(n), 6))),
+      h('p', { style: { marginTop: '3mm' } }, 'Chord stickers: each chord has a colour, a shape and a number. Stick them on the pages of your song book.'),
+      h('div', { class: 'sticks' }, Object.keys(Content.chords).flatMap(id => rep(() => chord(id), 6))));
+  }
+  function cardsSheet() {
+    const strs = Content.inst().strings;
+    return h('section', { class: 'sheet', 'aria-label': 'Chord cards' }, h('h2', null, 'Uke Buddies: chord cards'),
+      h('div', { class: 'cards' }, Object.entries(Content.chords).map(([id, c]) => h('div', { class: 'pcard' },
+        h('div', { class: 'cn' }, Art.chordBadge(id, 64), c.name), Diagram.make(id),
+        h('div', { class: 'fl' }, c.frets.map((f, i) => f > 0 ? h('span', { style: { display: 'inline-flex', gap: '1mm', alignItems: 'center' } }, Art.fingerBadge(c.fingers[i]), `${strs[i].name}${f}`) : null)),
+        h('div', { class: 'pt' }, '💡 ' + c.tip), h('div', { class: 'pt' }, c.sticker)))));
+  }
+  function tabPrint() {
+    return [h('div', { class: 'row noprint' }, h('button', { class: 'btn primary', type: 'button', onclick: () => window.print() }, '🖨️ Print both pages'), h('p', { class: 'sub' }, 'Fits US Letter and A4. Shapes and numbers print clearly even in black and white.')),
+      h('div', { class: 'sheetwrap' }, stickerSheet(), cardsSheet())];
+  }
+  function tabTips() {
+    const T = Content.data.tips, sec = (title, arr) => h('div', { class: 'card', style: { marginBottom: '14px' } }, h('h3', null, title), h('ul', { class: 'tips' }, arr.map(t => h('li', null, t))));
+    return [sec('🎚️ Tuning pegs', T.pegs), sec('🧵 New strings stretch', T.newStrings), sec('🖐️ Sore fingertips and practice length', T.fingers), sec('👨‍👩‍👧 For grown-ups', T.grownups),
+      h('div', { class: 'card' }, h('h3', null, '🔒 Privacy'), h('p', { class: 'tips' }, 'No accounts, no ads, no tracking. The microphone is only analysed live in memory. Nothing is recorded or sent. Progress stays in this browser.'))];
+  }
+  function templateReport() {
+    const names = Theory.NOTE_NAMES.map(n => n.padEnd(3)).join(' ');
+    const rows = Object.entries(Matcher.templates).map(([id, t]) => id.padEnd(3) + ' ' + t.vec.map(x => x.toFixed(2).padStart(3)).join(' ') + (t.vecs.length > 1 ? `   (+${t.vecs.length - 1} alt voicing)` : ''));
+    return 'pitch class: ' + names + '\n' + rows.join('\n') + '\n\n' + Object.entries(LISTEN).map(([k, v]) => k + ' = ' + v).join('\n');
+  }
+  function tabTools() {
+    const out = h('pre', { id: 'toolOut', style: { whiteSpace: 'pre-wrap', fontWeight: 700 }, 'aria-live': 'polite' }, '');
+    const lvl = h('i'), meter = h('div', { class: 'micbar' }, lvl); Screen.onLeave(Mic.on(e => { if (e.type === 'level') lvl.style.width = clamp(e.rms * 400, 0, 100) + '%'; }));
+    return [
+      h('div', { class: 'row' },
+        h('button', { class: 'btn primary', type: 'button', id: 'testTone', onclick: async () => { out.textContent = 'Playing and listening to a 440 Hz test tone…'; Sound.unlock().then(() => Sound.tone(440, 1.2)); const r = await Harness.tunerTest(440); out.textContent = r.text; } }, '🔊 440 Hz test tone'),
+        h('button', { class: 'btn', type: 'button', id: 'micCheck', onclick: () => { Mic.enable().then(() => { out.textContent = `Microphone: ${Mic.state}. Room noise level: ${Mic.ambient.toFixed(4)}`; }); } }, '🎤 Check microphone'),
+        h('button', { class: 'btn', type: 'button', id: 'runSelf', onclick: async () => { out.textContent = 'Running 20 trials per chord…'; const r = await Harness.chordTrials(20); out.textContent = r.text; } }, '🧪 Chord self-test')),
+      meter, out,
+      h('details', { class: 'card', style: { marginTop: '12px' } }, h('summary', { style: { fontWeight: 800, minHeight: '64px', display: 'flex', alignItems: 'center' } }, 'Chroma templates and thresholds (for tuning)'),
+        h('pre', { style: { whiteSpace: 'pre-wrap', fontSize: '14px' } }, templateReport())),
+      h('p', { class: 'sub' }, `Storage: ${Store.persistent ? 'saving on this device' : 'NOT saving (blocked)'} · Libraries: ` + Object.entries(Libs.ok).map(([k, v]) => k + (v ? ' ✔' : ' ✖')).join(', '))];
+  }
+  function tabReset() {
+    const msg = h('p', { class: 'stepline', 'aria-live': 'polite' }, '');
+    return [h('div', { class: 'stack' }, h('p', { class: 'sub' }, 'This erases all lessons, stars and practice history on this device.'),
+      holdButton('Hold to erase everything', HOLD_MS, () => { Store.reset(); Session.reset(); msg.textContent = 'Everything was reset.'; }), msg)];
+  }
+  const TABS = [['settings', '⚙️ Settings', tabSettings], ['progress', '📈 Progress', tabProgress], ['print', '🖨️ Printables', tabPrint], ['tips', '💡 Tips', tabTips], ['tools', '🧰 Tools', tabTools], ['reset', '♻️ Reset', tabReset]];
+  function render() {
+    const def = TABS.find(t => t[0] === tab) || TABS[0];
+    const tabs = h('div', { class: 'tabs', role: 'tablist' }, TABS.map(([id, label]) => h('button', { class: 'btn tab', type: 'button', role: 'tab', id: 'tab-' + id, 'aria-selected': String(id === def[0]), onclick: () => { tab = id; render(); } }, label)));
+    Screen.clear(); Screen.onLeave(() => { unlocked = false; });
+    Screen.mount(tabs, h('div', { class: 'card', role: 'tabpanel', 'aria-labelledby': 'tab-' + def[0] }, def[2]()), h('div', { class: 'row noprint', style: { marginTop: '14px' } }, h('button', { class: 'btn', type: 'button', onclick: () => go('home') }, '◀ Back to play')));
+  }
+  return { show, get unlocked() { return unlocked; } };
+})();
+
+/* =====================================================================
+ * MODULE: HIDDEN TEST HARNESS  (route #/__test, or window.UkeTest)
+ * Synthesises chords with tone.js (offline), then runs the SAME Listener
+ * code the microphone uses.
+ * ===================================================================== */
+const Harness = (() => {
+  const SR = 44100;
+  async function render(chordId, voice, o = {}) {
+    const c = Content.chords[chordId], opens = Content.inst().strings.map(s => s.midi);
+    const detune = c.frets.map(() => (Math.random() - .5) * (o.detune ?? 30));            // +-15 cents
+    const stag = 0.012 + Math.random() * 0.02, t0 = 0.3;
+    const buf = await Tone.Offline(() => {
+      const out = new Tone.Gain(1).toDestination();
+      c.frets.forEach((f, i) => {
+        if (f < 0 || (o.skip && o.skip.includes(i))) return;
+        const hz = Theory.midiToFreq(opens[i] + f + detune[i] / 100);
+        if (voice === 'pluck') new Tone.PluckSynth({ attackNoise: 1.5, dampening: 3500, resonance: 0.995 }).connect(out).triggerAttack(hz, t0 + i * stag);
+        else new Tone.Synth({ oscillator: { type: 'sawtooth' }, envelope: { attack: 0.003, decay: 0.6, sustain: 0, release: 0.2 } }).connect(new Tone.Filter(2500, 'lowpass').connect(out)).triggerAttackRelease(hz, 0.8, t0 + i * stag, 0.5 + Math.random() * 0.4);
+      });
+      if (o.noise) { const n = new Tone.Noise('pink').connect(new Tone.Gain(o.noise).connect(out)); n.start(0); }
+    }, 2.0, 1, SR);
+    return buf.getChannelData(0);
+  }
+  /* push audio through the Listener in 40 ms hops, exactly like Mic.tick() */
+  function listen(samples, o = {}) {
+    const L = new Listener(Libs.api()); L.ambient = o.ambient ?? 0.001; L.wantPitch = !!o.pitch; L.wantChroma = true;
+    const evs = [];
+    for (let t = 0; t * SR / 1000 < samples.length; t += 40) {
+      const end = Math.floor(t * SR / 1000); if (end < LISTEN.FRAME) continue;
+      evs.push(...L.feed(samples.subarray(end - LISTEN.FRAME, end), SR, t));
+    }
+    return evs;
+  }
+  async function chordTrials(n = 20, voices = ['pluck', 'saw'], o = {}) {
+    Matcher.build(Content.inst(), Content.chords);
+    const res = {}; let lines = [];
+    for (const voice of voices) {
+      res[voice] = {};
+      for (const id of Object.keys(Content.chords)) {
+        let ok = 0, accepted = 0, minSim = 1;
+        for (let k = 0; k < n; k++) {
+          const ev = listen(await render(id, voice, o)).find(e => e.type === 'chroma');
+          if (!ev || !ev.chroma) continue;
+          const j = Matcher.judge(ev.chroma, id);
+          if (j.best === id) ok++; if (j.verdict === 'ok') accepted++; minSim = Math.min(minSim, j.sim);
+        }
+        res[voice][id] = { ok, accepted, n, minSim: +minSim.toFixed(2) };
+        lines.push(`${voice.padEnd(5)} ${id.padEnd(3)} classified ${ok}/${n}  accepted(>=${LISTEN.ACCEPT}) ${accepted}/${n}  min sim ${minSim.toFixed(2)}`);
+      }
+    }
+    const all = Object.values(res).flatMap(v => Object.values(v)); const worst = Math.min(...all.map(x => x.ok / x.n));
+    lines.push(`WORST classification rate: ${(worst * 100).toFixed(0)}%  ${worst >= 0.9 ? 'PASS' : 'FAIL'}`);
+    return { res, worst, pass: worst >= 0.9, text: lines.join('\n') };
+  }
+  /* buzz test: remove the string the finger presses and see which finger is blamed */
+  async function buzzTest(chordId, clean = 0) {
+    Matcher.build(Content.inst(), Content.chords);
+    const c = Content.chords[chordId], r = {};
+    for (let i = 0; i < c.frets.length; i++) if (c.frets[i] > 0) {
+      let hit = 0, n = 8;
+      for (let k = 0; k < n; k++) {
+        const ev = listen(await render(chordId, k % 2 ? 'pluck' : 'saw', { skip: [i] })).find(e => e.type === 'chroma');
+        const j = Matcher.judge(ev.chroma, chordId); if (j.buzzFinger === c.fingers[i]) hit++;
+      }
+      r[i] = { finger: c.fingers[i], blamedCorrectly: hit + '/' + n };
+    }
+    let falsePos = 0;
+    for (let k = 0; k < clean; k++) { const ev = listen(await render(chordId, k % 2 ? 'pluck' : 'saw')).find(e => e.type === 'chroma'); if (Matcher.judge(ev.chroma, chordId).buzzFinger != null) falsePos++; }
+    if (clean) r.cleanFalsePositives = falsePos + '/' + clean;
+    return r;
+  }
+  async function tunerTest(hz = 440) {
+    const buf = await Tone.Offline(() => { new Tone.Oscillator(hz, 'sine').toDestination().start(0); }, 1.2, 1, SR);
+    const evs = listen(buf.getChannelData(0), { pitch: true }).filter(e => e.type === 'pitch');
+    if (!evs.length) return { ok: false, text: 'No pitch found. (Is the pitch library loaded?)' };
+    const f = Theory.median(evs.map(e => e.hz)), midi = Theory.freqToMidi(f), near = Math.round(midi);
+    const cents = (midi - near) * 100, name = Theory.NOTE_NAMES[((near % 12) + 12) % 12] + (Math.floor(near / 12) - 1);
+    const ok = Math.abs(cents) <= 3 && (hz !== 440 || name === 'A4');
+    return { ok, hz: f, note: name, cents, text: `Test tone ${hz} Hz  →  heard ${f.toFixed(2)} Hz = ${name} ${cents >= 0 ? '+' : ''}${cents.toFixed(2)} cents   ${ok ? '✔ within ±3 cents' : '✖ out of range'}` };
+  }
+  /* left-handed check: draw every chord both ways and compare where the finger numbers sit */
+  function mirrorCheck() {
+    const was = Store.s.left, box = h('div', { style: { position: 'absolute', left: '-9999px', top: 0, width: '260px' } }); document.body.append(box);
+    const out = {};
+    const meanX = id => { const el = h('div'); box.append(el); Diagram.draw(el, id); const svg = el.querySelector('svg'), r = svg.getBoundingClientRect();
+      const xs = [...svg.querySelectorAll('text')].filter(t => /^[1-4]$/.test(t.textContent.trim())).map(t => { const b = t.getBoundingClientRect(); return (b.left + b.width / 2 - r.left) / r.width; });
+      el.remove(); return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null; };
+    for (const id of Object.keys(Content.chords)) { Store.s.left = false; const a = meanX(id); Store.s.left = true; const b = meanX(id); out[id] = { right: a && +a.toFixed(2), left: b && +b.toFixed(2), mirrored: a != null && Math.abs(a + b - 1) < 0.08 }; }
+    Store.s.left = was; box.remove();
+    return out;
+  }
+  function page() {
+    setTitle('Self tests'); const out = h('pre', { id: 'testOut', style: { whiteSpace: 'pre-wrap', fontWeight: 700, fontSize: '16px' } }, 'Ready.');
+    const run = (label, fn) => h('button', { class: 'btn', type: 'button', onclick: async () => { out.textContent = 'Running ' + label + '…'; try { const r = await fn(); out.textContent = r.text || JSON.stringify(r, null, 1); } catch (e) { out.textContent = 'ERROR ' + e.message; } } }, label);
+    Screen.mount(h('div', { class: 'stack' }, h('h2', null, 'Hidden self-test harness'), h('div', { class: 'row' },
+      run('Chord trials (20 each)', () => chordTrials(20)), run('Tuner 440 Hz', () => tunerTest(440)), run('Mirror check', async () => ({ text: JSON.stringify(mirrorCheck(), null, 1) })), run('Buzz test (F)', async () => ({ text: JSON.stringify(await buzzTest('F'), null, 1) }))), out));
+  }
+  return { render, listen, chordTrials, buzzTest, tunerTest, mirrorCheck, page };
+})();
+window.UkeTest = { Harness, Store, Content, Matcher, LISTEN, Theory, Listener, Session, Libs };
+
+/* =====================================================================
+ * MODULE: ROUTER + BOOT
+ * ===================================================================== */
+function route() {
+  Screen.clear();
+  const [name, arg] = location.hash.replace(/^#\/?/, '').split('/');
+  if (Lesson.run && name !== 'lesson') Lesson.leave();
+  document.querySelectorAll('.confetti').forEach(e => e.remove());
+  switch (name) {
+    case 'level': Screens.level(arg); break;
+    case 'lesson': Lesson.start(arg); break;
+    case 'parent': Parent.show(); break;
+    case 'done': Screens.done(); break;
+    case '__test': Harness.page(); break;
+    default: Screens.home();
+  }
+  try { Screen.el.focus({ preventScroll: true }); } catch (e) {}
+}
+addEventListener('hashchange', route);
+addEventListener('keydown', e => { if (e.key === 'Escape' && !document.querySelector('.overlay')) { if (Lesson.run) Lesson.leave(); if (location.hash && location.hash !== '#/home' && location.hash !== '#/') go('home'); } });
+
+(function boot() {
+  Store.load(); applySettings(); buildTopbar(); wireCalibration();
+  try { Matcher.build(Content.inst(), Content.chords); } catch (e) { console.error(e); }
+  // optional service worker (offline after first visit). Needs sw.js next to index.html; the app works fine without it.
+  try { if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
+  route();
+})();
+</script>
+</body>
+</html>
