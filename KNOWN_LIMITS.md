@@ -1,0 +1,55 @@
+# Known limits of in-browser chord detection, and what to build next
+
+## Known limits
+
+**Chroma can't tell chords apart as well as it seems in a quiet lab.**
+
+1. **Neighbouring chords share notes.** Am (A C E) and F (A C F) differ by one pitch class; C (C E G) and Am share two.
+   With real instruments, room reverb and sloppy tuning the cosine scores sit close together. The app therefore requires the
+   expected chord to be the best match (`WIN_MARGIN`), not just above 0.75. Even so, a half-pressed F can pass as Am.
+2. **A chord is only "heard" if you strum all strings.** Fingerpicked or partial strums produce a thin chroma vector that
+   scores low. We tell kids to "strum down once".
+3. **Fundamental resolution.** The 8192-sample window gives ~5 Hz bins at 44.1 kHz. That separates ukulele notes
+   (C4 and up) but **not** the low strings of a guitar, so a guitar edition needs a longer window or a constant-Q transform.
+4. **Buzz / muted-finger detection is only partly possible.** It works when the fretted note is a pitch the open strings
+   don't also play (F finger 1, G7 fingers 1 and 3 were blamed correctly 8/8 in tests). When an open string doubles the same
+   pitch (the ring finger in C, middle finger in Am and F), a muted finger removes only half of that pitch's energy, and it is
+   found only 2–4 times in 8 (with ~1 in 20 false alarms on clean chords). The tip shows only when the strum wasn't already
+   accepted, so it never nags a correct chord.
+5. **Synthetic ≠ real.** The ≥ 90 % result (100 % in our runs) is on tone.js plucked and sawtooth voices, with ±15 ¢ random
+   detune and a 12–32 ms strum spread, with and without pink noise. Real nylon and fluorocarbon strings, cheap tablet mics,
+   cases, finger squeak and a singing child will behave differently. **Please test with real ukes and tune `LISTEN`.**
+6. **Onset detection is a simple RMS spike.** Clapping, talking, a dropped pencil or the app's own speaker (when "Band" is on) can
+   count as a strum. Calibration (2 s) raises the threshold in a noisy room, but it can't tell a clap from a strum. It
+   also assumes the room is quiet for those 2 seconds.
+7. **Timing is approximate.** Mic onsets are polled every 40 ms from the main thread and the tab can be throttled, and Bluetooth
+   speakers/headphones add latency. We fix 60 ms of latency and accept hits within ±0.35 beat. Stars reward effort, not precision.
+8. **Pitch detection** (pitchy) needs a single clear note. Open-string tuning works; a chord or a buzzing string gets no
+   reading, and the child can always use "close enough" or "I did it!". Tuning to a different octave is folded, so low-G
+   and high-G both work, but the app can't *prove* which G is fitted.
+9. **Browser quirks.** iOS Safari must unlock audio and the mic from a tap, so there is a visible "Let Plink listen" button
+   and nothing starts by itself. Speech voices vary by device (some have no English voice; captions always show the line).
+   `localStorage` can be disabled in private tabs (progress then lives in memory only, and the parent area says so). No
+   Subresource-Integrity hashes are on the CDN tags because jsDelivr's `+esm` bundle for pitchy is generated on demand.
+10. **Down/up strum direction is not checked.** The down-down-up-down lesson only checks that you *played on the beats*.
+11. **Strum patterns are simplified** to one strum per beat (D D U D). Real ukulele rhythm uses eighth notes.
+12. **Songs are charted by ear in 4/4**, with a chord per bar. Row Row Row Your Boat and London Bridge are really 6/8 and 2/4.
+    Teachers can re-chart them in the JSON.
+
+## What I would add next
+
+* **Strum-direction detector.** Compare the spectral centroid / onset ordering across the strum: a down strum brightens
+  from G to A strings, an up strum the reverse. This would verify the D-D-U-D lesson.
+* **Real-instrument calibration set.** Record 20 strums of each chord on soprano, concert and tenor ukes (and a low-G) with
+  children's hands, then tune `HARMONICS`, `COMPRESS` and thresholds, or fit templates from data.
+* **Per-string "ring-out" check.** Strum slowly and look at each open string's decay in a longer window, so a muted finger
+  is detectable even when an open string doubles its note.
+* **Band / multiplayer mode.** Several kids on several devices, each assigned a part (rhythm, chord, melody). Needs local
+  networking (WebRTC) and consent flows, so it is deliberately not in this offline-only build.
+* **Backing tracks that don't leak into the mic** (headphones detection, or echo-aware onset gating while the band plays).
+* **An AudioWorklet analyser** so pitch/onset run off the main thread, with sample-accurate onset times.
+* **Practice plans from the log** ("tune-up and 2 min of C↔Am today"), and a teacher view for a small classroom (still local-only,
+  e.g. exporting a progress file).
+* **Guitar edition** (see README): new artwork, barre-chord diagrams, a low-E-capable analysis window.
+* **More content:** extra public-domain songs, a "strum-along" with eighth notes, left-hand finger-strength mini-games, and
+  translated captions/voices.
