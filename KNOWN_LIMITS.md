@@ -40,6 +40,9 @@
     accepted: Cmaj7 vs C or Em, C7 vs C or Cmaj7, A vs A7, D vs D7 or Dm, Am7 vs most things. G vs G7 is separated only by
     a wider margin (`WIN_MARGIN_EXTRA`), and a G7 played where G is asked is rejected but a G played where G7 is asked is
     accepted. This is why the app never blocks on listening and always has "I did it!".
+14. **Chart fingerings are one common voicing per chord.** Barre chords (Db, E, F#, Ab, B, C#m, Bbm, Bm) use a flat finger or a
+    stretch that small hands may find hard; teachers can swap in easier voicings in the JSON (`"library"`). The I – IV – V
+    screen uses plain triads, with the dominant 7th (G7, D7, A7, E7, C7) offered only for the five friendly keys.
 
 ## What I would add next
 
