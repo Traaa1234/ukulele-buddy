@@ -35,6 +35,14 @@
 11. **Strum patterns are simplified** to one strum per beat (D D U D). Real ukulele rhythm uses eighth notes.
 12. **Songs are charted by ear in 4/4**, with a chord per bar. Row Row Row Your Boat and London Bridge are really 6/8 and 2/4.
     Teachers can re-chart them in the JSON.
+13. **Look-alike chords are not told apart (library chords).** The 13 extra chords are recognised 100% of the time when
+    played correctly (20 trials each, two synthetic voices), but a chord that shares three of its four notes is also
+    accepted: Cmaj7 vs C or Em, C7 vs C or Cmaj7, A vs A7, D vs D7 or Dm, Am7 vs most things. G vs G7 is separated only by
+    a wider margin (`WIN_MARGIN_EXTRA`), and a G7 played where G is asked is rejected but a G played where G7 is asked is
+    accepted. This is why the app never blocks on listening and always has "I did it!".
+14. **Chart fingerings are one common voicing per chord.** Barre chords (Db, E, F#, Ab, B, C#m, Bbm, Bm) use a flat finger or a
+    stretch that small hands may find hard; teachers can swap in easier voicings in the JSON (`"library"`). The I – IV – V
+    screen uses plain triads, with the dominant 7th (G7, D7, A7, E7, C7) offered only for the five friendly keys.
 
 ## What I would add next
 

@@ -60,6 +60,33 @@ button,select,input{font-family:inherit;color:inherit}
 .stepicon{font-size:clamp(56px,min(14vw,13vh),120px);line-height:1;text-align:center}
 .little .stepicon{font-size:clamp(80px,min(20vw,19vh),170px)}
 .sub{color:var(--muted);font-weight:700;text-align:center}
+.chordgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:16px;width:100%}
+.chordgrid.mini{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.chordgrid.mini .ccard{width:min(150px,44vw);padding:8px;gap:4px}
+.chordgrid.mini .ccard h3{font-size:24px}
+.chordgrid.mini .ccard .diagram{width:min(110px,36vw)}
+.ccard{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;background:#fff;border:3px solid var(--ink);border-radius:var(--radius);box-shadow:0 6px 0 var(--ink)}
+.ccard h3{margin:0;font-size:30px}
+.ccard .diagram{width:min(180px,52vw)}
+.gtitle{margin:14px 0 6px;font-size:clamp(22px,3.4vw,30px);width:100%;text-align:left}
+.btn[aria-pressed="true"]{background:var(--accent)}
+.songcard{min-height:160px}
+.lyrics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px;width:100%}
+.sbar{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:var(--tap);padding:10px 14px;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:0 4px 0 var(--ink);cursor:pointer;font:inherit;color:inherit}
+.sbar:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.sbar .sch{display:flex;align-items:center;gap:8px;font-size:26px;font-weight:900}
+.sbar .sly{font-size:clamp(20px,3vw,26px);font-weight:800;line-height:1.25}
+.chartgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:12px;width:100%}
+.chartcell{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:0 4px 0 var(--ink);cursor:pointer;font:inherit;color:inherit;min-height:var(--tap)}
+.chartcell:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.chartcell .cn{display:flex;align-items:center;gap:6px;font-size:22px}
+.chartcell .diagram{width:min(110px,34vw)}
+.tri{width:min(560px,94vw);align-self:center}.tri svg{width:100%;height:auto;display:block}
+.progcard{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:14px;background:#fff;border:3px solid var(--ink);border-radius:var(--radius);box-shadow:0 5px 0 var(--ink)}
+.pbars{display:flex;flex-wrap:wrap;gap:8px}
+.pbar{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:76px;min-height:76px;padding:6px 10px;border:3px solid var(--ink);border-radius:16px;background:#fff;font:inherit;color:inherit;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+.pbar small{font-weight:800;color:var(--muted);font-size:17px}.pbar b{font-size:26px}
+.pbar.now{background:var(--accent)}
 .levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:14px}
 .level{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;padding:16px;min-height:150px;border:3px solid var(--ink);border-radius:var(--radius);background:#fff;box-shadow:0 6px 0 var(--ink);cursor:pointer;font-size:18px;position:relative}
 .level:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
@@ -203,7 +230,11 @@ table{border-collapse:collapse;width:100%}th,td{padding:10px 8px;border-bottom:2
   @page{size:auto;margin:10mm}
   html,body{background:#fff!important;height:auto!important;overflow:visible!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   #app{display:block;height:auto;max-width:none}
-  .topbar,.caption,.noprint,.tabs,.skip,.confetti,.overlay{display:none!important}
+  .topbar,.caption,.noprint,.tabs,.skip,.confetti,.overlay,#actionbar{display:none!important}
+  .chartgrid{grid-template-columns:repeat(6,1fr);gap:3mm}
+  .chartcell{box-shadow:none;border:.3mm solid #000;break-inside:avoid;padding:1.5mm}
+  .chartcell .diagram{width:26mm}
+  .chartcell .diagram svg{border:.3mm solid #000;border-radius:2mm}
   #screen{display:block;overflow:visible;padding:0}
   #screen>*{max-width:none}
   .card{border:0;box-shadow:none;padding:0}
@@ -1698,6 +1729,322 @@ body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{an
      "l": "clap your hands!"
     }
    ]
+  },
+  "hush": {
+   "title": "Hush Little Baby",
+   "icon": "🌙",
+   "bpm": 60,
+   "bars": [
+    {
+     "c": "C",
+     "l": "Hush lit-tle ba-by"
+    },
+    {
+     "c": "C",
+     "l": "don't say a word"
+    },
+    {
+     "c": "G7",
+     "l": "Ma-ma's gon-na buy you"
+    },
+    {
+     "c": "C",
+     "l": "a mock-ing bird"
+    },
+    {
+     "c": "C",
+     "l": "And if that mock-ing bird"
+    },
+    {
+     "c": "G7",
+     "l": "won't sing"
+    },
+    {
+     "c": "G7",
+     "l": "Ma-ma's gon-na buy you"
+    },
+    {
+     "c": "C",
+     "l": "a dia-mond ring"
+    }
+   ]
+  },
+  "skip": {
+   "title": "Skip to My Lou",
+   "icon": "🕺",
+   "bpm": 72,
+   "bars": [
+    {
+     "c": "C",
+     "l": "Lost my part-ner"
+    },
+    {
+     "c": "C",
+     "l": "what'll I do"
+    },
+    {
+     "c": "C",
+     "l": "Lost my part-ner"
+    },
+    {
+     "c": "G7",
+     "l": "what'll I do"
+    },
+    {
+     "c": "G7",
+     "l": "Skip, skip, skip to my Lou"
+    },
+    {
+     "c": "C",
+     "l": "Skip to my Lou, my dar-ling"
+    }
+   ]
+  },
+  "saints": {
+   "title": "When the Saints",
+   "icon": "🎺",
+   "bpm": 72,
+   "bars": [
+    {
+     "c": "C",
+     "l": "Oh when the saints"
+    },
+    {
+     "c": "C",
+     "l": "go march-ing in"
+    },
+    {
+     "c": "C",
+     "l": "Oh when the saints"
+    },
+    {
+     "c": "G7",
+     "l": "go march-ing in"
+    },
+    {
+     "c": "C",
+     "l": "Oh Lord I want"
+    },
+    {
+     "c": "F",
+     "l": "to be in that"
+    },
+    {
+     "c": "C",
+     "l": "num-ber when the"
+    },
+    {
+     "c": "G7",
+     "l": "saints go march-ing"
+    },
+    {
+     "c": "C",
+     "l": "in"
+    }
+   ]
+  },
+  "mountain": {
+   "title": "Round the Mountain",
+   "icon": "⛰️",
+   "bpm": 72,
+   "bars": [
+    {
+     "c": "C",
+     "l": "She'll be com-ing"
+    },
+    {
+     "c": "C",
+     "l": "round the moun-tain"
+    },
+    {
+     "c": "C",
+     "l": "when she comes"
+    },
+    {
+     "c": "G7",
+     "l": "Toot toot!"
+    },
+    {
+     "c": "C",
+     "l": "She'll be com-ing"
+    },
+    {
+     "c": "F",
+     "l": "round the moun-tain"
+    },
+    {
+     "c": "G7",
+     "l": "when she comes"
+    },
+    {
+     "c": "C",
+     "l": "Toot toot!"
+    }
+   ]
+  },
+  "jingle": {
+   "title": "Jingle Bells",
+   "icon": "🔔",
+   "bpm": 76,
+   "bars": [
+    {
+     "c": "C",
+     "l": "Jin-gle bells, jin-gle bells"
+    },
+    {
+     "c": "C",
+     "l": "jin-gle all the way"
+    },
+    {
+     "c": "F",
+     "l": "Oh what fun it is to ride"
+    },
+    {
+     "c": "C",
+     "l": "in a one-horse o-pen sleigh"
+    },
+    {
+     "c": "C",
+     "l": "Jin-gle bells, jin-gle bells"
+    },
+    {
+     "c": "C",
+     "l": "jin-gle all the way"
+    },
+    {
+     "c": "G7",
+     "l": "Oh what fun it is to ride"
+    },
+    {
+     "c": "C",
+     "l": "in a one-horse o-pen sleigh"
+    }
+   ]
+  },
+  "susanna": {
+   "title": "Oh! Susanna",
+   "icon": "🪕",
+   "bpm": 76,
+   "bars": [
+    {
+     "c": "C",
+     "l": "I come from Al-a-ba-ma"
+    },
+    {
+     "c": "C",
+     "l": "with a ban-jo on my knee"
+    },
+    {
+     "c": "C",
+     "l": "I'm go-ing to Lou-si-an-a"
+    },
+    {
+     "c": "G7",
+     "l": "my true love for to see"
+    },
+    {
+     "c": "F",
+     "l": "Oh Su-san-na"
+    },
+    {
+     "c": "C",
+     "l": "oh don't you cry for me"
+    },
+    {
+     "c": "G7",
+     "l": "For I come from Al-a-ba-ma"
+    },
+    {
+     "c": "C",
+     "l": "with a ban-jo on my knee"
+    }
+   ]
+  },
+  "auld": {
+   "title": "Auld Lang Syne",
+   "icon": "🎆",
+   "bpm": 66,
+   "bars": [
+    {
+     "c": "C",
+     "l": "Should auld ac-quain-tance"
+    },
+    {
+     "c": "F",
+     "l": "be for-got"
+    },
+    {
+     "c": "C",
+     "l": "and nev-er brought"
+    },
+    {
+     "c": "G7",
+     "l": "to mind"
+    },
+    {
+     "c": "C",
+     "l": "Should auld ac-quain-tance"
+    },
+    {
+     "c": "F",
+     "l": "be for-got"
+    },
+    {
+     "c": "C",
+     "l": "and the days of"
+    },
+    {
+     "c": "G7",
+     "l": "auld lang syne"
+    },
+    {
+     "c": "C",
+     "l": "for auld lang syne"
+    }
+   ]
+  },
+  "saintsG": {
+   "title": "Saints in G",
+   "icon": "🎷",
+   "bpm": 72,
+   "bars": [
+    {
+     "c": "G",
+     "l": "Oh when the saints"
+    },
+    {
+     "c": "G",
+     "l": "go march-ing in"
+    },
+    {
+     "c": "G",
+     "l": "Oh when the saints"
+    },
+    {
+     "c": "D7",
+     "l": "go march-ing in"
+    },
+    {
+     "c": "G",
+     "l": "Oh Lord I want"
+    },
+    {
+     "c": "C",
+     "l": "to be in that"
+    },
+    {
+     "c": "G",
+     "l": "num-ber when the"
+    },
+    {
+     "c": "D7",
+     "l": "saints go march-ing"
+    },
+    {
+     "c": "G",
+     "l": "in"
+    }
+   ]
   }
  },
  "tips": {
@@ -1722,7 +2069,641 @@ body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{an
    "No microphone? Every exercise has an \"I did it!\" button. Nothing is blocked."
   ]
  },
- "_altsNote": "Optional per-chord \"alts\": extra voicings (fret arrays) the listener also accepts. Templates are built from fret numbers, so no chroma vectors are ever typed by hand."
+ "_altsNote": "Optional per-chord \"alts\": extra voicings (fret arrays) the listener also accepts. Templates are built from fret numbers, so no chroma vectors are ever typed by hand.",
+ "library": {
+  "G": {
+   "name": "G",
+   "frets": [
+    0,
+    2,
+    3,
+    2
+   ],
+   "fingers": [
+    0,
+    1,
+    3,
+    2
+   ],
+   "tip": "Three fingers in a little triangle.",
+   "kind": "major"
+  },
+  "Dm": {
+   "name": "Dm",
+   "frets": [
+    2,
+    2,
+    1,
+    0
+   ],
+   "fingers": [
+    2,
+    3,
+    1,
+    0
+   ],
+   "tip": "Pointer on the top. Curve your fingers.",
+   "kind": "minor"
+  },
+  "Em": {
+   "name": "Em",
+   "frets": [
+    0,
+    4,
+    3,
+    2
+   ],
+   "fingers": [
+    0,
+    3,
+    2,
+    1
+   ],
+   "tip": "A staircase of three fingers.",
+   "kind": "minor"
+  },
+  "A": {
+   "name": "A",
+   "frets": [
+    2,
+    1,
+    0,
+    0
+   ],
+   "fingers": [
+    2,
+    1,
+    0,
+    0
+   ],
+   "tip": "Only two fingers! Easy and bright.",
+   "kind": "major"
+  },
+  "A7": {
+   "name": "A7",
+   "frets": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "fingers": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "tip": "One finger! A friendly chord.",
+   "kind": "7th"
+  },
+  "C7": {
+   "name": "C7",
+   "frets": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "fingers": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "tip": "Just one finger on the A string.",
+   "kind": "7th"
+  },
+  "E7": {
+   "name": "E7",
+   "frets": [
+    1,
+    2,
+    0,
+    2
+   ],
+   "fingers": [
+    1,
+    2,
+    0,
+    3
+   ],
+   "tip": "Three fingers, one open string.",
+   "kind": "7th"
+  },
+  "Cmaj7": {
+   "name": "Cmaj7",
+   "frets": [
+    0,
+    0,
+    0,
+    2
+   ],
+   "fingers": [
+    0,
+    0,
+    0,
+    2
+   ],
+   "tip": "One finger. It sounds dreamy.",
+   "kind": "major"
+  },
+  "Am7": {
+   "name": "Am7",
+   "frets": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "fingers": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tip": "No fingers! Just strum.",
+   "kind": "minor"
+  },
+  "D": {
+   "name": "D",
+   "frets": [
+    2,
+    2,
+    2,
+    0
+   ],
+   "fingers": [
+    1,
+    2,
+    3,
+    0
+   ],
+   "tip": "Three fingers in a row on fret 2.",
+   "kind": "major"
+  },
+  "D7": {
+   "name": "D7",
+   "frets": [
+    2,
+    2,
+    2,
+    3
+   ],
+   "fingers": [
+    1,
+    1,
+    1,
+    2
+   ],
+   "tip": "Pointer lies flat across fret 2.",
+   "kind": "7th"
+  },
+  "Gm": {
+   "name": "Gm",
+   "frets": [
+    0,
+    2,
+    3,
+    1
+   ],
+   "fingers": [
+    0,
+    2,
+    3,
+    1
+   ],
+   "tip": "A stretchy one. Take your time.",
+   "kind": "minor"
+  },
+  "Bb": {
+   "name": "Bb",
+   "frets": [
+    3,
+    2,
+    1,
+    1
+   ],
+   "fingers": [
+    3,
+    2,
+    1,
+    1
+   ],
+   "tip": "Pointer flat across frets 1. Tricky!",
+   "kind": "major"
+  },
+  "Db": {
+   "name": "Db",
+   "frets": [
+    1,
+    1,
+    1,
+    4
+   ],
+   "fingers": [
+    1,
+    1,
+    1,
+    4
+   ],
+   "tip": "Pointer lies flat on fret 1.",
+   "kind": "major"
+  },
+  "Eb": {
+   "name": "Eb",
+   "frets": [
+    0,
+    3,
+    3,
+    1
+   ],
+   "fingers": [
+    0,
+    2,
+    3,
+    1
+   ],
+   "tip": "Three fingers, like a small staircase.",
+   "kind": "major"
+  },
+  "E": {
+   "name": "E",
+   "frets": [
+    4,
+    4,
+    4,
+    2
+   ],
+   "fingers": [
+    3,
+    3,
+    3,
+    1
+   ],
+   "tip": "Ring finger lies flat on fret 4.",
+   "kind": "major"
+  },
+  "F#": {
+   "name": "F#",
+   "frets": [
+    3,
+    1,
+    2,
+    1
+   ],
+   "fingers": [
+    3,
+    1,
+    2,
+    1
+   ],
+   "tip": "Pointer lies flat on fret 1.",
+   "kind": "major"
+  },
+  "Ab": {
+   "name": "Ab",
+   "frets": [
+    5,
+    3,
+    4,
+    3
+   ],
+   "fingers": [
+    4,
+    1,
+    3,
+    1
+   ],
+   "tip": "Slide up the neck. Pointer flat.",
+   "kind": "major",
+   "base": 3
+  },
+  "B": {
+   "name": "B",
+   "frets": [
+    4,
+    3,
+    2,
+    2
+   ],
+   "fingers": [
+    4,
+    3,
+    1,
+    1
+   ],
+   "tip": "Pointer lies flat on fret 2.",
+   "kind": "major"
+  },
+  "Cm": {
+   "name": "Cm",
+   "frets": [
+    0,
+    3,
+    3,
+    3
+   ],
+   "fingers": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "tip": "Three fingers side by side.",
+   "kind": "minor"
+  },
+  "C#m": {
+   "name": "C#m",
+   "frets": [
+    1,
+    4,
+    4,
+    4
+   ],
+   "fingers": [
+    1,
+    3,
+    3,
+    3
+   ],
+   "tip": "A big stretch. Take your time.",
+   "kind": "minor"
+  },
+  "Ebm": {
+   "name": "Ebm",
+   "frets": [
+    3,
+    3,
+    2,
+    1
+   ],
+   "fingers": [
+    4,
+    3,
+    2,
+    1
+   ],
+   "tip": "A staircase with four fingers.",
+   "kind": "minor"
+  },
+  "Fm": {
+   "name": "Fm",
+   "frets": [
+    1,
+    0,
+    1,
+    3
+   ],
+   "fingers": [
+    1,
+    0,
+    2,
+    3
+   ],
+   "tip": "Skip the C string. It stays open.",
+   "kind": "minor"
+  },
+  "F#m": {
+   "name": "F#m",
+   "frets": [
+    2,
+    1,
+    2,
+    0
+   ],
+   "fingers": [
+    2,
+    1,
+    3,
+    0
+   ],
+   "tip": "Three fingers. Curve them well.",
+   "kind": "minor"
+  },
+  "G#m": {
+   "name": "G#m",
+   "frets": [
+    1,
+    3,
+    4,
+    2
+   ],
+   "fingers": [
+    1,
+    3,
+    4,
+    2
+   ],
+   "tip": "Four fingers! A tricky one.",
+   "kind": "minor"
+  },
+  "Bbm": {
+   "name": "Bbm",
+   "frets": [
+    3,
+    1,
+    1,
+    1
+   ],
+   "fingers": [
+    3,
+    1,
+    1,
+    1
+   ],
+   "tip": "Pointer lies flat on fret 1.",
+   "kind": "minor"
+  },
+  "Bm": {
+   "name": "Bm",
+   "frets": [
+    4,
+    2,
+    2,
+    2
+   ],
+   "fingers": [
+    4,
+    1,
+    1,
+    1
+   ],
+   "tip": "Pointer lies flat on fret 2.",
+   "kind": "minor"
+  }
+ },
+ "chordGroups": [
+  {
+   "id": "starter",
+   "title": "Starter chords",
+   "icon": "🌟",
+   "chords": [
+    "C",
+    "Am",
+    "F",
+    "G7"
+   ]
+  },
+  {
+   "id": "easy",
+   "title": "Easy next",
+   "icon": "🌱",
+   "chords": [
+    "G",
+    "Em",
+    "Dm",
+    "A",
+    "A7",
+    "C7",
+    "E7",
+    "Cmaj7",
+    "Am7"
+   ]
+  },
+  {
+   "id": "tricky",
+   "title": "Tricky ones",
+   "icon": "🚀",
+   "chords": [
+    "D",
+    "D7",
+    "Gm",
+    "Bb"
+   ]
+  }
+ ],
+ "songOrder": [
+  "twinkle",
+  "row",
+  "mary",
+  "london",
+  "jacques",
+  "happy",
+  "macdonald",
+  "hush",
+  "skip",
+  "saints",
+  "mountain",
+  "jingle",
+  "susanna",
+  "auld",
+  "saintsG"
+ ],
+ "songNote": "songOrder = songbook order, easiest first. Each song is a list of bars (one bar = 4 beats): {c: chord id, l: words}. Use chord ids from \"chords\" or \"library\". Public-domain songs only; the chord charts are our own.",
+ "chart": {
+  "_note": "Rows of the chord chart: one entry per key, in order C Db D Eb E F F# G Ab A Bb B. Ids come from \"chords\" or \"library\". I, IV, V and vi are found by counting 0, 5, 7, 9 semitones along these lists.",
+  "labels": [
+   "C",
+   "C♯ / D♭",
+   "D",
+   "E♭",
+   "E",
+   "F",
+   "F♯ / G♭",
+   "G",
+   "A♭",
+   "A",
+   "B♭",
+   "B"
+  ],
+  "majors": [
+   "C",
+   "Db",
+   "D",
+   "Eb",
+   "E",
+   "F",
+   "F#",
+   "G",
+   "Ab",
+   "A",
+   "Bb",
+   "B"
+  ],
+  "minors": [
+   "Cm",
+   "C#m",
+   "Dm",
+   "Ebm",
+   "Em",
+   "Fm",
+   "F#m",
+   "Gm",
+   "G#m",
+   "Am",
+   "Bbm",
+   "Bm"
+  ],
+  "dominant7": {
+   "C": "G7",
+   "G": "D7",
+   "F": "C7",
+   "D": "A7",
+   "A": "E7"
+  },
+  "easyKeys": [
+   "C",
+   "G",
+   "F",
+   "D",
+   "A"
+  ]
+ },
+ "progressions": [
+  {
+   "id": "basic",
+   "title": "I – IV – V – I",
+   "note": "The classic: home, away, pull, home.",
+   "bars": [
+    "I",
+    "IV",
+    "V",
+    "I"
+   ]
+  },
+  {
+   "id": "blues",
+   "title": "12-bar blues",
+   "note": "Hundreds of songs use this.",
+   "bars": [
+    "I",
+    "I",
+    "I",
+    "I",
+    "IV",
+    "IV",
+    "I",
+    "I",
+    "V",
+    "IV",
+    "I",
+    "V"
+   ],
+   "dom7": true
+  },
+  {
+   "id": "pop",
+   "title": "Pop: I – V – vi – IV",
+   "note": "Used in many pop songs.",
+   "bars": [
+    "I",
+    "V",
+    "vi",
+    "IV"
+   ]
+  },
+  {
+   "id": "fifties",
+   "title": "50s: I – vi – IV – V",
+   "note": "The doo-wop sound.",
+   "bars": [
+    "I",
+    "vi",
+    "IV",
+    "V"
+   ]
+  }
+ ]
 }</script>
 <script>
 "use strict";
@@ -1792,6 +2773,7 @@ const LISTEN = {
   ACCEPT: 0.75,          // cosine similarity >= 0.75  -> chord accepted
   ALMOST: 0.60,          // 0.60..0.75 -> gentle "almost!" band
   WIN_MARGIN: 0.02,      // expected chord must also be (within this of) the best-scoring chord
+  WIN_MARGIN_EXTRA: 0.06,// same, but for songbook/library chords (e.g. G vs G7 differ by one note: a clean G loses to G7 by <=0.05, a real G7 by >=0.12)
   BUZZ_RATIO: 0.5,       // a fretted note whose chroma is < 50% of its template share = buzzy/muted
   BUZZ_GAIN: 0.02,       // ...or: the chord matches this much BETTER when that finger's string is removed from the template
   BUZZ_MIN_SIM: 0.5      // only talk about buzz if it was at least a chord-like attempt
@@ -1799,12 +2781,13 @@ const LISTEN = {
 
 /* CHORD MATCHER ------------------------------------------------------ */
 const Matcher = (() => {
-  let tpl = {};
+  let tpl = {}, tplX = {};          // tpl = the 4 lesson chords; tplX = extra songbook/library chords
   const squash = v => Theory.normalize(v.map(x => Math.pow(Math.max(0, x), LISTEN.COMPRESS)));                     // chordId -> {vec, fretted:[{string,finger,pc}]}
-  function build(instrument, chords) {
+  function build(instrument, chords, extra) {
     const opens = instrument.strings.map(s => s.midi);
-    tpl = {};
-    for (const [id, c] of Object.entries(chords)) {
+    tpl = {}; tplX = {};
+    for (const [id, c] of [...Object.entries(chords), ...Object.entries(extra || {})]) {
+      const into = (id in chords) ? tpl : tplX;
       const fretted = [];
       c.frets.forEach((f, i) => {
         if (f > 0) {
@@ -1814,22 +2797,25 @@ const Matcher = (() => {
       });
       // main voicing + any alternative voicings (c.alts): a chord matches if ANY voicing matches
       const vecs = [c.frets, ...(c.alts || [])].map(fr => squash(Theory.template(opens, fr)));
-      tpl[id] = { vec: vecs[0], vecs, fretted };
+      into[id] = { vec: vecs[0], vecs, fretted };
     }
     return tpl;
   }
-  function scores(chroma) {
+  /* A chord is only ever compared with the 4 lesson chords PLUS the chord being asked for. Extra chords do not compete
+     with each other, so adding library chords can never make the lesson chords harder to recognise. */
+  function scores(chroma, expected) {
     const out = {};
     const nc = squash(chroma);
     for (const id in tpl) out[id] = Math.max(...tpl[id].vecs.map(v => Theory.cosine(nc, v)));
+    if (expected && tplX[expected]) out[expected] = Math.max(...tplX[expected].vecs.map(v => Theory.cosine(nc, v)));
     return out;
   }
   /* judge(): expected chord vs. what was heard -> {verdict, sim, best, buzzFinger} */
   function judge(chroma, expected) {
-    const sc = scores(chroma);
+    const sc = scores(chroma, expected);
     let best = null; for (const id in sc) if (best == null || sc[id] > sc[best]) best = id;
     const sim = sc[expected] ?? 0;
-    const isTop = sim >= sc[best] - LISTEN.WIN_MARGIN;
+    const isTop = sim >= sc[best] - (tplX[expected] ? LISTEN.WIN_MARGIN_EXTRA : LISTEN.WIN_MARGIN);
     let verdict = 'miss';
     if (sim >= LISTEN.ACCEPT && isTop) verdict = 'ok';
     else if (sim >= LISTEN.ALMOST) verdict = 'almost';
@@ -1837,10 +2823,11 @@ const Matcher = (() => {
        (1) weak peak: the fretted note's pitch class is < BUZZ_RATIO of what the template expects
        (2) leave-one-out: removing that finger's string from the template makes the match clearly better */
     let buzz = null;
-    if (verdict !== 'miss' && sim >= LISTEN.BUZZ_MIN_SIM && tpl[expected]) {
-      const nc = squash(chroma), t = tpl[expected].vec;     // buzz check uses the main (taught) voicing
+    const TE = tpl[expected] || tplX[expected];
+    if (verdict !== 'miss' && sim >= LISTEN.BUZZ_MIN_SIM && TE) {
+      const nc = squash(chroma), t = TE.vec;     // buzz check uses the main (taught) voicing
       let bestScore = 0;
-      for (const f of tpl[expected].fretted) {
+      for (const f of TE.fretted) {
         const ratio = nc[f.pc] / (t[f.pc] || 1), gain = Theory.cosine(nc, f.alt) - sim;
         const score = Math.max(ratio < LISTEN.BUZZ_RATIO ? 1 - ratio : 0, gain >= LISTEN.BUZZ_GAIN ? gain * 10 : 0);
         if (score > bestScore) { bestScore = score; buzz = f.finger; }
@@ -1848,7 +2835,7 @@ const Matcher = (() => {
     }
     return { verdict, sim, best, scores: sc, buzzFinger: buzz };
   }
-  return { build, scores, judge, get templates() { return tpl; } };
+  return { build, scores, judge, get templates() { return { ...tpl, ...tplX }; } };
 })();
 
 /* LISTENER: feed() it audio windows, it returns events.
@@ -2038,11 +3025,30 @@ const Content = (() => {
   const hands = () => Store.s.left ? { fret: 'Right', strum: 'Left' } : { fret: 'Left', strum: 'Right' };
   /* tokens {fretHand} {FretHand} {strumHand} {StrumHand} make hand lessons correct for left-handed players */
   const fmt = str => String(str).replace(/\{(fret|strum|Fret|Strum)Hand\}/g, (m, w) => { const h = hands()[w.toLowerCase()]; return w[0] === w[0].toUpperCase() ? h : h.toLowerCase(); });
+  /* extra chords (songbook + chord library) get a badge style automatically: colour + SHAPE + NUMBER, like the lesson chords */
+  const STYLES = [['#56B4E9', 'circle'], ['#F0E442', 'square'], ['#F5A97F', 'triangle'], ['#C9B8F0', 'diamond'], ['#A8E6CF', 'circle'], ['#F4C2D7', 'square'], ['#CBD3E8', 'triangle'], ['#FFD58A', 'diamond']];
+  const FN = { 1: 'Pointer', 2: 'Middle', 3: 'Ring', 4: 'Pinky' };
+  const lib = data.library || {};
+  Object.keys(lib).forEach((id, i) => {
+    const c = lib[id], st = STYLES[i % STYLES.length], strs = (data.instruments[data.defaultInstrument] || { strings: [] }).strings;
+    c.color = c.color || st[0]; c.shape = c.shape || st[1]; c.text = c.text || '#1D2140'; c.num = c.num || (Object.keys(data.chords).length + i + 1);
+    c.fingerTips = c.fingerTips || {}; [1, 2, 3, 4].forEach(f => { c.fingerTips[f] = c.fingerTips[f] || (FN[f] + ': tiptoe, close to the fret.'); });
+    c.sticker = c.sticker || (c.frets.map((f, k) => f > 0 ? `${(strs[k] || {}).name || k} fret ${f}` : null).filter(Boolean).join(', ') || 'All open strings');
+  });
+  /* lookup for ANY chord, computed live: lesson chords win; library chords are only offered when they fit the current instrument
+     (a 4-string ukulele library is hidden if a 6-string guitar block is swapped in) */
+  const libFits = () => { const n = (data.instruments[data.defaultInstrument] || { strings: [] }).strings.length; return Object.fromEntries(Object.entries(data.library || {}).filter(([, c]) => c.frets.length === n)); };
+  const songIds = () => (data.songOrder || Object.keys(data.songs)).filter(id => data.songs[id]);
+  const songChords = id => [...new Set((data.songs[id] ? data.songs[id].bars : []).map(b => b.c))];
+  /* a song opened from the songbook is wrapped as a one-lesson "lesson" so it reuses the lesson runner */
+  const songLesson = (id, mode) => { const sg = data.songs[id]; if (!sg) return null;
+    return { id: 'song:' + id + ':' + mode, title: sg.title, icon: sg.icon, songbook: id, level: { id: 'S', title: 'Songbook' },
+      steps: mode === 'listen' ? [{ t: 'song', icon: '👂', say: 'Listen to the song.', song: id, mode: 'listen' }] : [{ t: 'song', icon: sg.icon, say: 'You play and sing!', song: id, mode: 'play' }] }; };
   const allLessons = () => data.levels.flatMap(l => l.lessons.map(ls => ({ ...ls, level: l })));
-  const findLesson = id => allLessons().find(l => l.id === id);
+  const findLesson = id => { const m = /^song:([^:]+):(play|listen)$/.exec(id); return m ? songLesson(m[1], m[2]) : allLessons().find(l => l.id === id); };
   const nextLesson = () => allLessons().find(l => !Store.lessonDone(l.id)) || null;
-  return { data, inst, hands, fmt, allLessons, findLesson, nextLesson,
-    get chords() { return data.chords; }, get fingers() { return data.fingers; }, get songs() { return data.songs; }, get levels() { return data.levels; } };
+  return { data, inst, hands, fmt, allLessons, findLesson, nextLesson, songIds, songChords,
+    get chords() { return data.chords; }, get library() { return libFits(); }, get anyChords() { return { ...libFits(), ...data.chords }; }, get chordGroups() { return data.chordGroups || []; }, get chart() { return data.chart || { majors: [], minors: [], labels: [], dominant7: {} }; }, get progressions() { return data.progressions || []; }, get fingers() { return data.fingers; }, get songs() { return data.songs; }, get levels() { return data.levels; } };
 })();
 
 /* =====================================================================
@@ -2123,7 +3129,7 @@ const Sound = (() => {
     },
     /* strum a chord: dir 'D' = G->A (top string first), 'U' = A->G, softer */
     strum(chordId, dir = 'D', vel = 1) {
-      const c = Content.chords[chordId], strings = Content.inst().strings;
+      const c = Content.anyChords[chordId], strings = Content.inst().strings;
       const frets = c ? c.frets : strings.map(() => 0);
       const order = frets.map((_, i) => i); if (dir === 'U') order.reverse();
       order.forEach((i, k) => {
@@ -2252,7 +3258,7 @@ const Art = (() => {
 
   /* ---- chord badge: colour + SHAPE + NUMBER (never colour alone) ---- */
   function chordBadge(id, size = 56) {
-    const c = Content.chords[id]; if (!c) return h('span');
+    const c = Content.anyChords[id]; if (!c) return h('span');
     const shapes = {
       circle: `<circle cx="50" cy="50" r="44" fill="${c.color}" stroke="${INK}" stroke-width="5"/>`,
       square: `<rect x="7" y="7" width="86" height="86" rx="12" fill="${c.color}" stroke="${INK}" stroke-width="5"/>`,
@@ -2263,7 +3269,7 @@ const Art = (() => {
     const names = { circle: 'circle', square: 'square', triangle: 'triangle', diamond: 'diamond' };
     return h('span', { class: 'cbadge', role: 'img', 'aria-label': `${c.name} chord: ${names[c.shape]}, number ${c.num}`, 'data-chord': id, 'data-shape': c.shape,
       html: `<svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true">${shapes[c.shape]}
-        <text x="50" y="${ty[0]}" text-anchor="middle" font-family="inherit" font-weight="900" font-size="${id.length > 1 ? 32 : 38}" fill="${c.text}">${c.name}</text>
+        <text x="50" y="${ty[0]}" text-anchor="middle" font-family="inherit" font-weight="900" font-size="${id.length > 3 ? 24 : id.length > 2 ? 28 : id.length > 1 ? 32 : 38}" fill="${c.text}">${c.name}</text>
         <text x="50" y="${ty[1]}" text-anchor="middle" font-family="inherit" font-weight="900" font-size="21" fill="${c.text}">${c.num}</text></svg>` });
   }
   function fingerBadge(n, label) {
@@ -2299,46 +3305,48 @@ const Art = (() => {
 /* ---- chord diagram: svguitar "handdrawn" (roughjs) style, with an own simple fallback ---- */
 const Diagram = (() => {
   function describe(id) {
-    const c = Content.chords[id], strs = Content.inst().strings;
+    const c = Content.anyChords[id], strs = Content.inst().strings;
     const parts = c.frets.map((f, i) => f > 0 ? `${Content.fingers[c.fingers[i]].name} finger on ${strs[i].name} string, fret ${f}` : null).filter(Boolean);
     const open = c.frets.map((f, i) => f === 0 ? strs[i].name : null).filter(Boolean);
-    return `${c.name} chord diagram. ${parts.join('; ')}.${open.length ? ' Open strings: ' + open.join(', ') + '.' : ''}`;
+    return `${c.name} chord diagram.${c.base > 1 ? ' Starts at fret ' + c.base + '.' : ''} ${parts.join('; ')}.${open.length ? ' Open strings: ' + open.join(', ') + '.' : ''}`;
   }
   /* fallback: strings left->right in play order; left-handed reverses them */
   function fallbackSvg(id, left) {
-    const c = Content.chords[id], inst = Content.inst(), n = inst.strings.length, rows = inst.diagramFrets || 4;
+    const c = Content.anyChords[id], inst = Content.inst(), n = inst.strings.length, rows = inst.diagramFrets || 4, base = c.base || 1;
     const W = 220, H = 290, x0 = 40, x1 = 180, y0 = 60, fh = 48;
     const order = c.frets.map((_, i) => i); if (left) order.reverse();
     const sx = k => x0 + (x1 - x0) * k / (n - 1);
     let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${describe(id)}"><rect width="${W}" height="${H}" fill="#fff"/>`;
     s += `<line x1="${x0 - 2}" y1="${y0}" x2="${x1 + 2}" y2="${y0}" stroke="${INK}" stroke-width="9" stroke-linecap="round"/>`;
+    if (base > 1) s += `<text x="${x0 - 30}" y="${y0 + 30}" font-size="22" font-weight="800" fill="${INK}" font-family="sans-serif">${base}fr</text>`;
     for (let r = 1; r <= rows; r++) s += `<path d="M${x0} ${y0 + r * fh} q${(x1 - x0) / 2} ${r % 2 ? 3 : -3} ${x1 - x0} 0" stroke="${INK}" stroke-width="3" fill="none"/>`;
     order.forEach((si, k) => {
       s += `<line x1="${sx(k)}" y1="${y0}" x2="${sx(k) + (k % 2 ? 1.5 : -1.5)}" y2="${y0 + rows * fh}" stroke="${INK}" stroke-width="3"/>`;
       s += `<text x="${sx(k)}" y="${y0 + rows * fh + 26}" text-anchor="middle" font-size="20" font-weight="800" fill="${INK}" font-family="sans-serif">${inst.strings[si].name}</text>`;
       const f = c.frets[si];
       if (f === 0) s += `<circle cx="${sx(k)}" cy="${y0 - 22}" r="9" fill="none" stroke="${INK}" stroke-width="3"/>`;
-      if (f > 0) { const fg = Content.fingers[c.fingers[si]]; s += `<g class="finger"><circle cx="${sx(k)}" cy="${y0 + (f - .5) * fh}" r="19" fill="${fg.color}" stroke="${INK}" stroke-width="4"/><text x="${sx(k)}" y="${y0 + (f - .5) * fh + 8}" text-anchor="middle" font-size="22" font-weight="900" fill="${fg.text}" font-family="sans-serif">${c.fingers[si]}</text></g>`; }
+      if (f > 0) { const fg = Content.fingers[c.fingers[si]]; s += `<g class="finger"><circle cx="${sx(k)}" cy="${y0 + (f - (base - 1) - .5) * fh}" r="19" fill="${fg.color}" stroke="${INK}" stroke-width="4"/><text x="${sx(k)}" y="${y0 + (f - (base - 1) - .5) * fh + 8}" text-anchor="middle" font-size="22" font-weight="900" fill="${fg.text}" font-family="sans-serif">${c.fingers[si]}</text></g>`; }
     });
     return s + '</svg>';
   }
   function draw(el, id, opts = {}) {
-    const left = Store.s.left, c = Content.chords[id], inst = Content.inst(), n = inst.strings.length;
+    const left = Store.s.left, c = Content.anyChords[id], inst = Content.inst(), n = inst.strings.length;
     el.classList.add('diagram'); el.dataset.chord = id; el.dataset.left = left ? '1' : '0';
     el.replaceChildren();
     if (window.svguitar) {
       try {
         const fingers = [];
+        const base = c.base || 1;                                   // chords played high up the neck start at fret "base"
         c.frets.forEach((f, i) => {                               // svguitar counts strings from the right: string 1 = A
           const sn = n - i;
-          if (f > 0) { const fg = Content.fingers[c.fingers[i]]; fingers.push([sn, f, { text: String(c.fingers[i]), color: fg.color, textColor: fg.text, strokeColor: INK, strokeWidth: 3 }]); }
+          if (f > 0) { const fg = Content.fingers[c.fingers[i]]; fingers.push([sn, f - (base - 1), { text: String(c.fingers[i]), color: fg.color, textColor: fg.text, strokeColor: INK, strokeWidth: 3 }]); }
           else if (f === 0) fingers.push([sn, 0]);
           else fingers.push([sn, 'x']);
         });
         const chart = new svguitar.SVGuitarChord(el);
         chart.configure({
           style: 'handdrawn', strings: n, frets: inst.diagramFrets || 4, tuning: inst.strings.map(s => s.name), leftHanded: left,
-          noPosition: true, color: INK, titleFontSize: 0, fingerSize: 0.85, fingerTextSize: 40, fingerStrokeWidth: 3,
+          noPosition: !(c.base > 1), position: c.base || 1, color: INK, titleFontSize: 0, fingerSize: 0.85, fingerTextSize: 40, fingerStrokeWidth: 3,
           strokeWidth: 3, nutSize: 0.9, tuningsFontSize: 40, sidePadding: 0.2, emptyStringIndicatorSize: 0.6, svgTitle: describe(id)
         }).chord({ fingers, barres: [] }).draw();
         const svg = el.querySelector('svg');
@@ -2606,7 +3614,7 @@ Steps.tune = (step, ctx) => {
 
 Steps.chordIntro = (step, ctx) => {
   ctx.say(step.say);
-  const c = Content.chords[step.chord], strs = Content.inst().strings;
+  const c = Content.anyChords[step.chord], strs = Content.inst().strings;
   const legend = c.frets.map((f, i) => f > 0 ? h('div', { class: 'item' }, Art.fingerBadge(c.fingers[i]), `${Content.fingers[c.fingers[i]].name}: ${strs[i].name} string, fret ${f}`) : null);
   return h('div', { class: 'stack' }, lineEl(step.say),
     h('div', { class: 'chordpane' },
@@ -2618,7 +3626,7 @@ Steps.chordIntro = (step, ctx) => {
 
 /* judge a heard chroma vector, show feedback, return judge result */
 function chordFeedback(chordId, chroma, out) {
-  const c = Content.chords[chordId];
+  const c = Content.anyChords[chordId];
   if (!chroma) { out.textContent = 'Strum a bit louder!'; return { verdict: 'none' }; }
   const j = Matcher.judge(chroma, chordId);
   if (j.verdict === 'ok') out.textContent = `Yes! That's ${c.name}!`;
@@ -2630,7 +3638,7 @@ function chordFeedback(chordId, chroma, out) {
 
 Steps.chord = (step, ctx) => {
   ctx.say(step.say); ctx.interactive = true; ctx.selfStars = 2;
-  const c = Content.chords[step.chord];
+  const c = Content.anyChords[step.chord];
   const fb = h('div', { class: 'tunemsg', 'aria-live': 'polite' }, Content.fmt(step.say));
   const face = h('div', { class: 'mascot', style: { width: '130px' }, html: Art.mascot({ m: 0.7 }) });
   let tries = 0, got = false;
@@ -2686,7 +3694,7 @@ Steps.beat = (step, ctx) => {
 
 Steps.strum = (step, ctx) => {
   ctx.say(step.say); ctx.interactive = true; ctx.selfStars = 2;
-  const c = Content.chords[step.chord];
+  const c = Content.anyChords[step.chord];
   const hint = listenHint(ctx);
   if (!step.bpm) {                                                      // free mode: just count strums
     let n = 0; Mic.want({ chroma: false, pitch: false });
@@ -2718,29 +3726,29 @@ Steps.strum = (step, ctx) => {
 function chordRunUI(ctx, step, seq, opt) {
   // seq: array of chord ids per bar. opt: {pattern, bpm, band, lyric(bar)}
   const total = seq.length * 4, now = h('div', { class: 'chordpane', style: { flexWrap: 'nowrap' } }), next = h('p', { class: 'sub' }, '');
-  const pills = seq.map((id, i) => h('div', { class: 'pill', 'aria-label': `bar ${i + 1}, ${Content.chords[id].name}` }, Content.chords[id].name));
+  const pills = seq.map((id, i) => h('div', { class: 'pill', 'aria-label': `bar ${i + 1}, ${Content.anyChords[id].name}` }, Content.anyChords[id].name));
   const big = h('div', { class: 'bigcount', style: { fontSize: 'clamp(40px,9vh,72px)' } }, ''); const fb = h('div', { class: 'tunemsg', 'aria-live': 'polite' }, '');
   const dots = h('div', { class: 'meter-dots', style: { justifyContent: 'center' }, 'aria-hidden': 'true' }, [0, 1, 2, 3].map(() => h('span', { class: 'dot' })));
   const result = h('div', { class: 'stack' }); const ok = new Array(seq.length).fill(0), tried = new Array(seq.length).fill(false);
   const showChord = id => { now.replaceChildren(Art.chordBadge(id, 110), Diagram.make(id, 'small')); };
   const pat = (Content.data.patterns[opt.pattern] || Content.data.patterns.DDDD).steps;
-  const sb = startStop(() => { result.replaceChildren(); ok.fill(0); tried.fill(false); pills.forEach((p, i) => { p.className = 'pill'; p.textContent = Content.chords[seq[i]].name; }); rh.start(); },
+  const sb = startStop(() => { result.replaceChildren(); ok.fill(0); tried.fill(false); pills.forEach((p, i) => { p.className = 'pill'; p.textContent = Content.anyChords[seq[i]].name; }); rh.start(); },
     () => { rh.stop(); big.textContent = ''; });
   const rh = new Rhythm(ctx, { bpm: opt.bpm, beats: total, chroma: true, mode: 'chords',
     onTick: i => {
-      if (i.countIn) { big.textContent = String(i.beat + 1); showChord(seq[0]); next.textContent = 'Get ready: ' + Content.chords[seq[0]].name; return; }
+      if (i.countIn) { big.textContent = String(i.beat + 1); showChord(seq[0]); next.textContent = 'Get ready: ' + Content.anyChords[seq[0]].name; return; }
       big.textContent = '';
       dots.querySelectorAll('.dot').forEach((d, k) => d.classList.toggle('on', k === i.beat));
-      if (i.beat === 0) { showChord(seq[i.bar]); pills.forEach((p, k) => p.classList.toggle('now', k === i.bar)); opt.onBar && opt.onBar(i.bar); Say.line(Content.chords[seq[i.bar]].name + '!'); }
-      const nx = seq[i.bar + 1]; next.textContent = nx ? (i.beat >= 2 ? '➜ Switch to ' + Content.chords[nx].name + '!' : 'Next: ' + Content.chords[nx].name) : 'Last bar!';
+      if (i.beat === 0) { showChord(seq[i.bar]); pills.forEach((p, k) => p.classList.toggle('now', k === i.bar)); opt.onBar && opt.onBar(i.bar); Say.line(Content.anyChords[seq[i.bar]].name + '!'); }
+      const nx = seq[i.bar + 1]; next.textContent = nx ? (i.beat >= 2 ? '➜ Switch to ' + Content.anyChords[nx].name + '!' : 'Next: ' + Content.anyChords[nx].name) : 'Last bar!';
       if (opt.band) Sound.strum(seq[i.bar], pat[i.beat % pat.length] === 'U' ? 'U' : 'D');
     },
     onHit: hit => { if (hit.idx >= 0) tried[Math.floor(hit.idx / 4)] = true; },
     onChroma: (chroma, idx) => {
       if (idx < 0) return; const bar = Math.min(seq.length - 1, Math.floor(idx / 4)); tried[bar] = true;
       const j = chordFeedback(seq[bar], chroma, fb);
-      if (j.verdict === 'ok') { ok[bar]++; pills[bar].classList.add('hit'); pills[bar].textContent = Content.chords[seq[bar]].name + ' ✓'; }
-      else if (j.verdict === 'almost' && !ok[bar]) pills[bar].textContent = Content.chords[seq[bar]].name + ' ~';
+      if (j.verdict === 'ok') { ok[bar]++; pills[bar].classList.add('hit'); pills[bar].textContent = Content.anyChords[seq[bar]].name + ' ✓'; }
+      else if (j.verdict === 'almost' && !ok[bar]) pills[bar].textContent = Content.anyChords[seq[bar]].name + ' ~';
     },
     onEnd: ev => {
       pills.forEach(p => p.classList.remove('now')); sb.reset(); next.textContent = ''; dots.querySelectorAll('.dot').forEach(d => d.classList.remove('on'));
@@ -2802,7 +3810,7 @@ const Lesson = (() => {
   function render() {
     cleanup(); Say.stop();
     const { ls } = run, step = ls.steps[run.i];
-    setTitle(`${ls.level.id}.${ls.id.split('.')[1]}  ${ls.title}`);
+    setTitle(ls.songbook ? ls.title : `${ls.level.id}.${ls.id.split('.')[1]}  ${ls.title}`);
     const ctx = {
       step, stars: null, done: false, interactive: false, selfStars: 2,
       say: t => Say.line(t), cleanup: fn => { run.cleanups.push(fn); return fn; },
@@ -2840,9 +3848,11 @@ const Lesson = (() => {
       face, h('h2', { class: 'stepline' }, msg), starsEl(stars, true),
       h('p', { class: 'sub' }, stars === 3 ? '3 stars for effort and a steady beat!' : 'Stars grow every time you play!'),
       null));
-    Screen.actions(nxt ? h('button', { class: 'btn primary big pulse', type: 'button', id: 'primary', onclick: () => guardRest(() => go('lesson/' + nxt.id)) }, 'Next lesson ▶') : null,
+    const sb = run.ls.songbook;
+    Screen.actions(sb ? h('button', { class: 'btn primary big pulse', type: 'button', id: 'primary', onclick: () => guardRest(() => go('songs')) }, '🎵 More songs') : (nxt ? h('button', { class: 'btn primary big pulse', type: 'button', id: 'primary', onclick: () => guardRest(() => go('lesson/' + nxt.id)) }, 'Next lesson ▶') : null),
         h('button', { class: 'btn', type: 'button', onclick: () => go('lesson/' + run.ls.id) }, '🔁 Again'),
-        h('button', { class: 'btn', type: 'button', onclick: () => guardRest(() => go('level/' + run.ls.level.id)) }, '🏠 Level'));
+        sb ? h('button', { class: 'btn', type: 'button', onclick: () => guardRest(() => go('song/' + sb)) }, '📄 Song page')
+           : h('button', { class: 'btn', type: 'button', onclick: () => guardRest(() => go('level/' + run.ls.level.id)) }, '🏠 Level'));
     Say.line(msg + ' ' + stars + (stars === 1 ? ' star!' : ' stars!')); confetti();
   }
   return { start, leave, get run() { return run; } };
@@ -2894,8 +3904,129 @@ const Screens = {
           h('span', { class: 'meter-dots', 'aria-hidden': 'true' }, L.lessons.map(l => h('i', { class: 'dot' + (Store.lessonDone(l.id) ? ' on' : '') }))));
       })),
       h('div', { class: 'row', style: { marginTop: '18px' } },
+        h('button', { class: 'btn sun', type: 'button', id: 'songbookBtn', onclick: () => go('songs') }, '🎵 Songbook'),
+        h('button', { class: 'btn sun', type: 'button', id: 'chordsBtn', onclick: () => go('chords') }, '🎸 All chords'),
+        h('button', { class: 'btn sun', type: 'button', id: 'chartBtn', onclick: () => go('chart') }, '📋 Chord chart'),
+        h('button', { class: 'btn sun', type: 'button', id: 'familyBtn', onclick: () => go('family') }, '🔺 I – IV – V'),
         h('button', { class: 'btn' + (Store.s.little ? ' good' : ''), type: 'button', 'aria-pressed': String(Store.s.little), onclick: () => { Store.s.little = !Store.s.little; applySettings(); Store.save(); Screens.home(); } }, '🐣 Little Buddy mode: ' + (Store.s.little ? 'on' : 'off')),
         Session.seconds > 20 ? h('button', { class: 'btn', type: 'button', onclick: () => go('done') }, "🏁 I'm done for today") : null));
+  },
+  /* ---- ALL CHORDS: the 4 lesson chords + the popular library chords, grouped easy -> tricky ---- */
+  chords() {
+    setTitle('All chords'); Session.pause(); Say.line('Tap a chord to hear it!');
+    const kindOf = id => { const c = Content.anyChords[id]; if (c.kind) return c.kind; return /maj/.test(id) ? 'major' : /^[A-G][b#]?m/.test(id) ? 'minor' : /7$/.test(id) ? '7th' : 'major'; };
+    const filters = [['all', 'All'], ['major', 'Major'], ['minor', 'Minor'], ['7th', '7th']];
+    let kind = 'all';
+    const body = h('div', { class: 'stack', style: { alignItems: 'stretch', width: '100%' } });
+    const bar = h('div', { class: 'row', role: 'group', 'aria-label': 'Show chords' });
+    const card = id => {
+      const c = Content.anyChords[id], strs = Content.inst().strings;
+      const fing = c.frets.map((f, i) => f > 0 ? `${c.fingers[i]}→${strs[i].name}${f}` : null).filter(Boolean);
+      return h('div', { class: 'ccard', 'data-chord': id, 'data-kind': kindOf(id) },
+        h('div', { class: 'row', style: { flexWrap: 'nowrap' } }, Art.chordBadge(id, 56), h('h3', null, c.name)),
+        Diagram.make(id), h('p', { class: 'sub', style: { margin: 0 } }, c.tip),
+        h('button', { class: 'btn', type: 'button', 'aria-label': 'Hear ' + c.name, onclick: () => { Sound.unlock().then(() => Sound.strum(id)); } }, '🔊 Hear it'));
+    };
+    const draw = () => {
+      [...bar.children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === kind)));
+      body.replaceChildren(...Content.chordGroups.map(g => {
+        const ids = g.chords.filter(id => Content.anyChords[id] && (kind === 'all' || kindOf(id) === kind)); if (!ids.length) return null;
+        return h('section', { class: 'cgroup', 'aria-label': g.title }, h('h2', { class: 'gtitle' }, g.icon + ' ' + g.title), h('div', { class: 'chordgrid' }, ids.map(card)));
+      }));
+    };
+    filters.forEach(([k, label]) => bar.append(h('button', { class: 'btn', type: 'button', 'data-k': k, onclick: () => { kind = k; draw(); } }, label)));
+    draw();
+    Screen.mount(h('div', { class: 'stack', style: { width: '100%' } }, h('h2', { class: 'stepline' }, '🎸 All chords'), bar, body));
+    Screen.actions(h('button', { class: 'btn', type: 'button', onclick: () => go('home') }, '🏠 Home'), h('button', { class: 'btn', type: 'button', onclick: () => go('chart') }, '📋 Chart'), h('button', { class: 'btn primary', type: 'button', onclick: () => go('songs') }, '🎵 Songbook'));
+  },
+  /* ---- SONGBOOK: every song, easiest first ---- */
+  songs() {
+    setTitle('Songbook'); Session.pause(); Say.line('Pick a song to play!');
+    const ids = Content.songIds();
+    Screen.mount(h('div', { class: 'stack', style: { width: '100%' } }, h('h2', { class: 'stepline' }, '🎵 Songbook'),
+      h('div', { class: 'levels', role: 'list' }, ids.map(id => {
+        const sg = Content.songs[id], cs = Content.songChords(id);
+        return h('button', { class: 'level songcard', type: 'button', role: 'listitem', 'data-song': id, 'aria-label': `${sg.title}. Chords: ${cs.join(', ')}.`, onclick: () => go('song/' + id) },
+          h('span', { class: 'lv-ico', 'aria-hidden': 'true' }, sg.icon), h('span', { class: 'lv-title' }, sg.title),
+          h('span', { class: 'row', style: { gap: '6px', flexWrap: 'wrap', justifyContent: 'flex-start' } }, cs.map(c => Art.chordBadge(c, 40))));
+      }))));
+    Screen.actions(h('button', { class: 'btn', type: 'button', onclick: () => go('home') }, '🏠 Home'), h('button', { class: 'btn', type: 'button', onclick: () => go('chords') }, '🎸 All chords'));
+  },
+  /* ---- ONE SONG: chord pictures + lyrics with the chord above each line, then listen / play along ---- */
+  song(id) {
+    const sg = Content.songs[id]; if (!sg) return go('songs');
+    setTitle(sg.title); Session.pause(); Say.line(sg.title);
+    const cs = Content.songChords(id);
+    const hear = c => Sound.unlock().then(() => Sound.strum(c));
+    const pics = h('div', { class: 'chordgrid mini' }, cs.map(c => h('div', { class: 'ccard', 'data-chord': c },
+      h('div', { class: 'row', style: { flexWrap: 'nowrap' } }, Art.chordBadge(c, 44), h('h3', null, Content.anyChords[c].name)), Diagram.make(c),
+      h('button', { class: 'btn', type: 'button', 'aria-label': 'Hear ' + Content.anyChords[c].name, onclick: () => hear(c) }, '🔊'))));
+    const sheet = h('div', { class: 'lyrics', role: 'list', 'aria-label': 'Lyrics with chords' }, sg.bars.map((b, i) =>
+      h('button', { class: 'sbar', type: 'button', role: 'listitem', 'data-chord': b.c, 'aria-label': `${Content.anyChords[b.c].name}: ${b.l}`, onclick: () => hear(b.c) },
+        h('span', { class: 'sch' }, Art.chordBadge(b.c, 34), h('b', null, Content.anyChords[b.c].name)), h('span', { class: 'sly' }, b.l))));
+    Screen.mount(h('div', { class: 'stack', style: { width: '100%' } }, h('h2', { class: 'stepline' }, sg.icon + ' ' + sg.title), pics, h('h2', { class: 'gtitle' }, '📄 Words and chords'), sheet));
+    Screen.actions(h('button', { class: 'btn', type: 'button', onclick: () => go('songs') }, '◀ Songs'),
+      h('button', { class: 'btn', type: 'button', id: 'listenBtn', onclick: () => go('lesson/song:' + id + ':listen') }, '👂 Listen'),
+      h('button', { class: 'btn primary', type: 'button', id: 'playBtn', onclick: () => go('lesson/song:' + id + ':play') }, '🎸 Play along'));
+  },
+  /* ---- CHORD CHART: all 12 major + all 12 minor chords, one diagram each (tap to hear). Prints too. ---- */
+  chart() {
+    setTitle('Chord chart'); Session.pause(); Say.line('All the major and minor chords!');
+    const C = Content.chart, hear = id => Sound.unlock().then(() => Sound.strum(id));
+    const cell = (id, kind) => { const c = Content.anyChords[id]; return h('button', { class: 'chartcell', type: 'button', 'data-chord': id, 'aria-label': `${c.name} ${kind}. Tap to hear it.`, onclick: () => hear(id) },
+      h('span', { class: 'cn' }, Art.chordBadge(id, 34), h('b', null, c.name)), Diagram.make(id)); };
+    const sect = (title, ids, kind) => h('section', { 'aria-label': title }, h('h2', { class: 'gtitle' }, title), h('div', { class: 'chartgrid' }, ids.filter(id => Content.anyChords[id]).map(id => cell(id, kind))));
+    Screen.mount(h('div', { class: 'stack', style: { width: '100%', alignItems: 'stretch' } },
+      h('h2', { class: 'stepline' }, '📋 Chord chart'),
+      h('p', { class: 'sub noprint' }, 'Tap a chord to hear it. Chords go up the neck, one key at a time.'),
+      sect('Major chords (12)', C.majors, 'major'), sect('Minor chords (12)', C.minors, 'minor'),
+      h('p', { class: 'sub' }, 'Numbers are fingers: 1 pointer, 2 middle, 3 ring, 4 pinky. ○ = open string. "3fr" means start at fret 3.')));
+    Screen.actions(h('button', { class: 'btn', type: 'button', onclick: () => go('home') }, '🏠 Home'), h('button', { class: 'btn', type: 'button', onclick: () => go('family') }, '🔺 I – IV – V'),
+      h('button', { class: 'btn primary', type: 'button', onclick: () => window.print() }, '🖨️ Print'));
+  },
+  /* ---- I - IV - V: the three chords that fit together in any key, a triangle picture, and the classic patterns ---- */
+  family(arg) {
+    const C = Content.chart; let key = C.majors.includes(arg) ? arg : 'C';
+    setTitle('I – IV – V'); Session.pause(); Say.line('Three chords that fit together!');
+    const hear = id => Sound.unlock().then(() => Sound.strum(id));
+    const timers = []; const stop = () => { timers.splice(0).forEach(clearTimeout); document.querySelectorAll('.pbar.now').forEach(e => e.classList.remove('now')); };
+    Screen.onLeave(stop);
+    const fam = k => { const i = C.majors.indexOf(k), at = (arr, n) => arr[(i + n) % 12]; return { I: at(C.majors, 0), IV: at(C.majors, 5), V: at(C.majors, 7), vi: at(C.minors, 9), V7: (C.dominant7 || {})[k] }; };
+    const nm = id => Content.anyChords[id].name;
+    const root = h('div', { class: 'stack', style: { width: '100%', alignItems: 'stretch' } });
+    const keybar = h('div', { class: 'row', role: 'group', 'aria-label': 'Pick a key' });
+    C.majors.forEach((k, i) => keybar.append(h('button', { class: 'btn', type: 'button', 'data-k': k, 'aria-label': 'Key of ' + C.labels[i], onclick: () => { stop(); key = k; draw(); } }, C.labels[i])));
+    const tri = f => { /* triangle picture: home at the bottom, away and pull at the top; the word is inside each box (not colour alone) */
+      const node = (x, y, num, id, word, fill) => `<g><rect x="${x - 82}" y="${y - 58}" width="164" height="116" rx="26" fill="${fill}" stroke="#1D2140" stroke-width="5"/><text x="${x}" y="${y - 24}" text-anchor="middle" font-size="26" font-weight="800" fill="#1D2140" font-family="inherit">${num}</text><text x="${x}" y="${y + 14}" text-anchor="middle" font-size="42" font-weight="900" fill="#1D2140" font-family="inherit">${nm(id)}</text><text x="${x}" y="${y + 44}" text-anchor="middle" font-size="21" font-weight="800" fill="#2B3060" font-family="inherit">${word}</text></g>`;
+      const ar = (x1, y1, x2, y2, both) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1D2140" stroke-width="5" marker-end="url(#ah)"${both ? ' marker-start="url(#ah)"' : ''}/>`;
+      return `<svg viewBox="0 0 640 380" role="img" aria-label="Triangle: I is home, IV is away, V pulls back home. In the key of ${C.labels[C.majors.indexOf(key)]}: I is ${nm(f.I)}, IV is ${nm(f.IV)}, V is ${nm(f.V)}."><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1D2140"/></marker></defs>
+        ${ar(228, 80, 412, 80)}${ar(196, 142, 262, 226, true)}${ar(444, 142, 378, 226, true)}
+        ${node(140, 80, 'IV', f.IV, 'Away', '#CDEFD9')}${node(500, 80, 'V', f.V, 'Pull home!', '#FFE0A8')}${node(320, 284, 'I', f.I, 'Home', '#CFE1FF')}</svg>`; };
+    const bar = (num, id, onTap) => h('button', { class: 'pbar', type: 'button', 'data-chord': id, 'aria-label': `${num}: ${nm(id)}. Tap to hear it.`, onclick: onTap || (() => hear(id)) }, h('small', null, num), h('b', null, nm(id)));
+    const prog = (p, f) => {
+      const ids = p.bars.map(n => (n === 'V' && p.dom7 && f.V7) ? f.V7 : f[n]);
+      const cells = p.bars.map((n, k) => bar(n, ids[k]));
+      const btn = h('button', { class: 'btn primary', type: 'button', 'aria-label': 'Hear ' + p.title, onclick: () => {
+        stop(); let i = 0; const ms = 1300 / SPEED;
+        const step = () => { cells.forEach((c, k) => c.classList.toggle('now', k === i)); hear(ids[i]); timers.push(setTimeout(() => hear(ids[i]), ms / 2)); i++; timers.push(setTimeout(i < ids.length ? step : stop, ms)); };
+        step(); } }, '▶ Hear it');
+      return h('section', { class: 'progcard', 'data-prog': p.id, 'aria-label': p.title }, h('div', { class: 'row', style: { justifyContent: 'space-between', flexWrap: 'wrap' } }, h('div', null, h('h3', { style: { margin: 0, fontSize: '24px' } }, p.title), h('p', { class: 'sub', style: { margin: 0, textAlign: 'left' } }, p.note)), btn), h('div', { class: 'pbars' }, cells));
+    };
+    function draw() {
+      [...keybar.children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === key)));
+      const f = fam(key);
+      const three = ['I', 'IV', 'V'].map(n => h('div', { class: 'ccard', 'data-chord': f[n] }, h('div', { class: 'row', style: { flexWrap: 'nowrap' } }, h('b', { style: { fontSize: '22px' } }, n), Art.chordBadge(f[n], 44), h('h3', null, nm(f[n]))), Diagram.make(f[n]),
+        h('button', { class: 'btn', type: 'button', 'aria-label': 'Hear ' + nm(f[n]), onclick: () => hear(f[n]) }, '🔊')));
+      root.replaceChildren(
+        h('div', { class: 'tri', html: tri(f) }),
+        h('div', { class: 'chordgrid mini' }, three),
+        f.V7 ? h('p', { class: 'sub' }, `Bluesy trick: swap ${nm(f.V)} for ${nm(f.V7)}.`) : null,
+        h('h2', { class: 'gtitle' }, 'Songs use these patterns'), ...Content.progressions.map(p => prog(p, f)));
+    }
+    Screen.mount(h('div', { class: 'stack', style: { width: '100%', alignItems: 'stretch' } }, h('h2', { class: 'stepline' }, '🔺 I – IV – V'),
+      h('p', { class: 'sub' }, 'Pick a key. These three chords always fit together.'), keybar, root));
+    draw();
+    Screen.actions(h('button', { class: 'btn', type: 'button', onclick: () => go('home') }, '🏠 Home'), h('button', { class: 'btn', type: 'button', onclick: () => go('chart') }, '📋 Chord chart'), h('button', { class: 'btn primary', type: 'button', onclick: () => go('songs') }, '🎵 Songbook'));
   },
   level(id) {
     const L = Content.levels.find(l => String(l.id) === String(id)); if (!L) return go('home');
@@ -3024,7 +4155,7 @@ const Parent = (() => {
     return [
       !Store.persistent ? h('div', { class: 'notice' }, '⚠️ This browser is blocking storage, so progress will be forgotten when you close the page.') : null,
       field('Ukulele size', seg('size', Object.entries(sizes).map(([k, v]) => [k, `${v.label} (${v.frets} frets)`])), 'Standard GCEA tuning for all sizes.'),
-      field('Low-G string', toggle('lowG', 'Low G: on', 'Low G: off', () => Matcher.build(Content.inst(), Content.chords)), 'Tuner expects G3 instead of G4.'),
+      field('Low-G string', toggle('lowG', 'Low G: on', 'Low G: off', () => Matcher.build(Content.inst(), Content.chords, Content.library)), 'Tuner expects G3 instead of G4.'),
       field('Left-handed mode', h('div', { class: 'row' }, toggle('left', 'Left-handed: on', 'Left-handed: off', redraw), demo), 'Mirrors every diagram and animation.'),
       field('Little Buddy mode', toggle('little', 'On', 'Off'), 'Bigger pictures, every step read aloud (ages 4 to 6).'),
       field('Read steps aloud', toggle('autoSpeak', 'On', 'Off'), 'The 🔊 button always repeats the last line.'),
@@ -3118,7 +4249,7 @@ const Parent = (() => {
 const Harness = (() => {
   const SR = 44100;
   async function render(chordId, voice, o = {}) {
-    const c = Content.chords[chordId], opens = Content.inst().strings.map(s => s.midi);
+    const c = Content.anyChords[chordId], opens = Content.inst().strings.map(s => s.midi);
     const detune = c.frets.map(() => (Math.random() - .5) * (o.detune ?? 30));            // +-15 cents
     const stag = 0.012 + Math.random() * 0.02, t0 = 0.3;
     const buf = await Tone.Offline(() => {
@@ -3143,18 +4274,18 @@ const Harness = (() => {
     }
     return evs;
   }
-  async function chordTrials(n = 20, voices = ['pluck', 'saw'], o = {}) {
-    Matcher.build(Content.inst(), Content.chords);
+  async function chordTrials(n = 20, voices = ['pluck', 'saw'], o = {}, ids = null) {
+    Matcher.build(Content.inst(), Content.chords, Content.library);
     const res = {}; let lines = [];
     for (const voice of voices) {
       res[voice] = {};
-      for (const id of Object.keys(Content.chords)) {
+      for (const id of (ids || Object.keys(Content.chords))) {
         let ok = 0, accepted = 0, minSim = 1;
         for (let k = 0; k < n; k++) {
           const ev = listen(await render(id, voice, o)).find(e => e.type === 'chroma');
           if (!ev || !ev.chroma) continue;
           const j = Matcher.judge(ev.chroma, id);
-          if (j.best === id) ok++; if (j.verdict === 'ok') accepted++; minSim = Math.min(minSim, j.sim);
+          if (j.best === id || (Content.library[id] && j.verdict === 'ok')) ok++; if (j.verdict === 'ok') accepted++; minSim = Math.min(minSim, j.sim);
         }
         res[voice][id] = { ok, accepted, n, minSim: +minSim.toFixed(2) };
         lines.push(`${voice.padEnd(5)} ${id.padEnd(3)} classified ${ok}/${n}  accepted(>=${LISTEN.ACCEPT}) ${accepted}/${n}  min sim ${minSim.toFixed(2)}`);
@@ -3166,7 +4297,7 @@ const Harness = (() => {
   }
   /* buzz test: remove the string the finger presses and see which finger is blamed */
   async function buzzTest(chordId, clean = 0) {
-    Matcher.build(Content.inst(), Content.chords);
+    Matcher.build(Content.inst(), Content.chords, Content.library);
     const c = Content.chords[chordId], r = {};
     for (let i = 0; i < c.frets.length; i++) if (c.frets[i] > 0) {
       let hit = 0, n = 8;
@@ -3224,6 +4355,11 @@ function route() {
     case 'lesson': Lesson.start(arg); break;
     case 'parent': Parent.show(); break;
     case 'done': Screens.done(); break;
+    case 'chords': Screens.chords(); break;
+    case 'songs': Screens.songs(); break;
+    case 'chart': Screens.chart(); break;
+    case 'family': Screens.family(arg); break;
+    case 'song': Screens.song(arg); break;
     case '__test': Harness.page(); break;
     default: Screens.home();
   }
@@ -3234,7 +4370,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && !document.querySele
 
 (function boot() {
   Store.load(); applySettings(); buildTopbar(); wireCalibration();
-  try { Matcher.build(Content.inst(), Content.chords); } catch (e) { console.error(e); }
+  try { Matcher.build(Content.inst(), Content.chords, Content.library); } catch (e) { console.error(e); }
   // optional service worker (offline after first visit). Needs sw.js next to index.html; the app works fine without it.
   try { if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
   route();

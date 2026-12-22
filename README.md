@@ -42,7 +42,7 @@ the ukulele size, low-G, left-handed mode, voice and Little Buddy mode.
 ## The app at a glance
 
 * **8 levels, 34 micro-lessons** (Meet Uke → Tune Up → Steady Beat → C → Am + "magic move" → F + down-down-up-down →
-  G7 + the four-chord progression → Song Stage with 7 public-domain songs and a karaoke bar).
+  G7 + the four-chord progression → Song Stage with 7 public-domain songs and a karaoke bar), plus the Songbook (15 songs), All chords (17 chords), the 24-chord Chord chart and I – IV – V patterns outside the lessons.
 * **Chords are colour + shape + number** (C blue circle ①, Am orange square ②, F green triangle ③, G7 pink diamond ④),
   and fingers are colour + number. Never colour alone. The palette is the colour-blind-safe Okabe-Ito set, and every
   text/background pair is WCAG-AA checked.
@@ -50,6 +50,15 @@ the ukulele size, low-G, left-handed mode, voice and Little Buddy mode.
   no buzzer, no lives. Stars reward effort and a steady beat, not perfection.
 * **Parent area** (hold 3 s + multiplication): settings, progress log, printable sticker sheet and chord cards
   (US Letter and A4), tips on tuning pegs / new-string stretch / sore fingertips, test tone, self-tests, reset.
+* **Songbook** (home → 🎵 Songbook): 15 public-domain songs, easiest first. Each song page shows the chord pictures
+  (tap to hear) and the **words with the chord above each line**; then 👂 Listen (backing band) or 🎸 Play along.
+* **All chords** (home → 🎸 All chords): the 4 lesson chords plus 13 popular ones (G, Em, Dm, A, A7, C7, E7, Cmaj7, Am7,
+  D, D7, Gm, Bb) as hand-drawn diagrams, grouped easy → tricky, with a Major / Minor / 7th filter and a 🔊 Hear it button.
+* **Chord chart** (home → 📋 Chord chart): all **12 major and 12 minor chords** in one chart, one diagram each (tap to hear).
+  High chords such as Ab show their starting fret ("3fr"). 🖨️ Print fits US Letter and A4. Fingerings are one common voicing per chord.
+* **I – IV – V** (home → 🔺 I – IV – V): pick any of the 12 keys and see the three chords that fit together as a triangle
+  (Home, Away, Pull home!), their diagrams, and four classic patterns with a ▶ Hear it button: I-IV-V-I, 12-bar blues,
+  I-V-vi-IV and I-vi-IV-V. The chords are worked out from the key by counting 0, 5, 7 and 9 semitones along the chart.
 * **Keyboard path:** every control is a real `<button>`; `Esc` goes home; in the beat game `Space` taps.
 
 ## How to add a song
@@ -57,7 +66,7 @@ the ukulele size, low-G, left-handed mode, voice and Little Buddy mode.
 All lesson content is the JSON block near the top of `index.html`: `<script type="application/json" id="content">`.
 No code changes are needed. **Use public-domain songs only.**
 
-1. Add an entry to `"songs"`. Each bar is 4 beats; `c` is a chord id from `"chords"` and `l` is the lyric shown on that bar:
+1. Add an entry to `"songs"`. Each bar is 4 beats; `c` is a chord id from `"chords"` **or `"library"`** and `l` is the lyric shown on that bar:
 
 ```json
 "skip-to-my-lou": {
@@ -71,11 +80,25 @@ No code changes are needed. **Use public-domain songs only.**
 }
 ```
 
-2. Put it in a lesson. Add a step to a lesson's `"steps"` (or create a lesson in a level):
+2. **Songbook:** add the song's id to `"songOrder"` (easiest first). It then appears in the Songbook with its lyrics-and-chords
+   page automatically. No code changes.
+3. **Optional, in a lesson:** add a step to a lesson's `"steps"` (or create a lesson in a level):
 
 ```json
 { "t": "song", "icon": "🦘", "say": "Skip to my Lou!", "song": "skip-to-my-lou", "mode": "play" }
 ```
+
+## How to add a chord to the library
+
+Add an entry to `"library"` (open-string frets for G C E A, `-1` = muted; fingers 1-4, `0` = open):
+
+```json
+"Fmaj7": { "name": "Fmaj7", "frets": [2, 4, 1, 0], "fingers": [2, 4, 1, 0], "tip": "Stretch, then relax.", "kind": "major" }
+```
+
+Then list its id in a group in `"chordGroups"` to show it on the All chords screen, or in `"chart"` (`majors` / `minors`, one per key, in order C Db D Eb E F F# G Ab A Bb B) to show it on the Chord chart. For a chord played high on the neck add `"base": 3` (the fret the diagram starts at; `frets` stay absolute). Colour, shape and number are assigned
+automatically (never colour alone), and the listening template is built from the frets. Library chords never compete with
+each other in the matcher, so adding one cannot make the four lesson chords harder to recognise.
 
 `"mode": "listen"` plays the backing band for the child to hear; `"mode": "play"` listens to them strum.
 
