@@ -43,6 +43,19 @@
 14. **Chart fingerings are one common voicing per chord.** Barre chords (Db, E, F#, Ab, B, C#m, Bbm, Bm) use a flat finger or a
     stretch that small hands may find hard; teachers can swap in easier voicings in the JSON (`"library"`). The I – IV – V
     screen uses plain triads, with the dominant 7th (G7, D7, A7, E7, C7) offered only for the five friendly keys.
+15. **Adult chord shapes are computed, not hand-picked.** Apart from the shapes taught in the lessons, the finder ranks every playable
+    shape by a simple "ease" score (fewer fingers, smaller stretch, lower on the neck, open strings help). The first shape is usually
+    the one a teacher would show, but not always, and some barre shapes need a strong index finger. The adult version does not use
+    the microphone: it is for reading, hearing and practising along. Chords outside the 17 lesson/library chords are not matched by the listener.
+16. **Pop songs are not included.** Their lyrics are copyrighted. The progression screen names a few songs only as examples of where a
+    pattern is used (chords are facts, lyrics are not included), and "My songs" lets you keep your own sheets.
+17. **Pattern playback is approximate.** It uses browser timers, so on a very busy device the beat can wobble a little. Down strums
+    and up strums differ only in direction and loudness, and the muted chop is a short click, not a real muted strum.
+
+18. **The guitar section has no microphone tuner or chord listening.** The mic features (tuner, "I heard your chord") are built for the ukulele lesson set. For tuning, the guitar section plays reference notes for you to match by ear; a clip-on tuner or a tuner app is more exact.
+19. **Guitar shapes beyond the 33 hand-written ones are computed.** The search picks playable, low-on-the-neck shapes with the root in the bass, but it knows nothing about style, so now and then the first suggestion is not the shape a teacher would choose (for example Ab7 starts on its fifth). Check the other shapes shown.
+20. **Guitar-only chord types** (power chords, 7sus4, maj9, m9, 6/9, 13, 7#9) are available only inside the guitar section. In the ukulele screens those names in a pasted chord sheet show "No shape for this one".
+21. **Position buttons are a teaching aid.** Position N is the fret window that starts at the N-th scale note on the lowest string. It matches the familiar pentatonic boxes, but for seven-note scales it is one reasonable grouping, not the only one.
 
 ## What I would add next
 
