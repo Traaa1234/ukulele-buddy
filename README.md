@@ -73,6 +73,14 @@ the ukulele size, low-G, left-handed mode, voice and Little Buddy mode.
   * **My songs:** paste your own chord sheet (`[C]` in brackets before the syllable), then transpose, change text size,
     auto-scroll and print. Three traditional songs are included. Sheets stay in this browser (`localStorage`, never sent anywhere).
   * **No pop lyrics are included**: pop songs are under copyright. Paste sheets you are allowed to use.
+* **🎸 Guitar** (kids home → 🎸 Guitar (adults), or Adult version → 🎸 Guitar): the same tools for a six-string guitar in standard tuning (E A D G B E). The app switches the instrument to a 6-string guitar only inside this section; the kids' lessons and the ukulele screens are unchanged.
+  * **Start here:** hear the six open strings to tune by ear, how to hold the guitar, how to read chord diagrams, ten first chords in a good teaching order, and a practice plan.
+  * **Chord finder:** 22 chord types (the 15 above plus power chords, 7sus4, maj9, m9, 6/9, 13 and 7#9) in all 12 keys, so 264 chords, with up to four shapes each. Strings that are not played are marked with a cross. Shapes come from a search (only chord tones, a 4-fret hand span, at most 4 fingers, the root as the lowest note where possible); 33 standard open and barre shapes are written out by hand and always come first, with the usual fingering.
+  * **Chord chart:** the 33 standard shapes grouped (beginner, sevenths, sus/add9, barre), plus a barre-chord map: for every key, the fret of the E-shape and A-shape barre chord.
+  * **Scales:** 14 scales on a 15-fret neck with note names or intervals and Position 1…N buttons that light one fret window (for a pentatonic, the familiar boxes).
+  * **Patterns:** 9 strums (adds straight eighths, rock backbeat, boom-chuck with root and alternate bass notes) and 3 fingerpicking patterns (classic arpeggio, Travis picking, up the strings).
+  * **Progressions:** 16 patterns (the 10 above plus rock vamp, power-chord riff, minor blues, jazz blues, circle of fifths and royal road).
+  * **Songs:** your own sheets (shared with the ukulele list) and 7 traditional songs (4 are guitar-only).
 * **Keyboard path:** every control is a real `<button>`; `Esc` goes home; in the beat game `Space` taps.
 
 ## How to add a song
@@ -170,6 +178,8 @@ a barre-chord diagram style, and a low-E-friendly analysis window (see KNOWN_LIM
 (router, runner, break) → `Music` / `Adult` (adult version: theory + screens) → `Parent` → `Harness` → `route()` / boot.
 
 ## How to extend the adult version
+
+Guitar content sits in the same `"adult"` block as `"gQualities"`, `"gAliases"`, `"gScales"`, `"gStrums"`, `"gPicks"`, `"gProgressions"`, `"guitarShapes"` (name → frets and fingers, `x` = muted) and `"learn"`; the guitar itself is `"instruments"."guitar"`. Add a guitar-only sample song with `"only": "guitar"`.
 
 All in the JSON block under `"adult"`: add a chord type to `"qualities"` (intervals in semitones; it appears in all 12 keys automatically), a scale to
 `"scales"`, a strum to `"strums"` (one entry per eighth note: `D`, `U`, `x` chop or empty), a picking pattern to `"picks"` (string numbers 1-4,

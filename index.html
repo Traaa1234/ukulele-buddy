@@ -115,6 +115,9 @@ input[type=range]{min-height:48px;width:min(220px,50vw);accent-color:var(--prima
 .st{font-weight:600}
 .scomment{margin:.7em 0 .2em;font-weight:900;color:var(--muted);text-transform:uppercase;font-size:.8em;letter-spacing:.04em}
 .sgap{height:.8em}
+.learnlist{margin:0;padding-left:1.3em;font-size:17px;line-height:1.55;text-align:left}.learnlist li{margin:.25em 0}
+.tunebtn{min-width:72px}
+.barretable{border-collapse:collapse;width:100%;max-width:480px;background:#fff;border:2px solid var(--ink)}.barretable th,.barretable td{border:1px solid var(--ink);padding:6px 10px;text-align:left}.barretable caption{font-weight:800;text-align:left;padding:6px 0}
 .levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:14px}
 .level{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;padding:16px;min-height:150px;border:3px solid var(--ink);border-radius:var(--radius);background:#fff;box-shadow:0 6px 0 var(--ink);cursor:pointer;font-size:18px;position:relative}
 .level:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
@@ -336,6 +339,58 @@ body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{an
     }
    },
    "diagramFrets": 4
+  },
+  "guitar": {
+   "name": "Guitar",
+   "strings": [
+    {
+     "name": "E",
+     "midi": 40,
+     "word": "Eddie"
+    },
+    {
+     "name": "A",
+     "midi": 45,
+     "word": "Ate"
+    },
+    {
+     "name": "D",
+     "midi": 50,
+     "word": "Dynamite"
+    },
+    {
+     "name": "G",
+     "midi": 55,
+     "word": "Good"
+    },
+    {
+     "name": "B",
+     "midi": 59,
+     "word": "Bye"
+    },
+    {
+     "name": "E",
+     "midi": 64,
+     "word": "Eddie"
+    }
+   ],
+   "tuningSong": "Eddie Ate Dynamite, Good Bye Eddie",
+   "diagramFrets": 5,
+   "mute": true,
+   "scaleFrets": 15,
+   "inlays": [
+    3,
+    5,
+    7,
+    9,
+    15
+   ],
+   "sizes": {
+    "standard": {
+     "label": "Standard",
+     "frets": 19
+    }
+   }
   }
  },
  "fingers": {
@@ -3400,8 +3455,623 @@ body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{an
     "id": "scarborough",
     "title": "Scarborough Fair (traditional)",
     "text": "{comment: Key of Am. Gentle and flowing.}\n[Am]Are you go-ing to [G]Scar-bor-ough [Am]Fair?\n[Am]Pars-ley, [C]sage, rose-ma-ry and [G]thyme\n[Am]Re-mem-ber me to [G]one who lives [Am]there\n[Am]She once was a [G]true love of [Am]mine"
+   },
+   {
+    "id": "greensleeves",
+    "only": "guitar",
+    "title": "Greensleeves (traditional)",
+    "text": "{comment: Key of Am. Slow, in three.}\nA-[Am]las, my love, you [G]do me wrong,\nTo [Am]cast me off dis-[E]courte-ous-ly;\nAnd [Am]I have lo-ved [G]you so long,\nDe-[Am]light-ing in [E]your com-pa-[Am]ny.\n\n{comment: Chorus}\n[C]Green-sleeves was [G]all my joy,\n[Am]Green-sleeves was my de-[E]light,\n[C]Green-sleeves was my [G]heart of gold,\nAnd [Am]who but my la-dy [E]Green-[Am]sleeves."
+   },
+   {
+    "id": "susanna",
+    "only": "guitar",
+    "title": "Oh! Susanna (Stephen Foster, 1848)",
+    "text": "{comment: Key of C. Brisk and cheerful.}\nI [C]come from Ala-[G7]bam-a with my [C]ban-jo on my knee,\nI'm [C]goin' to Lou-si-[G7]an-a, my [C]true love for to [G7]see.\nIt [C]rained all night the [F]day I left, the [C]wea-ther it was [G7]dry,\nThe [C]sun so hot I [F]froze to death, Su-[G7]san-na don't you [C]cry.\n\n{comment: Chorus}\n[C]Oh! Su-[F]san-na, [C]oh don't you [G7]cry for me,\nFor [C]I come from Ala-[F]bam-a with my [C]ban-jo on my [G7]knee. [C]"
+   },
+   {
+    "id": "saints",
+    "only": "guitar",
+    "title": "When the Saints Go Marching In (traditional)",
+    "text": "{comment: Key of C. Three chords.}\nOh, when the [C]saints go march-ing in,\nOh, when the saints go march-ing in,\nOh Lord I [F]want to be in that [C]num-ber,\nWhen the [G7]saints go march-ing [C]in."
+   },
+   {
+    "id": "range",
+    "only": "guitar",
+    "title": "Home on the Range (traditional)",
+    "text": "{comment: Key of G. Slow and easy.}\nOh, give me a [G]home where the buf-fa-lo [C]roam,\nWhere the [G]deer and the an-te-lope [D7]play,\nWhere [G]sel-dom is [C]heard a dis-cour-ag-ing [G]word,\nAnd the [A7]skies are not cloud-y all [D7]day.\n\n{comment: Chorus}\n[G]Home, home on the [C]range,\nWhere the [G]deer and the an-te-lope [D7]play,\nWhere [G]sel-dom is [C]heard a dis-cour-ag-ing [G]word,\nAnd the [D7]skies are not cloud-y all [G]day."
    }
-  ]
+  ],
+  "gQualities": {
+   "5": {
+    "sym": "5",
+    "label": "power chord",
+    "iv": [
+     0,
+     7
+    ]
+   },
+   "7sus4": {
+    "sym": "7sus4",
+    "label": "dominant 7 sus 4",
+    "iv": [
+     0,
+     5,
+     7,
+     10
+    ],
+    "optional": [
+     7
+    ]
+   },
+   "maj9": {
+    "sym": "maj9",
+    "label": "major 9",
+    "iv": [
+     0,
+     4,
+     7,
+     11,
+     2
+    ],
+    "optional": [
+     7
+    ]
+   },
+   "m9": {
+    "sym": "m9",
+    "label": "minor 9",
+    "iv": [
+     0,
+     3,
+     7,
+     10,
+     2
+    ],
+    "optional": [
+     7
+    ]
+   },
+   "69": {
+    "sym": "69",
+    "label": "6/9",
+    "iv": [
+     0,
+     4,
+     9,
+     2
+    ]
+   },
+   "13": {
+    "sym": "13",
+    "label": "dominant 13",
+    "iv": [
+     0,
+     4,
+     10,
+     9
+    ]
+   },
+   "7#9": {
+    "sym": "7#9",
+    "label": "7 sharp 9",
+    "iv": [
+     0,
+     4,
+     10,
+     3
+    ],
+    "optional": [
+     7
+    ]
+   }
+  },
+  "gAliases": {
+   "5": "5",
+   "7sus4": "7sus4",
+   "7sus": "7sus4",
+   "maj9": "maj9",
+   "M9": "maj9",
+   "m9": "m9",
+   "min9": "m9",
+   "69": "69",
+   "6/9": "69",
+   "13": "13",
+   "7#9": "7#9"
+  },
+  "gScales": {
+   "melodicMinor": {
+    "label": "Melodic minor",
+    "iv": [
+     0,
+     2,
+     3,
+     5,
+     7,
+     9,
+     11
+    ],
+    "parent": 3,
+    "blurb": "Minor with a raised 6th and 7th. Jazz and film music."
+   },
+   "lydian": {
+    "label": "Lydian",
+    "iv": [
+     0,
+     2,
+     4,
+     6,
+     7,
+     9,
+     11
+    ],
+    "parent": 7,
+    "blurb": "Major with a raised 4th. Dreamy and floating."
+   },
+   "phrygian": {
+    "label": "Phrygian",
+    "iv": [
+     0,
+     1,
+     3,
+     5,
+     7,
+     8,
+     10
+    ],
+    "parent": 8,
+    "blurb": "Minor with a flat 2nd. Dark and Spanish-sounding."
+   },
+   "locrian": {
+    "label": "Locrian",
+    "iv": [
+     0,
+     1,
+     3,
+     5,
+     6,
+     8,
+     10
+    ],
+    "parent": 1,
+    "blurb": "Minor with a flat 2nd and flat 5th. Tense and unstable."
+   },
+   "phrygDom": {
+    "label": "Phrygian dominant",
+    "iv": [
+     0,
+     1,
+     4,
+     5,
+     7,
+     8,
+     10
+    ],
+    "parent": 8,
+    "blurb": "The 5th mode of harmonic minor. Flamenco and Middle Eastern colour."
+   },
+   "majorBlues": {
+    "label": "Major blues",
+    "iv": [
+     0,
+     2,
+     3,
+     4,
+     7,
+     9
+    ],
+    "parent": 0,
+    "blurb": "Major pentatonic plus the b3 blue note. Sweet country-blues."
+   }
+  },
+  "gStrums": [
+   {
+    "id": "rock8",
+    "title": "Straight eighths",
+    "note": "Steady down-up, down-up. Keep the arm moving.",
+    "slots": 8,
+    "steps": [
+     "D",
+     "U",
+     "D",
+     "U",
+     "D",
+     "U",
+     "D",
+     "U"
+    ],
+    "bpm": 100
+   },
+   {
+    "id": "backbeat",
+    "title": "Rock backbeat",
+    "note": "Down on every beat, a muted chop on the 2 and 4.",
+    "slots": 8,
+    "steps": [
+     "D",
+     "",
+     "D",
+     "x",
+     "D",
+     "",
+     "D",
+     "x"
+    ],
+    "bpm": 96
+   },
+   {
+    "id": "boomchuck",
+    "title": "Boom-chuck (country)",
+    "note": "R = root bass note, 5 = alternate bass (a higher string), D = strum.",
+    "slots": 8,
+    "steps": [
+     "R",
+     "",
+     "D",
+     "",
+     "5",
+     "",
+     "D",
+     ""
+    ],
+    "bpm": 90
+   }
+  ],
+  "gPicks": [
+   {
+    "id": "pima",
+    "title": "Classic arpeggio",
+    "note": "Numbers count up from the bass string you are playing: 1 is the bass, -1 is the thinnest string.",
+    "steps": [
+     1,
+     -3,
+     -2,
+     -1,
+     -2,
+     -3,
+     -2,
+     -1
+    ]
+   },
+   {
+    "id": "travis",
+    "title": "Travis picking",
+    "note": "The thumb alternates two bass strings while the fingers play the top. 1 and 2 are the bass strings.",
+    "steps": [
+     1,
+     -2,
+     2,
+     -1,
+     1,
+     -2,
+     2,
+     -1
+    ]
+   },
+   {
+    "id": "updown",
+    "title": "Up the strings",
+    "note": "Play each string from the bass up, then come back down.",
+    "steps": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     5,
+     4
+    ]
+   }
+  ],
+  "gProgressions": [
+   {
+    "id": "mixo",
+    "title": "Rock vamp",
+    "numerals": "I – ♭VII – IV – I",
+    "tokens": [
+     "I",
+     "bVII",
+     "IV",
+     "I"
+    ],
+    "minor": false,
+    "note": "Major with a flat 7th chord. Rolling and open.",
+    "examples": [
+     "Sweet Home Alabama"
+    ]
+   },
+   {
+    "id": "power",
+    "title": "Power-chord riff",
+    "numerals": "I5 – ♭III5 – IV5 – I5",
+    "tokens": [
+     "I5",
+     "bIII5",
+     "IV5",
+     "I5"
+    ],
+    "minor": false,
+    "note": "Two-note power chords. Use the 5 chord type.",
+    "examples": [
+     "Smoke on the Water"
+    ]
+   },
+   {
+    "id": "minorblues",
+    "title": "Minor blues",
+    "numerals": "i7 – iv7 – ♭VI7 – V7",
+    "tokens": [
+     "i7",
+     "i7",
+     "i7",
+     "i7",
+     "iv7",
+     "iv7",
+     "i7",
+     "i7",
+     "bVI7",
+     "V7",
+     "i7",
+     "V7"
+    ],
+    "minor": true,
+    "note": "The 12-bar form with minor chords. Moody.",
+    "examples": [
+     "The Thrill Is Gone"
+    ]
+   },
+   {
+    "id": "jazzblues",
+    "title": "Jazz blues",
+    "numerals": "I7 IV7 I7 · VI7 ii7 V7",
+    "tokens": [
+     "I7",
+     "IV7",
+     "I7",
+     "I7",
+     "IV7",
+     "IV7",
+     "I7",
+     "VI7",
+     "ii7",
+     "V7",
+     "I7",
+     "V7"
+    ],
+    "minor": false,
+    "note": "The 12-bar form with seventh chords and a turnaround.",
+    "examples": [
+     "Billie's Bounce"
+    ]
+   },
+   {
+    "id": "circle",
+    "title": "Circle of fifths",
+    "numerals": "vi – ii – V – I",
+    "tokens": [
+     "vi",
+     "ii",
+     "V",
+     "I"
+    ],
+    "minor": false,
+    "note": "Each root falls a fifth. Very smooth.",
+    "examples": [
+     "I Will Survive"
+    ]
+   },
+   {
+    "id": "royal",
+    "title": "Royal road",
+    "numerals": "IV – V – iii – vi",
+    "tokens": [
+     "IV",
+     "V",
+     "iii",
+     "vi"
+    ],
+    "minor": false,
+    "note": "Bright and wistful, common in pop from Japan.",
+    "examples": []
+   }
+  ],
+  "guitarShapes": {
+   "C": [
+    "x32010",
+    "032010"
+   ],
+   "A": [
+    "x02220",
+    "001230"
+   ],
+   "G": [
+    "320003",
+    "210003"
+   ],
+   "E": [
+    "022100",
+    "023100"
+   ],
+   "D": [
+    "xx0232",
+    "000132"
+   ],
+   "Am": [
+    "x02210",
+    "002310"
+   ],
+   "Em": [
+    "022000",
+    "023000"
+   ],
+   "Dm": [
+    "xx0231",
+    "000231"
+   ],
+   "E7": [
+    "020100",
+    "020100"
+   ],
+   "A7": [
+    "x02020",
+    "001020"
+   ],
+   "D7": [
+    "xx0212",
+    "000213"
+   ],
+   "G7": [
+    "320001",
+    "320001"
+   ],
+   "C7": [
+    "x32310",
+    "032410"
+   ],
+   "B7": [
+    "x21202",
+    "021304"
+   ],
+   "Cmaj7": [
+    "x32000",
+    "032000"
+   ],
+   "Amaj7": [
+    "x02120",
+    "002130"
+   ],
+   "Dmaj7": [
+    "xx0222",
+    "000123"
+   ],
+   "Fmaj7": [
+    "xx3210",
+    "003210"
+   ],
+   "Am7": [
+    "x02010",
+    "002010"
+   ],
+   "Em7": [
+    "020000",
+    "010000"
+   ],
+   "Dm7": [
+    "xx0211",
+    "000211"
+   ],
+   "Asus2": [
+    "x02200",
+    "001200"
+   ],
+   "Asus4": [
+    "x02230",
+    "001230"
+   ],
+   "Dsus2": [
+    "xx0230",
+    "000130"
+   ],
+   "Dsus4": [
+    "xx0233",
+    "000134"
+   ],
+   "Esus4": [
+    "022200",
+    "023400"
+   ],
+   "F": [
+    "133211",
+    "134211"
+   ],
+   "Bm": [
+    "x24432",
+    "013421"
+   ],
+   "B": [
+    "x24442",
+    "013331"
+   ],
+   "F#m": [
+    "244222",
+    "134111"
+   ],
+   "Bb": [
+    "x13331",
+    "013331"
+   ],
+   "Cadd9": [
+    "x32030",
+    "032040"
+   ],
+   "Bm7": [
+    "x20202",
+    "010203"
+   ]
+  },
+  "learn": {
+   "holding": [
+    "Sit up tall. Rest the waist of the guitar on your right thigh (left thigh if you play left-handed). The neck tilts slightly up.",
+    "Fretting hand: thumb behind the neck, about behind your middle finger. Press with the fingertips, just behind the fret wire, not on top of it.",
+    "Strumming hand: keep the wrist loose and swing from the elbow and wrist together over the sound hole.",
+    "Strings are numbered from the thinnest: string 1 is the thin high E, string 6 is the thick low E."
+   ],
+   "reading": [
+    "The six lines are the strings. The thick low E is on the left. The thick bar at the top is the nut.",
+    "A number in a dot is the finger to use: 1 pointer, 2 middle, 3 ring, 4 pinky.",
+    "A circle above a string means play it open. A cross means do not play that string.",
+    "A chord high on the neck shows a fret number at its side, for example 5fr."
+   ],
+   "first": [
+    [
+     "Em",
+     "Two fingers. The easiest chord. It sounds fine on all six strings."
+    ],
+    [
+     "Am",
+     "Three fingers in a small triangle."
+    ],
+    [
+     "E",
+     "Em plus one finger. It sounds bright."
+    ],
+    [
+     "A",
+     "Three fingers in a row on the same fret. Some players use one finger flat across them."
+    ],
+    [
+     "D",
+     "Four strings only: start your strum on the D string."
+    ],
+    [
+     "C",
+     "A staircase of three fingers. Skip the thick low E string."
+    ],
+    [
+     "G",
+     "Three or four fingers stretched across the neck."
+    ],
+    [
+     "Dm",
+     "Close cousin of D. Four strings."
+    ],
+    [
+     "F",
+     "Your first barre chord. Come back to it after a month."
+    ],
+    [
+     "Bm",
+     "A barre chord. Your index finger lies across the second fret."
+    ]
+   ],
+   "practice": [
+    "Short beats long: five minutes every day is better than one hour on Sunday.",
+    "Change slowly between two chords, for example Em and Am, until you can do ten changes in a row without a pause.",
+    "Strum four slow down-strums on one chord, then add up-strums. Keep your arm moving even when you miss a string.",
+    "Sore fingertips are normal for the first two weeks. Short sessions toughen them up.",
+    "Use the Songs screen: Greensleeves, Oh! Susanna and Home on the Range only need chords you will already know."
+   ]
+  }
  }
 }</script>
 <script>
@@ -3719,8 +4389,9 @@ const Content = (() => {
   let data;
   try { data = JSON.parse(document.getElementById('content').textContent); }
   catch (e) { data = { levels: [], songs: {}, chords: {}, instruments: {}, fingers: {}, tips: {}, patterns: {}, parts: [] }; console.error('content JSON invalid', e); }
+  let mode = null;                                             // null = the default instrument; 'guitar' inside the guitar section
   const inst = () => {
-    const base = data.instruments[data.defaultInstrument];
+    const base = data.instruments[mode || data.defaultInstrument];
     const low = Store.s.lowG;
     return { ...base, strings: base.strings.map((s, i) => ({ ...s, midi: (low && s.lowMidi && i === 0) ? s.lowMidi : s.midi })) };
   };
@@ -3739,7 +4410,7 @@ const Content = (() => {
   });
   /* lookup for ANY chord, computed live: lesson chords win; library chords are only offered when they fit the current instrument
      (a 4-string ukulele library is hidden if a 6-string guitar block is swapped in) */
-  const libFits = () => { const n = (data.instruments[data.defaultInstrument] || { strings: [] }).strings.length; return Object.fromEntries(Object.entries(data.library || {}).filter(([, c]) => c.frets.length === n)); };
+  const libFits = () => { const n = (data.instruments[mode || data.defaultInstrument] || { strings: [] }).strings.length; return Object.fromEntries(Object.entries(data.library || {}).filter(([, c]) => c.frets.length === n)); };
   const songIds = () => (data.songOrder || Object.keys(data.songs)).filter(id => data.songs[id]);
   const songChords = id => [...new Set((data.songs[id] ? data.songs[id].bars : []).map(b => b.c))];
   /* a song opened from the songbook is wrapped as a one-lesson "lesson" so it reuses the lesson runner */
@@ -3749,7 +4420,7 @@ const Content = (() => {
   const allLessons = () => data.levels.flatMap(l => l.lessons.map(ls => ({ ...ls, level: l })));
   const findLesson = id => { const m = /^song:([^:]+):(play|listen)$/.exec(id); return m ? songLesson(m[1], m[2]) : allLessons().find(l => l.id === id); };
   const nextLesson = () => allLessons().find(l => !Store.lessonDone(l.id)) || null;
-  return { data, inst, hands, fmt, allLessons, findLesson, nextLesson, songIds, songChords,
+  return { data, inst, hands, setMode: m => { mode = m || null; }, get mode() { return mode; }, fmt, allLessons, findLesson, nextLesson, songIds, songChords,
     get chords() { return data.chords; }, get library() { return libFits(); }, get anyChords() { return { ...libFits(), ...data.chords }; }, get chordGroups() { return data.chordGroups || []; }, get chart() { return data.chart || { majors: [], minors: [], labels: [], dominant7: {} }; }, get progressions() { return data.progressions || []; }, get fingers() { return data.fingers; }, get songs() { return data.songs; }, get levels() { return data.levels; } };
 })();
 
@@ -3812,7 +4483,8 @@ const Sound = (() => {
     } catch (e) {}
   }
   function parts() {
-    if (!T() || pluck) return;
+    if (!T()) return;
+    if (pluck) { try { const n = Content.inst().strings.length; while (pluck.length < n) pluck.push(new Tone.PluckSynth({ attackNoise: 1.2, dampening: 3500, resonance: 0.985 }).toDestination()); } catch (e) {} return; }
     try {
       Tone.getDestination().volume.value = -4;
       pluck = Content.inst().strings.map(() => new Tone.PluckSynth({ attackNoise: 1.2, dampening: 3500, resonance: 0.985 }).toDestination());
@@ -4017,15 +4689,15 @@ const Diagram = (() => {
   function describe(id) {
     const c = get(id), strs = Content.inst().strings;
     const parts = c.frets.map((f, i) => f > 0 ? `${Content.fingers[c.fingers[i]].name} finger on ${strs[i].name} string, fret ${f}` : null).filter(Boolean);
-    const open = c.frets.map((f, i) => f === 0 ? strs[i].name : null).filter(Boolean);
-    return `${c.name} chord diagram.${c.base > 1 ? ' Starts at fret ' + c.base + '.' : ''} ${parts.join('; ')}.${open.length ? ' Open strings: ' + open.join(', ') + '.' : ''}`;
+    const open = c.frets.map((f, i) => f === 0 ? strs[i].name : null).filter(Boolean), muted = c.frets.map((f, i) => f < 0 ? strs[i].name + (strs.filter(x => x.name === strs[i].name).length > 1 ? (i === 0 ? ' (low)' : ' (high)') : '') : null).filter(Boolean);
+    return `${c.name} chord diagram.${c.base > 1 ? ' Starts at fret ' + c.base + '.' : ''} ${parts.join('; ')}.${open.length ? ' Open strings: ' + open.join(', ') + '.' : ''}${muted.length ? ' Do not play: ' + muted.join(', ') + '.' : ''}`;
   }
   /* fallback: strings left->right in play order; left-handed reverses them */
   function fallbackSvg(id, left) {
     const c = get(id), inst = Content.inst(), n = inst.strings.length, rows = inst.diagramFrets || 4, base = c.base || 1;
     const W = 220, H = 290, x0 = 40, x1 = 180, y0 = 60, fh = 48;
     const order = c.frets.map((_, i) => i); if (left) order.reverse();
-    const sx = k => x0 + (x1 - x0) * k / (n - 1);
+    const sx = k => x0 + (x1 - x0) * k / (n - 1), R = Math.min(19, (x1 - x0) / (n - 1) * 0.42);
     let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${describe(id)}"><rect width="${W}" height="${H}" fill="#fff"/>`;
     s += `<line x1="${x0 - 2}" y1="${y0}" x2="${x1 + 2}" y2="${y0}" stroke="${INK}" stroke-width="9" stroke-linecap="round"/>`;
     if (base > 1) s += `<text x="${x0 - 30}" y="${y0 + 30}" font-size="22" font-weight="800" fill="${INK}" font-family="sans-serif">${base}fr</text>`;
@@ -4035,7 +4707,8 @@ const Diagram = (() => {
       s += `<text x="${sx(k)}" y="${y0 + rows * fh + 26}" text-anchor="middle" font-size="20" font-weight="800" fill="${INK}" font-family="sans-serif">${inst.strings[si].name}</text>`;
       const f = c.frets[si];
       if (f === 0) s += `<circle cx="${sx(k)}" cy="${y0 - 22}" r="9" fill="none" stroke="${INK}" stroke-width="3"/>`;
-      if (f > 0) { const fg = Content.fingers[c.fingers[si]]; s += `<g class="finger"><circle cx="${sx(k)}" cy="${y0 + (f - (base - 1) - .5) * fh}" r="19" fill="${fg.color}" stroke="${INK}" stroke-width="4"/><text x="${sx(k)}" y="${y0 + (f - (base - 1) - .5) * fh + 8}" text-anchor="middle" font-size="22" font-weight="900" fill="${fg.text}" font-family="sans-serif">${c.fingers[si]}</text></g>`; }
+      if (f < 0) s += `<path d="M${sx(k) - 8} ${y0 - 30} l16 16 m0 -16 l-16 16" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`;
+      if (f > 0) { const fg = Content.fingers[c.fingers[si]]; s += `<g class="finger"><circle cx="${sx(k)}" cy="${y0 + (f - (base - 1) - .5) * fh}" r="${R}" fill="${fg.color}" stroke="${INK}" stroke-width="4"/><text x="${sx(k)}" y="${y0 + (f - (base - 1) - .5) * fh + 8}" text-anchor="middle" font-size="${n > 4 ? 18 : 22}" font-weight="900" fill="${fg.text}" font-family="sans-serif">${c.fingers[si]}</text></g>`; }
     });
     return s + '</svg>';
   }
@@ -4181,6 +4854,8 @@ const Screen = (() => {
     mount(...kids) { const el = this.el; el.replaceChildren(...kids.flat().filter(Boolean)); el.scrollTop = 0; }
   };
 })();
+/* where the 🏠 button and Escape go: kids home, the adult ukulele menu, or the guitar menu */
+function homeRoute() { return document.body.classList.contains('adult') ? (Content.mode === 'guitar' ? 'guitar' : 'adult') : 'home'; }
 function setTitle(t) { const e = document.getElementById('pageTitle'); if (e) e.textContent = t; }
 const go = hash => { if (location.hash === '#/' + hash) route(); else location.hash = '#/' + hash; };
 
@@ -4619,6 +5294,7 @@ const Screens = {
         h('button', { class: 'btn sun', type: 'button', id: 'chartBtn', onclick: () => go('chart') }, '📋 Chord chart'),
         h('button', { class: 'btn sun', type: 'button', id: 'familyBtn', onclick: () => go('family') }, '🔺 I – IV – V'),
         h('button', { class: 'btn', type: 'button', id: 'adultBtn', onclick: () => go('adult') }, '🎓 Adult version'),
+        h('button', { class: 'btn', type: 'button', id: 'guitarKidBtn', onclick: () => go('guitar') }, '🎸 Guitar (adults)'),
         h('button', { class: 'btn' + (Store.s.little ? ' good' : ''), type: 'button', 'aria-pressed': String(Store.s.little), onclick: () => { Store.s.little = !Store.s.little; applySettings(); Store.save(); Screens.home(); } }, '🐣 Little Buddy mode: ' + (Store.s.little ? 'on' : 'off')),
         Session.seconds > 20 ? h('button', { class: 'btn', type: 'button', onclick: () => go('done') }, "🏁 I'm done for today") : null));
   },
@@ -4780,7 +5456,7 @@ function buildTopbar() {
     micBtn.textContent = map[st][0]; micBtn.setAttribute('aria-label', map[st][1]); micBtn.dataset.state = st;
   });
   bar.replaceChildren(
-    h('button', { class: 'btn icon', type: 'button', 'aria-label': 'Home', id: 'homeBtn', onclick: () => { if (Lesson.run) Lesson.leave(); go(document.body.classList.contains('adult') ? 'adult' : 'home'); } }, '🏠'),
+    h('button', { class: 'btn icon', type: 'button', 'aria-label': 'Home', id: 'homeBtn', onclick: () => { if (Lesson.run) Lesson.leave(); go(homeRoute()); } }, '🏠'),
     h('h1', { id: 'pageTitle' }, 'Uke Buddies'),
     h('button', { class: 'btn icon', type: 'button', 'aria-label': 'Say it again', id: 'replayBtn', onclick: () => { Sound.unlock(); Say.replay(); } }, '🔊'),
     micBtn,
@@ -4819,25 +5495,39 @@ const Music = (() => {
   const plain = (p, flat) => (flat ? FLAT : SHARP)[pc(p)];                                  // ASCII spelling (used in chord names)
   const flatKey = (tonic, minor) => (minor ? FLATMINORS : FLATMAJORS).has(pc(tonic));
   const opens = () => Content.inst().strings.map(s => s.midi);
+  const isG = () => Content.mode === 'guitar';                                              // the guitar section: 6 strings, muted strings allowed
+  const Q = () => isG() ? { ...A().qualities, ...A().gQualities } : A().qualities;          // chord types (guitar has 7 more)
+  const AL = () => isG() ? { ...A().aliases, ...A().gAliases } : A().aliases;
+  const SC = () => isG() ? { ...A().scales, ...A().gScales } : A().scales;
 
   /* ---- chord names ---- */
-  function qualityId(rest) { const al = A().aliases; return Object.prototype.hasOwnProperty.call(al, rest) ? al[rest] : null; }
+  function qualityId(rest) { const al = AL(); return Object.prototype.hasOwnProperty.call(al, rest) ? al[rest] : null; }
   function parseChord(str) {                                  // "F#m7/C#" -> {rootPc, root, rest, bassPc}
     const m = /^([A-G])([#b]?)([^/]*)(?:\/([A-G])([#b]?))?$/.exec(String(str).trim()); if (!m) return null;
     const base = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
     const acc = x => x === '#' ? 1 : x === 'b' ? -1 : 0;
     return { rootPc: pc(base[m[1]] + acc(m[2])), root: m[1] + m[2], rest: m[3], bassPc: m[4] ? pc(base[m[4]] + acc(m[5])) : null };
   }
-  const chordName = (rootPc, qid, flat) => plain(rootPc, flat) + A().qualities[qid].sym;
-  const tonesOf = (rootPc, qid) => A().qualities[qid].iv.map(i => pc(rootPc + i));
+  const chordName = (rootPc, qid, flat) => plain(rootPc, flat) + Q()[qid].sym;
+  const tonesOf = (rootPc, qid) => Q()[qid].iv.map(i => pc(rootPc + i));
 
   /* ---- voicing search ----
-     Try every fret combination 0..12 on the four strings. Keep the ones that use only chord tones, contain every required
-     tone, and fit a 4-fret hand span with <= 4 fingers (a flat finger across strings counts once). Rank by ease: fewer
-     fingers, smaller stretch, lower on the neck, open strings help, barres cost extra. Curated shapes (the ones taught in the
-     lessons) always come first. */
-  const cache = new Map(); let curatedIdx = null;
+     Try fret combinations 0..12 on every string (guitar: a string may also be muted, but only at the low or high end). Keep the
+     ones that use only chord tones, contain every required tone, and fit a 4-fret hand span with <= 4 fingers (a flat finger
+     across strings counts once). Rank by ease: fewer fingers, smaller stretch, lower on the neck, open strings help, barres
+     cost extra; on guitar the root should be the lowest note. Curated shapes (ukulele: the ones taught in the lessons; guitar:
+     the open chords in "guitarShapes") always come first. */
+  const cache = new Map(); let curatedIdx = null, curatedG = null;
   function curated() {
+    if (isG()) {
+      if (curatedG) return curatedG; curatedG = new Map();
+      for (const [name, v] of Object.entries(A().guitarShapes || {})) {
+        const p = parseChord(name); if (!p) continue; const q = qualityId(p.rest); if (q == null) continue;
+        const frets = [...v[0]].map(ch => ch === 'x' ? -1 : parseInt(ch, 36)), fingers = [...v[1]].map(Number), fr = frets.filter(f => f > 0), mx = fr.length ? Math.max(...fr) : 0;
+        curatedG.set(p.rootPc + '|' + q, { frets, fingers, base: mx > 5 ? Math.min(...fr) : 1 });
+      }
+      return curatedG;
+    }
     if (curatedIdx) return curatedIdx; curatedIdx = new Map();
     for (const c of Object.values(Content.anyChords)) {
       const p = parseChord(c.name); if (!p) continue; const q = qualityId(p.rest); if (q == null) continue;
@@ -4846,36 +5536,54 @@ const Music = (() => {
     return curatedIdx;
   }
   function fingersFor(frets) {                                // -> {fingers:[...], count, barres}
-    const byFret = {}; frets.forEach((f, i) => { if (f > 0) (byFret[f] = byFret[f] || []).push(i); });
-    const order = Object.keys(byFret).map(Number).sort((a, b) => a - b), fing = frets.map(() => 0); let count = 0, barres = 0;
+    const gt = isG(), byFret = {}; frets.forEach((f, i) => { if (f > 0) (byFret[f] = byFret[f] || []).push(i); });
+    const order = Object.keys(byFret).map(Number).sort((a, b) => a - b), fing = frets.map(() => 0); let count = 0, barres = 0, next = 1;
     order.forEach((f, rank) => {
-      const L = byFret[f]; byFret[f].forEach(i => { fing[i] = rank + 1; });
+      const L = byFret[f];
       let barre = false; if (L.length > 1) { const lo = Math.min(...L), hi = Math.max(...L); barre = frets.slice(lo, hi + 1).every(x => x >= f); }
-      if (L.length === 1) count += 1; else if (barre) { count += 1; barres += 1; } else count += L.length;
+      if (gt) {                                               // guitar: finger numbers go 1,2,3,4 up the neck; only the lowest fret can be barred
+        if (rank > 0) barre = false;
+        if (L.length === 1 || barre) { L.forEach(i => { fing[i] = next; }); next++; count += 1; if (barre) barres += 1; }
+        else L.forEach(i => { fing[i] = next++; count += 1; });
+      } else {
+        L.forEach(i => { fing[i] = rank + 1; });
+        if (L.length === 1) count += 1; else if (barre) { count += 1; barres += 1; } else count += L.length;
+      }
     });
     return { fingers: fing, count, barres };
   }
   function search(rootPc, qid) {
-    const q = A().qualities[qid], op = opens(), tones = new Set(tonesOf(rootPc, qid));
+    const inst = Content.inst(), q = Q()[qid], op = opens(), n = op.length, gt = isG(), rows = inst.diagramFrets || 4, tones = new Set(tonesOf(rootPc, qid));
     const req = new Set(q.iv.filter(i => !(q.optional || []).includes(i)).map(i => pc(rootPc + i)));
-    const found = [];
-    for (let a = 0; a <= 12; a++) for (let b = 0; b <= 12; b++) for (let c = 0; c <= 12; c++) for (let d = 0; d <= 12; d++) {
-      const fr = [a, b, c, d], p = fr.map((f, i) => pc(op[i] + f));
-      if (!p.every(x => tones.has(x))) continue;
-      const got = new Set(p); let ok = true; for (const x of req) if (!got.has(x)) { ok = false; break; } if (!ok) continue;
+    const minSound = gt ? (tones.size < 3 ? 3 : 4) : n, found = [], fr = new Array(n).fill(0);
+    function leaf() {
+      const snd = fr.map((f, i) => f >= 0 ? i : -1).filter(i => i >= 0); if (snd.length < minSound) return;
+      const got = new Set(snd.map(i => pc(op[i] + fr[i]))); for (const x of req) if (!got.has(x)) return;
       const fretted = fr.filter(f => f > 0), mn = fretted.length ? Math.min(...fretted) : 0, mx = fretted.length ? Math.max(...fretted) : 0;
-      if (mx - mn > 3) continue;
-      const fg = fingersFor(fr); if (fg.count > 4) continue;
-      const opensN = fr.filter(f => f === 0).length;
-      found.push({ frets: fr, fingers: fg.fingers, score: fg.count * 4 + (mx - mn) * 3 + mn * 3 + (mn > 4 ? 4 : 0) + fg.barres * 3 - opensN * 0.6, base: mx > 4 ? mn : 1 });
+      const fg = fingersFor(fr); if (fg.count > 4) return;
+      const opensN = fr.filter(f => f === 0).length, bass = pc(op[snd[0]] + fr[snd[0]]);
+      if (gt && tones.size < 3 && bass !== rootPc) return;                           // power chords: the root is always the lowest note
+      found.push({ frets: fr.slice(), fingers: fg.fingers, score: fg.count * 4 + (mx - mn) * 3 + mn * 3 + (mn > rows ? 4 : 0) + fg.barres * 3 - opensN * 0.6 + (gt ? (n - snd.length) * 2.5 + (bass === rootPc ? 0 : bass === pc(rootPc + 7) ? 8 : 12) : 0), base: mx > rows ? mn : 1 });
     }
+    function dfs(i, phase, mn, mx) {                           // phase 0: low strings muted so far, 1: sounding, 2: high strings muted
+      if (i === n) return leaf();
+      if (gt && phase !== 1) { fr[i] = -1; dfs(i + 1, phase, mn, mx); }          // mute (low end while nothing has sounded yet; high end after)
+      if (gt && phase === 1) { fr[i] = -1; dfs(i + 1, 2, mn, mx); }
+      if (phase === 2) return;
+      for (let f = 0; f <= 12; f++) {
+        if (!tones.has(pc(op[i] + f))) continue;
+        let a = mn, b = mx; if (f > 0) { a = Math.min(a, f); b = Math.max(b, f); if (b - a > 3) continue; }
+        fr[i] = f; dfs(i + 1, 1, a, b);
+      }
+    }
+    dfs(0, 0, 99, 0);
     found.sort((x, y) => x.score - y.score || x.frets.join().localeCompare(y.frets.join()));
     return found;
   }
   function voicings(rootPc, qid, max = 3) {
-    const key = [rootPc, qid, max, opens().join()].join('|'); if (cache.has(key)) return cache.get(key);
+    const key = [rootPc, qid, max, opens().join(), isG() ? 'g' : 'u'].join('|'); if (cache.has(key)) return cache.get(key);
     const flat = flatKey(rootPc, false), name = chordName(rootPc, qid, flat), out = [];
-    const cur = Store.s.lowG ? null : curated().get(rootPc + '|' + qid);
+    const cur = (Store.s.lowG && !isG()) ? null : curated().get(rootPc + '|' + qid);
     if (cur) out.push({ name, frets: cur.frets.slice(), fingers: cur.fingers.slice(), base: cur.base > 1 ? cur.base : undefined, curated: true });
     for (const f of search(rootPc, qid)) {
       if (out.length >= max) break;
@@ -4888,7 +5596,7 @@ const Music = (() => {
 
   /* ---- scales ---- */
   function scale(rootPc, id) {
-    const S = A().scales[id], flat = S.parent === 3 ? flatKey(rootPc, true) : flatKey(rootPc + S.parent, false);
+    const S = SC()[id], flat = S.parent === 3 ? flatKey(rootPc, true) : flatKey(rootPc + S.parent, false);
     const pcs = S.iv.map(i => pc(rootPc + i));
     return { id, label: S.label, pcs, set: new Set(pcs), notes: pcs.map(p => spell(p, flat)), degrees: S.iv.map(i => INTERVAL[i]), flat };
   }
@@ -4897,9 +5605,10 @@ const Music = (() => {
      token = [b|#] numeral [°|ø] [7|maj7]; UPPER case = major, lower case = minor. */
   const MAJOFF = { I: 0, II: 2, III: 4, IV: 5, V: 7, VI: 9, VII: 11 };
   function parseToken(tok, tonic, flat) {
-    const m = /^([b#]?)(VII|VI|IV|V|III|II|I|vii|vi|iv|v|iii|ii|i)(°|ø)?(maj7|7)?$/.exec(tok); if (!m) return null;
+    const m = /^([b#]?)(VII|VI|IV|V|III|II|I|vii|vi|iv|v|iii|ii|i)(°|ø)?(maj7|7|5)?$/.exec(tok); if (!m) return null;
     const upper = m[2] === m[2].toUpperCase(), off = MAJOFF[m[2].toUpperCase()] + (m[1] === 'b' ? -1 : m[1] === '#' ? 1 : 0);
     let q = upper ? 'maj' : 'm';
+    if (m[4] === '5') q = '5'; else
     if (m[3] === '°') q = m[4] === '7' ? 'dim7' : 'dim'; else if (m[3] === 'ø') q = 'm7b5';
     else if (m[4] === 'maj7') q = upper ? 'maj7' : 'm7'; else if (m[4] === '7') q = upper ? '7' : 'm7';
     const rootPc = pc(tonic + off);
@@ -4925,7 +5634,7 @@ const Music = (() => {
     const sp = x => plain(pc(x + steps), preferFlat);
     return sp(p.rootPc) + p.rest + (p.bassPc != null ? '/' + sp(p.bassPc) : '');
   }
-  return { SHARP, FLAT, KEYNAME, KEYLABEL, INTERVAL, pc, spell, plain, flatKey, parseChord, qualityId, chordName, tonesOf, voicings, shapeOf, scale, parseToken, diatonic, transposeChord, opens };
+  return { SHARP, FLAT, KEYNAME, KEYLABEL, INTERVAL, pc, spell, plain, flatKey, parseChord, qualityId, chordName, tonesOf, voicings, shapeOf, scale, parseToken, diatonic, transposeChord, opens, Q, SC, isG };
 })();
 
 /* =====================================================================
@@ -4936,48 +5645,93 @@ const Adult = (() => {
   const hear = c => Sound.unlock().then(() => Sound.strum(c));
   const timers = [];
   const stopAll = () => { timers.splice(0).forEach(t => { clearTimeout(t); clearInterval(t); }); };
-  const only4 = () => Content.inst().strings.length === 4;
+  const isG = () => Content.mode === 'guitar';
+  const R = n => (isG() ? 'g' : 'a') + n;                                  // route names: achords / gchords, asong / gsong ...
+  const HOME = () => isG() ? 'guitar' : 'adult';
+  const Q = () => Music.Q();
+  const ORDER = ['maj', 'm', '7', 'maj7', 'm7', '6', 'm6', 'sus2', 'sus4', 'dim', 'dim7', 'm7b5', 'aug', 'add9', '9', '5', '7sus4', 'maj9', 'm9', '69', '13', '7#9'];
+  const qOrder = Qm => ORDER.filter(id => Qm[id]).concat(Object.keys(Qm).filter(id => !ORDER.includes(id)));   // numeric keys would otherwise sort first
   const chip = (label, pressed, onclick, attrs) => h('button', Object.assign({ class: 'btn chipbtn', type: 'button', 'aria-pressed': String(!!pressed), onclick }, attrs || {}), label);
   const select = (label, options, value, onchange, id) => {
     const s = h('select', { class: 'asel', 'aria-label': label, id }, options.map(([v, t]) => h('option', { value: String(v) }, t)));
     s.value = String(value); s.addEventListener('change', () => onchange(s.value)); return s;
   };
-  const nav = (back) => Screen.actions(h('button', { class: 'btn', type: 'button', onclick: () => go('adult') }, '🎓 Menu'), back || null);
-  const guard = () => { if (only4()) return false; Screen.mount(h('div', { class: 'stack' }, h('h2', { class: 'stepline' }, 'The adult version is for ukulele'), h('p', { class: 'sub' }, 'A guitar block is loaded, so these screens are switched off.'))); nav(); return true; };
+  const nav = (back) => Screen.actions(h('button', { class: 'btn', type: 'button', onclick: () => go(HOME()) }, isG() ? '🎸 Menu' : '🎓 Menu'), back || null);
   const setPressed = (box, test) => [...box.children].forEach(b => b.setAttribute('aria-pressed', String(test(b))));
   const rootChips = (get, set) => { const box = h('div', { class: 'achips', role: 'group', 'aria-label': 'Key' }); Music.KEYLABEL.forEach((l, i) => box.append(chip(l, get() === i, () => { set(i); setPressed(box, b => +b.dataset.i === get()); }, { 'data-i': i, 'aria-label': 'Key of ' + l }))); return box; };
 
   /* ---------------- HOME ---------------- */
   function home() {
-    setTitle('Adult version'); Session.pause(); stopAll();
-    const tiles = [
+    const gt = isG(); setTitle(gt ? 'Guitar' : 'Adult version'); Session.pause(); stopAll();
+    const tiles = gt ? [
+      ['glearn', '🎓', 'Start here: tune and play', 'Tuning, holding the guitar, reading diagrams and your first chords.'],
+      ['gchords', '🎼', 'Chord finder', '22 chord types in all 12 keys, with open and barre shapes. Muted strings marked.'],
+      ['gchart', '📋', 'Open and barre chord chart', '33 common shapes on one page, and a barre-chord map for every key.'],
+      ['gscales', '🎹', 'Scales and positions', '14 scales on a 15-fret neck, with neck positions. Hear them.'],
+      ['gpatterns', '🥁', 'Strum and pick patterns', '9 strums and 3 fingerpicking patterns with a tempo you set.'],
+      ['gprog', '🔁', 'Progressions', '16 pop, rock, blues and jazz patterns in any key. Chords of every key.'],
+      ['gsongs', '🎵', 'Songs', 'Paste your own chord sheets, or play traditional songs. Transpose and print.']]
+      : [
       ['achords', '🎼', 'Chord finder', '15 chord types in all 12 keys, with the easiest shapes first.'],
       ['ascales', '🎹', 'Scales', '8 scales on the neck, with note names or intervals. Hear them.'],
       ['apatterns', '🥁', 'Strum and pick patterns', '6 strums and 3 fingerpicking patterns with a tempo you set.'],
       ['aprog', '🔁', 'Progressions', 'Pop, blues, jazz and minor patterns in any key. Chords of every key.'],
       ['asongs', '🎵', 'My songs', 'Paste your own chord sheets. Transpose, scroll and print. Three folk songs included.']];
     Screen.mount(h('div', { class: 'stack', style: { width: '100%', alignItems: 'stretch' } },
-      h('h2', { class: 'stepline' }, '🎓 Adult version'),
-      h('p', { class: 'sub' }, 'More chords, scales, patterns and songs for grown-up players.'),
+      h('h2', { class: 'stepline' }, gt ? '🎸 Guitar' : '🎓 Adult version'),
+      h('p', { class: 'sub' }, gt ? 'Standard tuning, six strings: E A D G B E. Chords, scales, patterns and songs for grown-up players.' : 'More chords, scales, patterns and songs for grown-up players.'),
       h('div', { class: 'levels', role: 'list' }, tiles.map(([r, ico, t, d]) => h('button', { class: 'level atile', type: 'button', role: 'listitem', 'data-go': r, onclick: () => go(r) },
         h('span', { class: 'lv-ico', 'aria-hidden': 'true' }, ico), h('span', { class: 'lv-title' }, t), h('span', { class: 'sub', style: { textAlign: 'left' } }, d)))),
-      h('p', { class: 'sub' }, 'Pop songs are under copyright, so their lyrics are not included. Paste your own chord sheets under My songs.')));
-    Screen.actions(h('button', { class: 'btn', type: 'button', id: 'kidsBtn', onclick: () => go('home') }, "🧒 Kids' version"));
+      h('p', { class: 'sub' }, 'Pop songs are under copyright, so their lyrics are not included. Paste your own chord sheets under ' + (gt ? 'Songs' : 'My songs') + '.')));
+    Screen.actions(gt ? h('button', { class: 'btn', type: 'button', id: 'ukeAdultBtn', onclick: () => go('adult') }, '🎓 Ukulele (adult)') : h('button', { class: 'btn', type: 'button', id: 'guitarBtn', onclick: () => go('guitar') }, '🎸 Guitar'),
+      h('button', { class: 'btn', type: 'button', id: 'kidsBtn', onclick: () => go('home') }, "🧒 Kids' version"));
+  }
+
+  /* ---------------- GUITAR: START HERE + CHORD CHART ---------------- */
+  function learn() {
+    setTitle('Start here'); Session.pause(); stopAll(); const L = A().learn, strs = Content.inst().strings;
+    const list = items => h('ul', { class: 'learnlist' }, items.map(t => h('li', null, t)));
+    const first = L.first.map(([name, why]) => { const v = Music.shapeOf(name);
+      return h('div', { class: 'ccard', 'data-chord': name }, h('h3', null, name), v ? Diagram.make(v) : null, h('p', { class: 'sub', style: { margin: 0 } }, why), v ? h('button', { class: 'btn', type: 'button', 'aria-label': 'Hear ' + name, onclick: () => hear(v) }, '🔊') : null); });
+    Screen.mount(h('div', { class: 'stack', style: { width: '100%', alignItems: 'stretch' } }, h('h2', { class: 'stepline' }, '🎓 Start here'),
+      h('h2', { class: 'gtitle' }, '1. Tune up'), h('p', { class: 'sub', style: { textAlign: 'left' } }, 'Standard tuning from the thickest string to the thinnest: E A D G B E ("Eddie Ate Dynamite, Good Bye Eddie"). Tap a string to hear its note, then turn the tuning peg until your string matches. A clip-on tuner or a tuner app is the easiest way to be exact.'),
+      h('div', { class: 'achips', role: 'group', 'aria-label': 'Open strings' }, strs.map((st, i) => h('button', { class: 'btn chipbtn tunebtn', type: 'button', 'data-string': 6 - i, 'aria-label': `String ${6 - i}, ${st.name}. Hear it.`, onclick: () => Sound.unlock().then(() => Sound.tone(Theory.midiToFreq(st.midi), 1.8)) }, h('small', null, String(6 - i)), ' ', st.name))),
+      h('p', { class: 'sub', style: { textAlign: 'left' } }, 'String numbers count from the thin string: 1 is the high E, 6 is the low E.'),
+      h('h2', { class: 'gtitle' }, '2. Hold the guitar'), list(L.holding),
+      h('h2', { class: 'gtitle' }, '3. Read chord diagrams'), list(L.reading),
+      h('h2', { class: 'gtitle' }, '4. Your first chords, in a good order'), h('div', { class: 'chordgrid mini' }, first),
+      h('h2', { class: 'gtitle' }, '5. Practice plan'), list(L.practice)));
+    nav(h('button', { class: 'btn primary', type: 'button', onclick: () => go('gsongs') }, '🎵 Songs'));
+  }
+  function gchart() {
+    setTitle('Chord chart'); Session.pause(); stopAll();
+    const groups = [['Beginner open chords', ['Em', 'Am', 'E', 'A', 'D', 'C', 'G', 'Dm']], ['Seventh chords', ['E7', 'A7', 'D7', 'G7', 'C7', 'B7', 'Cmaj7', 'Amaj7', 'Dmaj7', 'Fmaj7', 'Am7', 'Em7', 'Dm7', 'Bm7']], ['Suspended and add9', ['Asus2', 'Asus4', 'Dsus2', 'Dsus4', 'Esus4', 'Cadd9']], ['Barre chords', ['F', 'Bm', 'B', 'F#m', 'Bb']]];
+    const card = n => { const v = Music.shapeOf(n); return h('div', { class: 'ccard', 'data-chord': n }, h('h3', null, n), v ? Diagram.make(v) : null, v ? h('button', { class: 'btn', type: 'button', 'aria-label': 'Hear ' + n, onclick: () => hear(v) }, '🔊') : null); };
+    const eShape = Music.shapeOf('F'), aShape = Music.shapeOf('Bb');
+    const rows = Array.from({ length: 12 }, (_, r) => { const flat = Music.flatKey(r, false), ef = Music.pc(r - 4), af = Music.pc(r - 9);
+      return h('tr', null, h('th', { scope: 'row' }, Music.plain(r, flat)), h('td', null, ef === 0 ? 'open (E)' : 'fret ' + ef), h('td', null, af === 0 ? 'open (A)' : 'fret ' + af)); });
+    Screen.mount(h('div', { class: 'stack', style: { width: '100%', alignItems: 'stretch' } }, h('h2', { class: 'stepline' }, '📋 Open and barre chord chart'),
+      ...groups.flatMap(([t, names]) => [h('h2', { class: 'gtitle' }, t), h('div', { class: 'chordgrid mini' }, names.map(card))]),
+      h('h2', { class: 'gtitle' }, 'Movable barre chords: any major or minor chord'),
+      h('p', { class: 'sub', style: { textAlign: 'left' } }, 'Slide the whole shape up the neck. Find your chord name in the table, then barre at that fret. For a minor chord use the minor version of the same shape (Fm, Bbm).'),
+      h('div', { class: 'row' }, h('div', { class: 'ccard', style: { width: '170px' } }, h('h3', null, 'E shape (like F)'), eShape ? Diagram.make(eShape) : null), h('div', { class: 'ccard', style: { width: '170px' } }, h('h3', null, 'A shape (like Bb)'), aShape ? Diagram.make(aShape) : null)),
+      h('table', { class: 'barretable' }, h('caption', null, 'Barre fret for each major chord'), h('thead', null, h('tr', null, h('th', { scope: 'col' }, 'Chord'), h('th', { scope: 'col' }, 'E shape'), h('th', { scope: 'col' }, 'A shape'))), h('tbody', null, rows))));
+    nav(h('button', { class: 'btn', type: 'button', onclick: () => window.print() }, '🖨️ Print'));
   }
 
   /* ---------------- CHORD FINDER ---------------- */
   function chords() {
-    setTitle('Chord finder'); Session.pause(); stopAll(); if (guard()) return;
-    let root = 0, q = 'maj'; const Q = A().qualities;
+    setTitle('Chord finder'); Session.pause(); stopAll();
+    let root = 0, q = 'maj'; const Q = Music.Q(), NS = isG() ? 4 : 3;
     const out = h('div', { class: 'stack', style: { alignItems: 'stretch', width: '100%' } });
     const qbox = h('div', { class: 'achips', role: 'group', 'aria-label': 'Chord type' });
-    Object.keys(Q).forEach(id => qbox.append(chip(Q[id].sym || 'maj', q === id, () => { q = id; setPressed(qbox, b => b.dataset.q === q); draw(); }, { 'data-q': id, 'aria-label': Q[id].label })));
+    qOrder(Q).forEach(id => qbox.append(chip(Q[id].sym || 'maj', q === id, () => { q = id; setPressed(qbox, b => b.dataset.q === q); draw(); }, { 'data-q': id, 'aria-label': Q[id].label })));
     const rbox = rootChips(() => root, v => { root = v; draw(); });
     function draw() {
       const flat = Music.flatKey(root, false), name = Music.chordName(root, q, flat), tones = Q[q].iv.map(i => Music.spell(root + i, flat));
-      const vs = Music.voicings(root, q, 3);
-      const card = (v, i) => h('div', { class: 'ccard', 'data-shape': i + 1 }, h('h3', null, i === 0 ? name : name + ' · shape ' + (i + 1)), Diagram.make(v),
-        h('p', { class: 'sub', style: { margin: 0 } }, i === 0 ? 'Easiest' : i === 1 ? 'Alternative' : 'Another'),
+      const vs = Music.voicings(root, q, NS);
+      const card = (v, i) => h('div', { class: 'ccard', 'data-shape': i + 1 }, h('h3', null, i === 0 ? name : name + ' (' + (i + 1) + ')'), Diagram.make(v),
+        h('p', { class: 'sub', style: { margin: 0 } }, i === 0 ? (isG() && v.curated ? 'Open shape' : 'Easiest') : i === 1 ? 'Alternative' : 'Another'),
         h('button', { class: 'btn', type: 'button', 'aria-label': `Hear ${name} shape ${i + 1}`, onclick: () => hear(v) }, '🔊 Hear'));
       const all = h('div', { class: 'chartgrid' }, Array.from({ length: 12 }, (_, r) => { const v = Music.voicings(r, q, 1)[0], nm = v ? v.name : '';
         return h('button', { class: 'chartcell', type: 'button', 'data-root': r, 'aria-label': `${nm}. Tap to hear it.`, onclick: () => hear(v) }, h('span', { class: 'cn' }, h('b', null, nm)), Diagram.make(v)); }));
@@ -4988,55 +5742,64 @@ const Adult = (() => {
         h('h2', { class: 'gtitle' }, `${Q[q].label} in all 12 keys`), all);
     }
     Screen.mount(h('div', { class: 'stack', style: { width: '100%', alignItems: 'stretch' } }, h('h2', { class: 'stepline' }, '🎼 Chord finder'), h('p', { class: 'sub' }, 'Pick a key, then a chord type. Numbers on the dots are fingers.'), rbox, qbox, out));
-    draw(); nav(h('button', { class: 'btn', type: 'button', onclick: () => go('chart') }, '📋 Kids chart'));
+    draw(); nav(isG() ? h('button', { class: 'btn', type: 'button', onclick: () => go('gchart') }, '📋 Open chord chart') : h('button', { class: 'btn', type: 'button', onclick: () => go('chart') }, '📋 Kids chart'));
   }
 
   /* ---------------- SCALES ---------------- */
-  function fretboard(sc, rootPc, mode, left) {
-    const W = 1000, H = 280, nut = 78, fw = (W - nut - 16) / 12, ys = [52, 104, 156, 208], op = Music.opens();
+  function fretboard(sc, rootPc, mode, left, win) {
+    const inst = Content.inst(), n = inst.strings.length, NF = inst.scaleFrets || 12, op = Music.opens();
+    const W = 1000, nut = 78, fw = (W - nut - 16) / NF, gap = n > 4 ? 46 : 52, ys = Array.from({ length: n }, (_, i) => 52 + i * gap), H = ys[n - 1] + 72;
     const X = x => left ? W - x : x, fx = f => f === 0 ? nut - 38 : nut + (f - 0.5) * fw, wire = f => nut + f * fw;
-    let s = `<rect x="${Math.min(X(nut), X(wire(12)))}" y="${ys[0] - 26}" width="${wire(12) - nut}" height="${ys[3] - ys[0] + 52}" fill="#FFF3D6"/>`;
-    for (let f = 0; f <= 12; f++) s += `<line x1="${X(wire(f))}" y1="${ys[0] - 26}" x2="${X(wire(f))}" y2="${ys[3] + 26}" stroke="#1D2140" stroke-width="${f === 0 ? 9 : 2.5}"/>`;
-    ys.forEach(y => { s += `<line x1="${X(nut)}" y1="${y}" x2="${X(wire(12))}" y2="${y}" stroke="#4A4F78" stroke-width="3"/>`; });
-    [3, 5, 7, 10].forEach(f => { s += `<circle cx="${X(fx(f))}" cy="${H - 34}" r="7" fill="#9AA3C7"/>`; });
+    let s = `<rect x="${Math.min(X(nut), X(wire(NF)))}" y="${ys[0] - 26}" width="${wire(NF) - nut}" height="${ys[n - 1] - ys[0] + 52}" fill="#FFF3D6"/>`;
+    if (win) s += `<rect class="win" x="${Math.min(X(wire(win[0] - 1 < 0 ? 0 : win[0] - 1)), X(wire(win[1])))}" y="${ys[0] - 26}" width="${wire(win[1]) - wire(Math.max(win[0] - 1, 0))}" height="${ys[n - 1] - ys[0] + 52}" fill="#BFD7FF" opacity="0.7"/>`;
+    for (let f = 0; f <= NF; f++) s += `<line x1="${X(wire(f))}" y1="${ys[0] - 26}" x2="${X(wire(f))}" y2="${ys[n - 1] + 26}" stroke="#1D2140" stroke-width="${f === 0 ? 9 : 2.5}"/>`;
+    ys.forEach(y => { s += `<line x1="${X(nut)}" y1="${y}" x2="${X(wire(NF))}" y2="${y}" stroke="#4A4F78" stroke-width="3"/>`; });
+    (inst.inlays || [3, 5, 7, 10]).forEach(f => { s += `<circle cx="${X(fx(f))}" cy="${H - 34}" r="7" fill="#9AA3C7"/>`; });
     s += `<circle cx="${X(fx(12) - 14)}" cy="${H - 34}" r="7" fill="#9AA3C7"/><circle cx="${X(fx(12) + 14)}" cy="${H - 34}" r="7" fill="#9AA3C7"/>`;
-    for (let f = 1; f <= 12; f++) s += `<text x="${X(fx(f))}" y="${H - 8}" text-anchor="middle" font-size="19" font-weight="700" fill="#4A4F78" font-family="inherit">${f}</text>`;
+    for (let f = 1; f <= NF; f++) s += `<text x="${X(fx(f))}" y="${H - 8}" text-anchor="middle" font-size="19" font-weight="700" fill="#4A4F78" font-family="inherit">${f}</text>`;
     const label = p => mode === 'names' ? Music.spell(p, sc.flat) : Music.INTERVAL[Music.pc(p - rootPc)];
-    ys.forEach((y, r) => {       // top row = A string (as in tab), bottom = G
-      const si = 3 - r, sn = Content.inst().strings[si].name;
+    const rr = n > 4 ? 18 : 20;
+    ys.forEach((y, r) => {       // top row = the highest string (as in tab)
+      const si = n - 1 - r, sn = inst.strings[si].name;
       s += `<text x="${left ? W - 6 : 6}" y="${y + 6}" text-anchor="${left ? 'end' : 'start'}" font-size="20" font-weight="800" fill="#1D2140" font-family="inherit">${sn}</text>`;
-      for (let f = 0; f <= 12; f++) {
+      for (let f = 0; f <= NF; f++) {
         const p = Music.pc(op[si] + f); if (!sc.set.has(p)) continue;
-        const cx = X(fx(f)), isRoot = p === rootPc, t = label(p);
-        s += isRoot ? `<rect class="nd root" x="${cx - 21}" y="${y - 21}" width="42" height="42" rx="8" fill="#1D2140"/><text x="${cx}" y="${y + 7}" text-anchor="middle" font-size="${t.length > 2 ? 17 : 21}" font-weight="900" fill="#fff" font-family="inherit">${t}</text>`
-          : `<circle class="nd" cx="${cx}" cy="${y}" r="20" fill="#FFD966" stroke="#1D2140" stroke-width="3"/><text x="${cx}" y="${y + 7}" text-anchor="middle" font-size="${t.length > 2 ? 17 : 21}" font-weight="800" fill="#1D2140" font-family="inherit">${t}</text>`;
+        const cx = X(fx(f)), isRoot = p === rootPc, t = label(p), fade = win && (f < win[0] || f > win[1]) ? ' opacity="0.22"' : '';
+        s += isRoot ? `<g${fade}><rect class="nd root" x="${cx - rr - 1}" y="${y - rr - 1}" width="${2 * rr + 2}" height="${2 * rr + 2}" rx="8" fill="#1D2140"/><text x="${cx}" y="${y + 7}" text-anchor="middle" font-size="${t.length > 2 ? 16 : 20}" font-weight="900" fill="#fff" font-family="inherit">${t}</text></g>`
+          : `<g${fade}><circle class="nd" cx="${cx}" cy="${y}" r="${rr}" fill="#FFD966" stroke="#1D2140" stroke-width="3"/><text x="${cx}" y="${y + 7}" text-anchor="middle" font-size="${t.length > 2 ? 16 : 20}" font-weight="800" fill="#1D2140" font-family="inherit">${t}</text></g>`;
       }
     });
-    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Ukulele neck, frets 0 to 12, showing the ${Music.spell(rootPc, sc.flat)} ${sc.label} scale: ${sc.notes.join(', ')}. The key note is a dark square.">${s}</svg>`;
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${inst.name} neck, frets 0 to ${NF}, showing the ${Music.spell(rootPc, sc.flat)} ${sc.label} scale: ${sc.notes.join(', ')}. The key note is a dark square.${win ? ' Highlighted position: frets ' + win[0] + ' to ' + win[1] + '.' : ''}">${s}</svg>`;
   }
   function scales() {
-    setTitle('Scales'); Session.pause(); stopAll(); if (guard()) return;
-    let root = 0, sid = 'major', mode = 'names';
-    const S = A().scales, out = h('div', { class: 'stack', style: { alignItems: 'stretch', width: '100%' } });
+    setTitle('Scales'); Session.pause(); stopAll();
+    let root = 0, sid = 'major', mode = 'names', pos = 0;
+    const S = Music.SC(), out = h('div', { class: 'stack', style: { alignItems: 'stretch', width: '100%' } });
     const sbox = h('div', { class: 'achips', role: 'group', 'aria-label': 'Scale' });
-    Object.keys(S).forEach(id => sbox.append(chip(S[id].label, sid === id, () => { sid = id; setPressed(sbox, b => b.dataset.s === sid); draw(); }, { 'data-s': id })));
-    const rbox = rootChips(() => root, v => { root = v; draw(); });
+    Object.keys(S).forEach(id => sbox.append(chip(S[id].label, sid === id, () => { sid = id; pos = 0; setPressed(sbox, b => b.dataset.s === sid); draw(); }, { 'data-s': id })));
+    const rbox = rootChips(() => root, v => { root = v; pos = 0; draw(); });
     const mbox = h('div', { class: 'achips', role: 'group', 'aria-label': 'Labels' });
     [['names', 'Note names'], ['degrees', 'Intervals']].forEach(([m, t]) => mbox.append(chip(t, mode === m, () => { mode = m; setPressed(mbox, b => b.dataset.m === mode); draw(); }, { 'data-m': m })));
     function play(sc) {
       stopAll(); const base = 60 + root, seq = [...S[sid].iv.map(i => base + i), base + 12]; const down = seq.slice(0, -1).reverse(), all = [...seq, ...down];
       Sound.unlock().then(() => all.forEach((m, k) => timers.push(setTimeout(() => Sound.tone(Theory.midiToFreq(m), 0.5), k * 420 / SPEED))));
     }
+    /* position k = the fret window that starts at the k-th scale note on the lowest string (5 frets, 4 for 5- and 6-note scales) */
+    const windows = sc => { const op0 = Music.opens()[0], span = sc.pcs.length >= 7 ? 4 : 3; const NF = Content.inst().scaleFrets || 12; return sc.pcs.map(p => { const f = Music.pc(p - op0); return [f, Math.min(f + span, NF)]; }); };
     function draw() {
-      const sc = Music.scale(root, sid), left = !!Store.s.left, minor = S[sid].parent === 3 && sid === 'minor';
+      const sc = Music.scale(root, sid), left = !!Store.s.left, minor = S[sid].parent === 3 && sid === 'minor', wins = windows(sc);
+      const win = pos > 0 ? wins[pos - 1] : null;
+      const pbox = h('div', { class: 'achips', role: 'group', 'aria-label': 'Neck position' }, chip('Whole neck', pos === 0, () => { pos = 0; draw(); }, { 'data-pos': 0 }),
+        ...wins.map((w, k) => chip('Position ' + (k + 1), pos === k + 1, () => { pos = k + 1; draw(); }, { 'data-pos': k + 1, 'aria-label': `Position ${k + 1}, frets ${w[0]} to ${w[1]}` })));
       const chordsRow = (sid === 'major' || sid === 'minor') ? ['triads', 'sevenths'].map(kind => h('div', { class: 'achips', 'aria-label': 'Chords in this scale: ' + kind },
         h('b', { class: 'sub' }, kind === 'triads' ? 'Triads' : 'Sevenths'), Music.diatonic(root, minor, kind === 'sevenths').map(c => h('button', { class: 'btn chipbtn', type: 'button', 'data-chord': c.name, 'aria-label': `${c.numeral}: ${c.name}. Hear it.`, onclick: () => hear(Music.voicings(c.rootPc, c.qid, 1)[0]) }, h('small', null, c.numeral), ' ', c.name)))) : null;
       out.replaceChildren(
         h('h2', { class: 'gtitle' }, `${Music.spell(root, sc.flat)} ${sc.label}`), h('p', { class: 'sub', style: { textAlign: 'left' } }, S[sid].blurb),
         h('p', { class: 'notes' }, h('b', null, 'Notes: '), sc.notes.join('  '), h('br'), h('b', null, 'Intervals: '), sc.degrees.join('  ')),
         h('div', { class: 'row', style: { justifyContent: 'flex-start' } }, h('button', { class: 'btn primary', type: 'button', id: 'playScale', onclick: () => play(sc) }, '▶ Play scale up and down'), mbox),
-        h('div', { class: 'fretwrap', html: fretboard(sc, root, mode, left) }),
-        h('p', { class: 'sub', style: { textAlign: 'left' } }, 'Dark square = the key note. Open strings are on the left of the nut (right if left-handed).'),
+        pbox,
+        h('div', { class: 'fretwrap', html: fretboard(sc, root, mode, left, win) }),
+        h('p', { class: 'sub', style: { textAlign: 'left' } }, 'Dark square = the key note. Open strings are on the left of the nut (right if left-handed).' + (win ? ' The blue band is the position: play the notes inside it.' : '')),
         ...(chordsRow || []));
     }
     Screen.mount(h('div', { class: 'stack', style: { width: '100%', alignItems: 'stretch' } }, h('h2', { class: 'stepline' }, '🎹 Scales'), rbox, sbox, out)); draw(); nav();
@@ -5044,34 +5807,38 @@ const Adult = (() => {
 
   /* ---------------- PATTERNS (strumming + fingerpicking) ---------------- */
   function patterns() {
-    setTitle('Patterns'); Session.pause(); stopAll(); if (guard()) return;
+    setTitle('Patterns'); Session.pause(); stopAll();
     let root = 0, q = 'maj', kind = 'strum', pid = 'island', bpm = 80, running = false, tickTimer = null, slotNow = -1;
-    const P = A().strums, K = A().picks, Q = A().qualities, GL = ['G', 'C', 'E', 'A'];
+    const P = isG() ? [...A().strums, ...A().gStrums] : A().strums, K = isG() ? A().gPicks : A().picks, Q = Music.Q(), GL = ['G', 'C', 'E', 'A'];
     const board = h('div', { class: 'stack', style: { alignItems: 'stretch', width: '100%' } }), shape = h('div', { class: 'stack', style: { width: '100%' } });
     const cur = () => (kind === 'strum' ? P : K).find(x => x.id === pid) || (kind === 'strum' ? P : K)[0];
     const chord = () => Music.voicings(root, q, 1)[0];
     const stop = () => { running = false; clearTimeout(tickTimer); slotNow = -1; const b = $('#startStop'); if (b) b.textContent = '▶ Start'; document.querySelectorAll('.pcell.on').forEach(e => e.classList.remove('on')); };
     Screen.onLeave(stop);
     function labels(n) { return n === 6 ? ['1', '&', '2', '&', '3', '&'] : ['1', '&', '2', '&', '3', '&', '4', '&']; }
-    const sym = s => s === 'D' ? '↓' : s === 'U' ? '↑' : s === 'x' ? '✕' : '·';
-    const symName = s => s === 'D' ? 'down' : s === 'U' ? 'up' : s === 'x' ? 'muted chop' : 'rest';
-    const cellText = s => Array.isArray(s) ? s.map(i => GL[i - 1]).join('') : (typeof s === 'number' ? GL[s - 1] : sym(s));
-    const cellName = s => Array.isArray(s) ? 'strings ' + s.map(i => GL[i - 1]).join(' ') : (typeof s === 'number' ? 'string ' + GL[s - 1] : symName(s));
+    const sym = s => s === 'D' ? '↓' : s === 'U' ? '↑' : s === 'x' ? '✕' : s === 'R' || s === '5' ? s : '·';
+    const symName = s => s === 'D' ? 'down' : s === 'U' ? 'up' : s === 'x' ? 'muted chop' : s === 'R' ? 'root bass note' : s === '5' ? 'alternate bass note' : 'rest';
+    const pn = i => isG() ? String(i) : GL[i - 1];
+    const cellText = s => Array.isArray(s) ? s.map(pn).join('') : (typeof s === 'number' ? pn(s) : sym(s));
+    const cellName = s => Array.isArray(s) ? 'strings ' + s.map(pn).join(' ') : (typeof s === 'number' ? 'string ' + pn(s) : symName(s));
     function drawBoard() {
       const p = cur(), steps = p.steps, n = kind === 'strum' ? p.slots : 8, lab = labels(n);
       board.replaceChildren(
-        h('p', { class: 'sub', style: { textAlign: 'left' } }, p.note + (kind === 'strum' ? '  ↓ down, ↑ up, ✕ muted chop, · rest.' : '  Letters are the strings: G C E A.')),
+        h('p', { class: 'sub', style: { textAlign: 'left' } }, p.note + (kind === 'strum' ? '  ↓ down, ↑ up, ✕ muted chop, · rest' + (isG() ? ', R root bass, 5 alternate bass.' : '.') : (isG() ? '' : '  Letters are the strings: G C E A.'))),
         h('div', { class: 'pgrid', role: 'list', 'aria-label': p.title, style: { gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` } },
           steps.map((s, i) => h('div', { class: 'pcell', role: 'listitem', 'data-i': i, 'aria-label': `${lab[i]}: ${cellName(s)}` }, h('small', null, lab[i]), h('b', null, cellText(s))))));
     }
     function drawShape() {
       const c = chord(); shape.replaceChildren(h('div', { class: 'row' }, h('div', { class: 'ccard', style: { width: '150px', padding: '8px' } }, h('h3', null, c.name), Diagram.make(c))));
     }
+    const strIdx = (c, si) => {                              // guitar: 1 = lowest string that sounds, -1 = highest; uke: absolute string number
+      if (!isG()) return si - 1; const snd = c.frets.map((f, i) => f >= 0 ? i : -1).filter(i => i >= 0); return si > 0 ? snd[Math.min(si, snd.length) - 1] : snd[Math.max(snd.length + si, 0)];
+    };
     function slot(i) {
       const p = cur(), s = p.steps[i], c = chord();
       document.querySelectorAll('.pcell').forEach((e, k) => e.classList.toggle('on', k === i));
-      if (kind === 'strum') { if (s === 'D' || s === 'U') Sound.strum(c, s, 1); else if (s === 'x') Sound.click(false); }
-      else if (s != null) [].concat(s).forEach((si, k) => setTimeout(() => Sound.pick(c, si - 1), k * 18));
+      if (kind === 'strum') { if (s === 'D' || s === 'U') Sound.strum(c, s, 1); else if (s === 'x') Sound.click(false); else if (s === 'R') Sound.pick(c, strIdx(c, 1)); else if (s === '5') Sound.pick(c, strIdx(c, 2)); }
+      else if (s != null) [].concat(s).forEach((si, k) => setTimeout(() => Sound.pick(c, strIdx(c, si)), k * 18));
     }
     function run() {
       stop(); running = true; $('#startStop').textContent = '■ Stop';
@@ -5085,7 +5852,7 @@ const Adult = (() => {
     const pbox = h('div', { class: 'achips', role: 'group', 'aria-label': 'Pattern' });
     function drawChips() { pbox.replaceChildren(...(kind === 'strum' ? P : K).map(p => chip(p.title, pid === p.id, () => { stop(); pid = p.id; if (kind === 'strum') bpm = p.bpm || bpm; $('#tempo').value = bpm; $('#tempoOut').textContent = bpm + ' bpm'; drawChips(); drawBoard(); }, { 'data-p': p.id }))); }
     const rootSel = select('Chord root', Music.KEYNAME.map((n, i) => [i, n]), 0, v => { root = +v; drawShape(); }, 'pRoot');
-    const qSel = select('Chord type', Object.keys(Q).map(id => [id, Q[id].label]), 'maj', v => { q = v; drawShape(); }, 'pQual');
+    const qSel = select('Chord type', qOrder(Q).map(id => [id, Q[id].label]), 'maj', v => { q = v; drawShape(); }, 'pQual');
     const tempo = h('input', { type: 'range', min: 40, max: 140, value: bpm, id: 'tempo', 'aria-label': 'Tempo in beats per minute', oninput: e => { bpm = +e.target.value; $('#tempoOut').textContent = bpm + ' bpm'; if (running) run(); } });
     Screen.mount(h('div', { class: 'stack', style: { width: '100%', alignItems: 'stretch' } }, h('h2', { class: 'stepline' }, '🥁 Patterns'),
       kbox, pbox, h('div', { class: 'row', style: { justifyContent: 'flex-start' } }, h('label', { class: 'sub' }, 'Chord '), rootSel, qSel, h('label', { class: 'sub' }, ' Tempo '), tempo, h('span', { id: 'tempoOut', class: 'sub' }, bpm + ' bpm'),
@@ -5095,8 +5862,8 @@ const Adult = (() => {
 
   /* ---------------- PROGRESSIONS ---------------- */
   function prog() {
-    setTitle('Progressions'); Session.pause(); stopAll(); if (guard()) return;
-    let key = 0, id = 'pop4', sev = false; const PR = A().progressions;
+    setTitle('Progressions'); Session.pause(); stopAll();
+    let key = 0, id = 'pop4', sev = false; const PR = isG() ? [...A().progressions, ...A().gProgressions] : A().progressions;
     const out = h('div', { class: 'stack', style: { alignItems: 'stretch', width: '100%' } }), dia = h('div', { class: 'stack', style: { alignItems: 'stretch', width: '100%' } });
     const rbox = rootChips(() => key, v => { key = v; draw(); });
     const pbox = h('div', { class: 'achips', role: 'group', 'aria-label': 'Progression' });
@@ -5118,7 +5885,7 @@ const Adult = (() => {
         h('div', { class: 'pbars' }, d.map(c => h('button', { class: 'pbar', type: 'button', 'data-chord': c.name, 'aria-label': `${c.numeral}: ${c.name}. Tap to hear it.`, onclick: () => hear(Music.voicings(c.rootPc, c.qid, 1)[0]) }, h('small', null, c.numeral), h('b', null, c.name)))));
     }
     Screen.mount(h('div', { class: 'stack', style: { width: '100%', alignItems: 'stretch' } }, h('h2', { class: 'stepline' }, '🔁 Progressions'), h('p', { class: 'sub' }, 'Pick a key and a pattern. Titles are only examples of where a pattern is used.'), rbox, pbox, out, dia)); draw();
-    nav(h('button', { class: 'btn', type: 'button', onclick: () => go('family') }, '🔺 Kids I-IV-V'));
+    nav(isG() ? null : h('button', { class: 'btn', type: 'button', onclick: () => go('family') }, '🔺 Kids I-IV-V'));
   }
 
   /* ---------------- MY SONGS ---------------- */
@@ -5141,13 +5908,13 @@ const Adult = (() => {
   const findSong = id => { const u = userById(id); if (u) return { ...u, sample: false }; const s = sampleById(id); return s ? { ...s, sample: true } : null; };
   function songs() {
     setTitle('My songs'); Session.pause(); stopAll();
-    const row = (s, sample) => h('button', { class: 'level songcard', type: 'button', role: 'listitem', 'data-song': s.id, onclick: () => go('asong/' + s.id) }, h('span', { class: 'lv-ico', 'aria-hidden': 'true' }, sample ? '📖' : '📝'), h('span', { class: 'lv-title' }, s.title), h('span', { class: 'sub', style: { textAlign: 'left' } }, sample ? 'Sample (traditional)' : 'Yours'));
+    const row = (s, sample) => h('button', { class: 'level songcard', type: 'button', role: 'listitem', 'data-song': s.id, onclick: () => go(R('song') + '/' + s.id) }, h('span', { class: 'lv-ico', 'aria-hidden': 'true' }, sample ? '📖' : '📝'), h('span', { class: 'lv-title' }, s.title), h('span', { class: 'sub', style: { textAlign: 'left' } }, sample ? 'Sample (traditional)' : 'Yours'));
     const mine = Store.state.songs;
     Screen.mount(h('div', { class: 'stack', style: { width: '100%', alignItems: 'stretch' } }, h('h2', { class: 'stepline' }, '🎵 My songs'),
       h('p', { class: 'sub' }, 'Your sheets stay in this browser. Nothing is sent anywhere.'),
       h('h2', { class: 'gtitle' }, 'Yours (' + mine.length + ')'), mine.length ? h('div', { class: 'levels', role: 'list' }, mine.map(s => row(s, false))) : h('p', { class: 'sub', style: { textAlign: 'left' } }, 'Nothing yet. Tap "New song" to paste a chord sheet.'),
-      h('h2', { class: 'gtitle' }, 'Samples'), h('div', { class: 'levels', role: 'list' }, A().samples.map(s => row(s, true)))));
-    Screen.actions(h('button', { class: 'btn', type: 'button', onclick: () => go('adult') }, '🎓 Menu'), h('button', { class: 'btn primary', type: 'button', id: 'newSong', onclick: () => go('asongedit/new') }, '＋ New song'));
+      h('h2', { class: 'gtitle' }, 'Samples'), h('div', { class: 'levels', role: 'list' }, A().samples.filter(s => !s.only || (s.only === 'guitar' && isG())).map(s => row(s, true)))));
+    Screen.actions(h('button', { class: 'btn', type: 'button', onclick: () => go(HOME()) }, isG() ? '🎸 Menu' : '🎓 Menu'), h('button', { class: 'btn primary', type: 'button', id: 'newSong', onclick: () => go(R('songedit') + '/new') }, '＋ New song'));
   }
   function edit(id) {
     const ex = id !== 'new' ? userById(id) : null; setTitle(ex ? 'Edit song' : 'New song'); Session.pause();
@@ -5162,20 +5929,24 @@ const Adult = (() => {
       const list = Store.state.songs;
       if (ex) { ex.title = t; ex.text = x; ex.t = Date.now(); }
       else { if (list.length >= 50) { msg.textContent = 'You have 50 songs, the limit. Delete one first.'; return; } const nid = 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); list.push({ id: nid, title: t, text: x, t: Date.now() }); id = nid; }
-      Store.save(); go('asong/' + (ex ? ex.id : id));
+      Store.save(); go(R('song') + '/' + (ex ? ex.id : id));
     };
     Screen.mount(h('div', { class: 'stack', style: { width: '100%', alignItems: 'stretch' } }, h('h2', { class: 'stepline' }, ex ? '✏️ Edit song' : '📝 New song'),
       h('label', { class: 'sub', for: 'songTitle', style: { textAlign: 'left' } }, 'Title'), title, h('label', { class: 'sub', for: 'songText', style: { textAlign: 'left' } }, 'Chord sheet'), body,
       h('p', { class: 'sub', style: { textAlign: 'left' } }, 'Put each chord in [brackets] just before the syllable: A-[C]maz-ing [F]grace. Use {comment: Verse 1} for headings. Only paste songs you may use.'), msg));
-    Screen.actions(h('button', { class: 'btn', type: 'button', onclick: () => go(ex ? 'asong/' + ex.id : 'asongs') }, 'Cancel'), h('button', { class: 'btn primary', type: 'button', id: 'saveSong', onclick: save }, '💾 Save'));
+    Screen.actions(h('button', { class: 'btn', type: 'button', onclick: () => go(ex ? R('song') + '/' + ex.id : R('songs')) }, 'Cancel'), h('button', { class: 'btn primary', type: 'button', id: 'saveSong', onclick: save }, '💾 Save'));
   }
   function song(id) {
-    const sg = findSong(id); if (!sg) return go('asongs');
+    const sg = findSong(id); if (!sg) return go(R('songs'));
     setTitle(sg.title); Session.pause(); stopAll();
     let steps = 0, size = 22, scrolling = false;
     const sheet = h('div', { class: 'sheetsong', id: 'sheetsong' }), shapes = h('div', { class: 'chordgrid mini' }), tlabel = h('span', { class: 'sub', id: 'tLabel' }, 'Original key');
     const rows = parseSheet(sg.text), origFlat = /\[[A-G]b/.test(sg.text);
-    const pf = () => steps === 0 ? origFlat : steps < 0 ? true : false;
+    const firstCh = (() => { for (const r of rows) if (r.type === 'line') for (const sgm of r.segs) if (sgm.chord) return sgm.chord; return null; })();
+    const pf = () => {                                       // spell the transposed chords the way the new key is normally written (Bb, not A#, in the key of Cm)
+      if (steps === 0) return origFlat; const p = firstCh && Music.parseChord(firstCh); if (!p) return steps < 0;
+      return Music.flatKey(p.rootPc + steps, /^m(?!aj)/.test(p.rest));
+    };
     function draw() {
       sheet.style.fontSize = size + 'px'; const names = new Map();
       sheet.replaceChildren(...rows.map(r => {
@@ -5193,18 +5964,18 @@ const Adult = (() => {
     const scrollBtn = h('button', { class: 'btn', type: 'button', id: 'autoScroll', 'aria-pressed': 'false', onclick: () => {
       scrolling = !scrolling; scrollBtn.setAttribute('aria-pressed', String(scrolling)); scrollBtn.textContent = scrolling ? '⏸ Stop scroll' : '⬇ Auto-scroll';
       if (scrolling) { const iv = setInterval(() => { Screen.el.scrollTop += +sp.value * 0.6; }, 40); timers.push(iv); } else stopAll(); } }, '⬇ Auto-scroll');
-    const del = h('button', { class: 'btn', type: 'button', id: 'delSong', onclick: e => { if (e.currentTarget.dataset.sure) { Store.state.songs.splice(Store.state.songs.findIndex(s => s.id === sg.id), 1); Store.save(); go('asongs'); } else { e.currentTarget.dataset.sure = '1'; e.currentTarget.textContent = 'Tap again to delete'; } } }, '🗑 Delete');
+    const del = h('button', { class: 'btn', type: 'button', id: 'delSong', onclick: e => { if (e.currentTarget.dataset.sure) { Store.state.songs.splice(Store.state.songs.findIndex(s => s.id === sg.id), 1); Store.save(); go(R('songs')); } else { e.currentTarget.dataset.sure = '1'; e.currentTarget.textContent = 'Tap again to delete'; } } }, '🗑 Delete');
     const ctl = h('div', { class: 'row noprint', style: { justifyContent: 'flex-start' } },
       h('button', { class: 'btn', type: 'button', id: 'tDown', 'aria-label': 'Transpose down one semitone', onclick: () => { steps = Math.max(-11, steps - 1); draw(); } }, '♭ −1'), tlabel,
       h('button', { class: 'btn', type: 'button', id: 'tUp', 'aria-label': 'Transpose up one semitone', onclick: () => { steps = Math.min(11, steps + 1); draw(); } }, '♯ +1'),
       h('button', { class: 'btn', type: 'button', id: 'tReset', onclick: () => { steps = 0; draw(); } }, 'Reset'),
       h('button', { class: 'btn', type: 'button', 'aria-label': 'Smaller text', onclick: () => { size = Math.max(14, size - 2); draw(); } }, 'A−'), h('button', { class: 'btn', type: 'button', 'aria-label': 'Bigger text', onclick: () => { size = Math.min(40, size + 2); draw(); } }, 'A+'), scrollBtn, sp);
     Screen.mount(h('div', { class: 'stack', style: { width: '100%', alignItems: 'stretch' } }, h('h2', { class: 'stepline', id: 'songHeading' }, sg.title), ctl, sheet, h('h2', { class: 'gtitle' }, 'Shapes'), shapes)); draw();
-    Screen.actions(h('button', { class: 'btn', type: 'button', onclick: () => go('asongs') }, '◀ Songs'), h('button', { class: 'btn', type: 'button', onclick: () => window.print() }, '🖨️ Print'),
-      sg.sample ? h('button', { class: 'btn primary', type: 'button', id: 'copySong', onclick: () => { if (Store.state.songs.length >= 50) return; const nid = 'u' + Date.now().toString(36); Store.state.songs.push({ id: nid, title: sg.title.replace(/ \(traditional\)$/, ''), text: sg.text, t: Date.now() }); Store.save(); go('asong/' + nid); } }, '＋ Copy to my songs')
-        : [h('button', { class: 'btn', type: 'button', id: 'editSong', onclick: () => go('asongedit/' + sg.id) }, '✏️ Edit'), del]);
+    Screen.actions(h('button', { class: 'btn', type: 'button', onclick: () => go(R('songs')) }, '◀ Songs'), h('button', { class: 'btn', type: 'button', onclick: () => window.print() }, '🖨️ Print'),
+      sg.sample ? h('button', { class: 'btn primary', type: 'button', id: 'copySong', onclick: () => { if (Store.state.songs.length >= 50) return; const nid = 'u' + Date.now().toString(36); Store.state.songs.push({ id: nid, title: sg.title.replace(/ \(traditional\)$/, ''), text: sg.text, t: Date.now() }); Store.save(); go(R('song') + '/' + nid); } }, '＋ Copy to my songs')
+        : [h('button', { class: 'btn', type: 'button', id: 'editSong', onclick: () => go(R('songedit') + '/' + sg.id) }, '✏️ Edit'), del]);
   }
-  return { home, chords, scales, patterns, prog, songs, song, edit, parseSheet, stopAll };
+  return { home, chords, scales, patterns, prog, songs, song, edit, learn, gchart, parseSheet, stopAll };
 })();
 /* =====================================================================
  * MODULE: PARENT / TEACHER AREA (behind a parent gate)
@@ -5458,17 +6229,20 @@ const Harness = (() => {
   }
   return { render, listen, chordTrials, buzzTest, tunerTest, mirrorCheck, page };
 })();
-window.UkeTest = { Harness, Store, Content, Matcher, LISTEN, Theory, Listener, Session, Libs, Sound, Music, Adult };
+window.UkeTest = { Harness, Store, Content, Matcher, LISTEN, Theory, Listener, Session, Libs, Sound, Music, Adult, Diagram };
 
 /* =====================================================================
  * MODULE: ROUTER + BOOT
  * ===================================================================== */
-const ADULT_ROUTES = new Set(['adult', 'achords', 'ascales', 'apatterns', 'aprog', 'asongs', 'asong', 'asongedit']);
+const UKE_ADULT = new Set(['adult', 'achords', 'ascales', 'apatterns', 'aprog', 'asongs', 'asong', 'asongedit']);
+const GUITAR_ROUTES = new Set(['guitar', 'gchords', 'gscales', 'gpatterns', 'gprog', 'gsongs', 'gsong', 'gsongedit', 'glearn', 'gchart']);
+const ADULT_ROUTES = new Set([...UKE_ADULT, ...GUITAR_ROUTES]);
 function route() {
   Screen.clear(); Adult.stopAll();
   const [name, arg] = location.hash.replace(/^#\/?/, '').split('/');
   if (Lesson.run && name !== 'lesson') Lesson.leave();
   document.body.classList.toggle('adult', ADULT_ROUTES.has(name));
+  Content.setMode(GUITAR_ROUTES.has(name) ? 'guitar' : null);          // the guitar section uses the 6-string guitar; everything else the ukulele
   document.querySelectorAll('.confetti').forEach(e => e.remove());
   switch (name) {
     case 'level': Screens.level(arg); break;
@@ -5487,6 +6261,16 @@ function route() {
     case 'asongs': Adult.songs(); break;
     case 'asong': Adult.song(arg); break;
     case 'asongedit': Adult.edit(arg); break;
+    case 'guitar': Adult.home(); break;
+    case 'gchords': Adult.chords(); break;
+    case 'gscales': Adult.scales(); break;
+    case 'gpatterns': Adult.patterns(); break;
+    case 'gprog': Adult.prog(); break;
+    case 'gsongs': Adult.songs(); break;
+    case 'gsong': Adult.song(arg); break;
+    case 'gsongedit': Adult.edit(arg); break;
+    case 'glearn': Adult.learn(); break;
+    case 'gchart': Adult.gchart(); break;
     case 'song': Screens.song(arg); break;
     case '__test': Harness.page(); break;
     default: Screens.home();
@@ -5494,7 +6278,7 @@ function route() {
   try { Screen.el.focus({ preventScroll: true }); } catch (e) {}
 }
 addEventListener('hashchange', route);
-addEventListener('keydown', e => { if (e.key === 'Escape' && !document.querySelector('.overlay')) { if (Lesson.run) Lesson.leave(); const ad = document.body.classList.contains('adult'); if (location.hash && location.hash !== '#/home' && location.hash !== '#/' && !(ad && location.hash === '#/adult')) go(ad ? 'adult' : 'home'); } });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !document.querySelector('.overlay')) { if (Lesson.run) Lesson.leave(); const home = homeRoute(); if (location.hash && location.hash !== '#/home' && location.hash !== '#/' && location.hash !== '#/' + home) go(home); } });
 
 (function boot() {
   Store.load(); applySettings(); buildTopbar(); wireCalibration();
