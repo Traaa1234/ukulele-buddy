@@ -43,6 +43,14 @@
 14. **Chart fingerings are one common voicing per chord.** Barre chords (Db, E, F#, Ab, B, C#m, Bbm, Bm) use a flat finger or a
     stretch that small hands may find hard; teachers can swap in easier voicings in the JSON (`"library"`). The I – IV – V
     screen uses plain triads, with the dominant 7th (G7, D7, A7, E7, C7) offered only for the five friendly keys.
+15. **Adult chord shapes are computed, not hand-picked.** Apart from the shapes taught in the lessons, the finder ranks every playable
+    shape by a simple "ease" score (fewer fingers, smaller stretch, lower on the neck, open strings help). The first shape is usually
+    the one a teacher would show, but not always, and some barre shapes need a strong index finger. The adult version does not use
+    the microphone: it is for reading, hearing and practising along. Chords outside the 17 lesson/library chords are not matched by the listener.
+16. **Pop songs are not included.** Their lyrics are copyrighted. The progression screen names a few songs only as examples of where a
+    pattern is used (chords are facts, lyrics are not included), and "My songs" lets you keep your own sheets.
+17. **Pattern playback is approximate.** It uses browser timers, so on a very busy device the beat can wobble a little. Down strums
+    and up strums differ only in direction and loudness, and the muted chop is a short click, not a real muted strum.
 
 ## What I would add next
 
